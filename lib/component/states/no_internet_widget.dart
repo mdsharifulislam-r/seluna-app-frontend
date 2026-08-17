@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:travel_seluna_app/component/button/common_button.dart';
+import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
+
+class NoInternetWidget extends StatelessWidget {
+  const NoInternetWidget({super.key, this.onRetry});
+
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: 420.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.wifi_off_rounded,
+              size: 56.r,
+              color: context.appColors.primary,
+            ),
+            SizedBox(height: 16.h),
+            CommonText(
+              'No internet connection',
+              fontWeight: FontWeight.bold,
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 8.h),
+            CommonText(
+              'Check your connection and try again.',
+              textAlign: TextAlign.center,
+              color: context.appColors.textSecondary,
+            ),
+            if (onRetry != null) ...[
+              SizedBox(height: 24.h),
+              CommonButton(titleText: "", onTap: onRetry),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

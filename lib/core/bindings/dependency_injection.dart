@@ -1,0 +1,45 @@
+import 'package:get/get.dart';
+import 'package:travel_seluna_app/core/config/app_lifecycle_observer.dart';
+import 'package:travel_seluna_app/data/repositories/auth_repository.dart';
+import 'package:travel_seluna_app/features/auth/presentation/controller/auth_controller.dart';
+import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
+import 'package:travel_seluna_app/features/notifications/presentation/controller/notifications_controller.dart';
+import 'package:travel_seluna_app/features/onboarding/presentation/controller/onboarding_controller.dart';
+import 'package:travel_seluna_app/features/profile/presentation/controller/profile_controller.dart';
+import 'package:travel_seluna_app/features/settings/presentation/controller/settings_controller.dart';
+import 'package:travel_seluna_app/features/splash/presentation/controller/splash_controller.dart';
+import 'package:travel_seluna_app/features/system/presentation/controller/system_controller.dart';
+import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
+import 'package:travel_seluna_app/services/connectivity/connectivity_service.dart';
+import 'package:travel_seluna_app/services/dialog/dialog_service.dart';
+import 'package:travel_seluna_app/services/notification/notification_service.dart';
+import 'package:travel_seluna_app/utils/errors/global_error_handler.dart';
+import 'package:travel_seluna_app/component/main_bottom_nav/main_bottom_nav_controller.dart';
+
+class DependencyInjection extends Bindings {
+  @override
+  void dependencies() {
+    Get.putAsync(() => AppLifecycleObserver().init());
+
+    // Services
+    Get.lazyPut(() => SharedPreferencesService.instance, fenix: true);
+    Get.put(ConnectivityService(), permanent: true);
+    Get.put(DialogService(), permanent: true);
+    Get.putAsync(() => NotificationService().init());
+    Get.put(GlobalErrorHandler(), permanent: true);
+
+    // Repositories
+    Get.lazyPut(() => AuthRepository(), fenix: true);
+
+    // Controllers
+    Get.lazyPut(() => MainBottomNavController(), fenix: true);
+    Get.lazyPut(() => SplashController(), fenix: true);
+    Get.lazyPut(() => OnboardingController(), fenix: true);
+    Get.lazyPut(() => AuthController(), fenix: true);
+    Get.lazyPut(() => HomeController(), fenix: true);
+    Get.lazyPut(() => NotificationsController(), fenix: true);
+    Get.lazyPut(() => ProfileController(), fenix: true);
+    Get.lazyPut(() => SettingsController(), fenix: true);
+    Get.lazyPut(() => SystemController(), fenix: true);
+  }
+}
