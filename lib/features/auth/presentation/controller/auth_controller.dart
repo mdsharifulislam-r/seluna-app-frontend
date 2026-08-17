@@ -9,6 +9,7 @@ import 'package:travel_seluna_app/services/storage/shared_preferences_service.da
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
 import 'package:travel_seluna_app/component/pickers/common_country_picker.dart';
 import 'package:travel_seluna_app/utils/app_log/app_log.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AuthController extends BaseController {
   final AuthRepository _authRepository = Get.find<AuthRepository>();
@@ -22,6 +23,7 @@ class AuthController extends BaseController {
   final forgotPasswordFormKey = GlobalKey<FormState>();
   final otpFormKey = GlobalKey<FormState>();
   final changePasswordFormKey = GlobalKey<FormState>();
+  final resetPasswordFormKey = GlobalKey<FormState>();
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -41,6 +43,24 @@ class AuthController extends BaseController {
   final Rxn<CountryModel> selectedCountry = Rxn<CountryModel>();
   final Rxn<DateTime> selectedDate = Rxn<DateTime>();
   final RxList<File> selectedImages = <File>[].obs;
+  final ImagePicker _picker = ImagePicker();
+
+  Future<void> pickImage() async {
+    try {
+      final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+      if (image != null) {
+        selectedImages.add(File(image.path));
+      }
+    } catch (e) {
+      debugPrint("Error picking image: $e");
+    }
+  }
+
+  void removeImage(int index) {
+    if (index >= 0 && index < selectedImages.length) {
+      selectedImages.removeAt(index);
+    }
+  }
 
   Future<void> submitLogin() async {
     debugPrint("--> [Login] submitLogin button clicked");
@@ -82,35 +102,35 @@ class AuthController extends BaseController {
 
   Future<void> submitRegister() async {
     debugPrint("--> [Register] submitRegister button clicked");
-    final isValid = registerFormKey.currentState?.validate() ?? false;
-    debugPrint("--> [Register] Form validation status: $isValid");
-    if (isValid) {
-      try {
-        /* await runWithLoading(
-          () => _authRepository.register(
-            name: nameController.text.trim(),
-            email: emailController.text.trim(),
-            password: passwordController.text,
-          ),
-        ); */
-
-        // Save registered user details locally
-        final user = UserModel(
-          id: '124',
+    try {
+      /* await runWithLoading(
+        () => _authRepository.register(
           name: nameController.text.trim(),
           email: emailController.text.trim(),
-          token: 'dummy_jwt_token_register',
-        );
-        debugPrint("--> [Register] Saving User to Storage: ${user.toJson()}");
-        await _storage.saveUser(user);
-        debugPrint(
-          "--> [Register] Read back user from Storage: ${_storage.getUser()?.toJson()}",
-        );
+          password: passwordController.text,
+        ),
+      ); */
 
-        Get.offAllNamed(AppRoutes.mainBottomNavScreen);
-      } catch (error) {
-        CommonSnackbar.showError(title: 'Error', message: error.toString());
-      }
+      // Save registered user details locally
+      final nameFallback = nameController.text.trim().isEmpty
+          ? (emailController.text.trim().split('@').first.capitalizeFirst ?? 'User')
+          : nameController.text.trim();
+
+      final user = UserModel(
+        id: '124',
+        name: nameFallback,
+        email: emailController.text.trim(),
+        token: 'dummy_jwt_token_register',
+      );
+      debugPrint("--> [Register] Saving User to Storage: ${user.toJson()}");
+      await _storage.saveUser(user);
+      debugPrint(
+        "--> [Register] Read back user from Storage: ${_storage.getUser()?.toJson()}",
+      );
+
+      Get.offAllNamed(AppRoutes.mainBottomNavScreen);
+    } catch (error) {
+      CommonSnackbar.showError(title: 'Error', message: error.toString());
     }
   }
 
@@ -151,10 +171,46 @@ class AuthController extends BaseController {
     }
   }
 
-  void submitForgotPassword() =>
-      _validate(forgotPasswordFormKey, AppRoutes.otpVerification);
+  void submitForgotPassword() {
+    if (forgotPasswordFormKey.currentState?.validate() ?? false) {
+      Get.toNamed(
+        AppRoutes.otpVerification,
+        arguments: {'from': 'forgot_password'},
+      );
+    }
+  }
 
-  void verifyOtp() => _validate(otpFormKey, AppRoutes.login);
+  void verifyOtp() {
+    if (otpFormKey.currentState?.validate() ?? false) {
+      final String from = Get.arguments?['from'] ?? 'forgot_password';
+      if (from == 'register') {
+        Get.offNamed(AppRoutes.onboardingName);
+      } else {
+        Get.offNamed(AppRoutes.resetPassword);
+      }
+    }
+  }
+
+  void submitResetPassword() {
+    final isValid = resetPasswordFormKey.currentState?.validate() ?? false;
+    if (isValid) {
+      if (newPasswordTEController.text.trim() !=
+          confirmNewPasswordTEController.text.trim()) {
+        CommonSnackbar.showError(
+          title: "Validation Error",
+          message: "Passwords do not match",
+        );
+        return;
+      }
+      newPasswordTEController.clear();
+      confirmNewPasswordTEController.clear();
+      CommonSnackbar.showSuccess(
+        title: "Success",
+        message: "Password reset successfully",
+      );
+      Get.offAllNamed(AppRoutes.login);
+    }
+  }
 
   void _validate(GlobalKey<FormState> key, String nextRoute) {
     if (key.currentState?.validate() ?? false) {

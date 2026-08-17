@@ -4,19 +4,22 @@ import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/app_bar/common_app_bar.dart';
 import 'package:travel_seluna_app/component/button/common_button.dart';
 import 'package:travel_seluna_app/component/image/common_image.dart';
-import 'package:travel_seluna_app/component/switch/common_switch.dart';
-import 'package:travel_seluna_app/component/tab_bar/common_tab_bar.dart';
+import 'package:travel_seluna_app/component/image/common_svg_icon.dart';
+import 'package:travel_seluna_app/component/layout/common_background.dart';
+import 'package:travel_seluna_app/component/layout/common_icon_container.dart';
+
 import 'package:travel_seluna_app/component/text_field/common_text_field.dart';
-import 'package:travel_seluna_app/component/layout/common_scaffold.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/utils/constants/app_assets.dart';
-import 'package:travel_seluna_app/utils/constants/app_colors.dart';
 import 'package:travel_seluna_app/utils/constants/app_string.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 import 'package:travel_seluna_app/utils/extensions/screen_extensions.dart';
 import 'package:travel_seluna_app/utils/helper/validators.dart';
 import 'package:travel_seluna_app/features/auth/presentation/controller/auth_controller.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -24,32 +27,25 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<AuthController>();
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
-    return CommonScaffold(
-      body: SafeArea(
+    return Scaffold(
+      body: CommonBackground(
         child: Center(
           child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
             padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
             child: Form(
               key: controller.loginFormKey,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // App Logo Placeholder
+                  SizedBox(height: 48.h),
                   Center(
-                    child: Container(
-                      height: 80.h,
-                      width: 80.w,
-                      decoration: BoxDecoration(
-                        color: theme.primaryColor.withValues(alpha: 0.1),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.rocket_launch_rounded,
+                    child: CommonIconContainer(
+                      child: CommonSvgIcon(
+                        asset: AppIcons.appLogo,
                         size: 40.r,
-                        color: theme.primaryColor,
+                        color: context.appColors.white,
                       ),
                     ),
                   ),
@@ -58,46 +54,53 @@ class LoginScreen extends StatelessWidget {
                   // Greeting Titles
                   Center(
                     child: CommonText(
-                      color: context.appColors.text,
-                      "Welcome Back!",
-                      fontWeight: FontWeight.bold,
+                      color: context.appColors.white,
+                      AppString.welcomeBack,
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
                       textAlign: TextAlign.center,
                     ),
                   ),
                   SizedBox(height: 8.h),
                   Center(
                     child: CommonText(
-                      "Enter your credentials to continue into the app",
-                      color: isDark
-                          ? Colors.grey.shade400
-                          : Colors.grey.shade600,
+                      color: context.appColors.textSecondary,
+                      AppString.signInSubtitle,
                       textAlign: TextAlign.center,
                     ),
                   ),
                   SizedBox(height: 36.h),
 
-                  CommonText("Email Address", fontWeight: FontWeight.bold),
+                  CommonText(
+                    AppString.email,
 
-                  6.height,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  10.height,
 
                   // Email Field
                   CommonTextField(
-                    label: AppString.emailAddress,
-                    hint: "name@gmail.com",
+
+                    hint: "example@gmail.com",
                     controller: controller.emailController,
                     prefixIcon: Icons.email_outlined,
                     validator: Validators.email,
                   ),
-                  SizedBox(height: 12.h),
+                  SizedBox(height: 20.h),
 
-                  CommonText("Password", fontWeight: FontWeight.bold),
-
-                  6.height,
+                  CommonText(
+                    "Password",
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  10.height,
 
                   // Password Field
                   CommonTextField(
-                    label: AppString.password,
-                    hint: "••••••••",
+
+                    hint: "Enter your password",
+
                     controller: controller.passwordController,
                     obscureText: true,
                     prefixIcon: Icons.lock_outline,
@@ -105,44 +108,21 @@ class LoginScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 16.h),
 
-                  // Remember Me & Forgot Password Row
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Obx(
-                            () => CommonSwitch(
-                              height: 18.h,
-                              width: 40,
-                              activeColor: context.appColors.primary,
-                              enableHaptic: true,
-                              value: controller.isSwitchOn.value,
-                              onChanged: (val) =>
-                                  controller.isSwitchOn.value = val,
-                            ),
-                          ),
-                          SizedBox(width: 8.w),
-                          CommonText(
-                            "Remember me",
-                            color: isDark
-                                ? Colors.grey.shade300
-                                : Colors.grey.shade700,
-                          ),
-                        ],
+                  // Forgot Password Row (Only Forgot Password, aligned to the right, no underline)
+                  GestureDetector(
+                    onTap: () => Get.toNamed(AppRoutes.forgotPassword),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: CommonText(
+                        decoration: TextDecoration.underline,
+                       AppString.forgotPassword,
+                        color: const Color(0xFFAC7E5D),
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
                       ),
-                      GestureDetector(
-                        onTap: () => Get.toNamed(AppRoutes.forgotPassword),
-                        child: CommonText(
-                          "Forgot Password?",
-                          color: theme.primaryColor,
-                          fontWeight: FontWeight.w500,
-                          decoration: TextDecoration.underline,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                  SizedBox(height: 120.h),
+                  SizedBox(height: 36.h),
 
                   // Login Button
                   Obx(() {
@@ -152,36 +132,85 @@ class LoginScreen extends StatelessWidget {
 
                     return CommonButton(
                       isLoading: controller.isLoading.value,
-                      borderColor: context.appColors.white,
                       borderWidth: 1,
-                      titleText: "Log In",
+                      buttonRadius: 16.0,
+                      titleText:AppString.signIn,
                       buttonWidth: double.maxFinite,
                       onTap: controller.submitLogin,
                     );
                   }),
-
                   SizedBox(height: 24.h),
+
+                  // OR Divider
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Divider(
+                          color: context.appColors.border.withValues(alpha: 0.3),
+                          thickness: 1,
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: CommonText(
+                         AppString.or,
+                          color: context.appColors.textMuted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Expanded(
+                        child: Divider(
+                          color: context.appColors.border.withValues(alpha: 0.3),
+                          thickness: 1,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 24.h),
+
+                  // Continue with Google Button
+                  CommonButton(
+                    border: true,
+                    borderColor: const Color(0x28FFFFFF),
+                    buttonColor: Colors.transparent,
+                    buttonRadius: 16.0,
+                    titleColor: context.appColors.white,
+                    titleText:AppString.continueWithGoogle,
+                    buttonWidth: double.maxFinite,
+                    prefix: SvgPicture.string(
+                      AppIcons.googleLogoSvg,
+                      width: 20.r,
+                      height: 20.r,
+                    ),
+                    onTap: () {
+                      // Google Sign-In trigger callback placeholder
+                    },
+                  ),
+                  SizedBox(height: 48.h),
 
                   // Register Redirection
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       CommonText(
-                        "Don't have an account? ",
-                        color: isDark
-                            ? Colors.grey.shade400
-                            : Colors.grey.shade600,
+                        "Don't have an account ?  ",
                       ),
                       GestureDetector(
                         onTap: () => Get.toNamed(AppRoutes.register),
                         child: CommonText(
-                          "Sign Up",
-                          color: context.appColors.primary,
+                          "Create one",
+                          color: const Color(0xFFAC7E5D),
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ],
                   ),
+
+
+
+                  20.height,
+
                 ],
               ),
             ),

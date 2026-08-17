@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 //this is comment==============================
 //App Typography System
@@ -10,7 +11,7 @@ import 'package:flutter/material.dart';
 class AppTypography {
   AppTypography._();
 
-  static const String _fontFamily = 'Roboto'; // <-- replace with your font
+  static const String _fontFamily = 'Plus Jakarta Sans'; // <-- replace with your font
 
   static const double _heading1 = 32;
   static const double _heading2 = 28;
@@ -32,8 +33,7 @@ class AppTypography {
     double? height,
     double? letterSpacing,
   }) {
-    return TextStyle(
-      fontFamily: _fontFamily,
+    return GoogleFonts.plusJakartaSans(
       fontSize: size,
       fontWeight: weight,
       height: height ?? 1.3,

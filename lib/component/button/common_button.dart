@@ -105,18 +105,35 @@ class _CommonButtonState extends State<CommonButton>
     final Color resolvedTitleColor =
         widget.titleColor ?? context.appColors.white;
     final Color resolvedBorderColor =
-        widget.borderColor ??
-        (widget.border
-            ? context.appColors.primary
-            : context.appColors.transparent);
-    final double resolvedBorderWidth =
-        widget.borderWidth ?? (widget.border ? 1.0 : 0.0);
-    final double resolvedRadius = widget.buttonRadius ?? 16.0;
-    final double resolvedHeight = widget.buttonHeight ?? 50.0;
-    final double resolvedElevation = widget.elevation ?? 2.0;
+        widget.borderColor ?? const Color(0x47DFBE90);
+    final double resolvedBorderWidth = widget.borderWidth ?? 1.0;
+    final double resolvedRadius = widget.buttonRadius ?? 20.0;
+    final double resolvedHeight = widget.buttonHeight ?? 56.0;
+    final double resolvedElevation = widget.elevation ?? 0.0;
+
+    final Gradient defaultGradient = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [
+        const Color(0xFFAC7E5D),
+        const Color(0xFF906547),
+        const Color(0xFF3E2B1E),
+      ],
+      stops: const [0.0, 0.45, 1.0],
+    );
+
+    final bool hasSolidColor = widget.buttonColor != null;
+    final bool hasCustomGradient = widget.gradient != null;
+
+    final Gradient? finalGradient = hasCustomGradient
+        ? widget.gradient
+        : (hasSolidColor ? null : defaultGradient);
+
+    final Color? finalColor = hasSolidColor ? widget.buttonColor : null;
+
     final EdgeInsets resolvedPadding =
         (widget.padding ??
-                const EdgeInsets.symmetric(horizontal: 14, vertical: 10))
+                const EdgeInsets.symmetric(horizontal: 24, vertical: 12))
             .resolve(Directionality.of(context));
     final bool canTap = widget.isEnabled && !widget.isLoading;
 
@@ -193,14 +210,8 @@ class _CommonButtonState extends State<CommonButton>
                           ),
                       child: Ink(
                         decoration: BoxDecoration(
-                          color: widget.gradient == null
-                              ? (widget.isEnabled
-                                    ? resolvedBackgroundColor
-                                    : resolvedBackgroundColor.withValues(
-                                        alpha: 0.5,
-                                      ))
-                              : null,
-                          gradient: widget.gradient,
+                          gradient: finalGradient,
+                          color: finalColor,
                           borderRadius: BorderRadius.circular(resolvedRadius),
                           border: Border.all(
                             color: resolvedBorderColor,
@@ -344,3 +355,5 @@ class _BorderLoaderPainter extends CustomPainter {
         oldDelegate.radius != radius;
   }
 }
+
+

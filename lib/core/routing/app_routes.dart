@@ -5,6 +5,10 @@ import 'package:travel_seluna_app/features/auth/presentation/screen/forgot_passw
 import 'package:travel_seluna_app/features/auth/presentation/screen/login_screen.dart';
 import 'package:travel_seluna_app/features/auth/presentation/screen/otp_verification_screen.dart';
 import 'package:travel_seluna_app/features/auth/presentation/screen/register_screen.dart';
+import 'package:travel_seluna_app/features/auth/presentation/screen/reset_password_screen.dart';
+import 'package:travel_seluna_app/features/auth/presentation/screen/profile_setup_name_screen.dart';
+import 'package:travel_seluna_app/features/auth/presentation/screen/profile_setup_photos_screen.dart';
+import 'package:travel_seluna_app/features/auth/presentation/screen/profile_setup_interests_screen.dart';
 import 'package:travel_seluna_app/features/notifications/presentation/screen/notification_screen.dart';
 import 'package:travel_seluna_app/features/onboarding/presentation/screen/onboarding_screen.dart';
 import 'package:travel_seluna_app/features/profile/presentation/screen/edit_profile_screen.dart';
@@ -26,6 +30,10 @@ class AppRoutes {
   static const String register = '/auth/register';
   static const String forgotPassword = '/auth/forgot-password';
   static const String otpVerification = '/auth/otp-verification';
+  static const String resetPassword = '/auth/reset-password';
+  static const String onboardingName = '/auth/onboarding/name';
+  static const String onboardingPhotos = '/auth/onboarding/photos';
+  static const String onboardingInterests = '/auth/onboarding/interests';
   static const String mainBottomNavScreen = '/main-bottom-nav-screen';
   static const String notifications = '/notifications';
   static const String settings = '/settings';
@@ -44,6 +52,10 @@ class AppRoutes {
     GetPage(name: register, page: () => const RegisterScreen()),
     GetPage(name: forgotPassword, page: () => const ForgotPasswordScreen()),
     GetPage(name: otpVerification, page: () => const OtpVerificationScreen()),
+    GetPage(name: resetPassword, page: () => const ResetPasswordScreen()),
+    GetPage(name: onboardingName, page: () => const ProfileSetupNameScreen()),
+    GetPage(name: onboardingPhotos, page: () => const ProfileSetupPhotosScreen()),
+    GetPage(name: onboardingInterests, page: () => const ProfileSetupInterestsScreen()),
     GetPage(name: mainBottomNavScreen, page: () => const MainBottomNavScreen()),
     GetPage(name: notifications, page: () => const NotificationScreen()),
     GetPage(name: settings, page: () => const SettingsScreen()),

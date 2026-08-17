@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
@@ -154,10 +155,26 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
           if (!canPop) return const SizedBox.shrink();
 
           return backButtonWidget ??
-              IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-                tooltip: 'Back',
-                onPressed: () => Navigator.maybePop(context),
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 16),
+                  child: GestureDetector(
+                    onTap: () => Navigator.maybePop(context),
+                    child: Container(
+                      width: 40.r,
+                      height: 40.r,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF1C1917), // Dark circular background
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.arrow_back,
+                        color: Colors.white,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+                ),
               );
         },
       );

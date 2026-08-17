@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class CommonText extends StatelessWidget {
   const CommonText(
@@ -32,18 +34,19 @@ class CommonText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final baseStyle = style ?? theme.textTheme.bodyMedium ?? const TextStyle();
+    final baseStyle = style ?? theme.textTheme.bodyMedium ?? GoogleFonts.plusJakartaSans();
 
     final double? baseFontSize = fontSize ?? baseStyle.fontSize;
 
     // Apply custom overrides
     final finalStyle = baseStyle.copyWith(
-      color: color ?? baseStyle.color,
+      color: color ?? style?.color ?? context.appColors.text,
       fontSize: baseFontSize?.sp,
       fontWeight: fontWeight ?? baseStyle.fontWeight,
       height: height ?? baseStyle.height,
       fontStyle: fontStyle ?? baseStyle.fontStyle,
       decoration: decoration ?? baseStyle.decoration,
+      fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
     );
 
     return Text(

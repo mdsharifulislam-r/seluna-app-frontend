@@ -105,7 +105,8 @@ class CommonTextField extends StatefulWidget {
   /// Blocks user typing edits.
   final bool readOnly;
 
-  /// Autofocus the textfield.
+  /// Autofocus the textfield
+  /// Autofocus the textfield
   final bool autoFocus;
 
   /// Maximum visible lines (defaults to 1).
@@ -198,9 +199,9 @@ class _CommonTextFieldState extends State<CommonTextField> {
 
     final defaultBorderColor = widget.borderColor ?? context.appColors.border;
     final defaultFocusColor =
-        widget.focusBorderColor ?? context.appColors.primary;
+        widget.focusBorderColor ?? context.appColors.border;
     final defaultErrorColor = widget.errorBorderColor ?? context.appColors.red;
-    final defaultFillColor = widget.fillColor ?? context.appColors.surface;
+    final defaultFillColor = widget.fillColor ?? Color(0xFF191715);
 
     final responsiveBorderRadius = widget.borderRadius.r;
 
@@ -211,12 +212,12 @@ class _CommonTextFieldState extends State<CommonTextField> {
 
     final focusBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(responsiveBorderRadius),
-      borderSide: BorderSide(color: defaultFocusColor, width: 1.5.r),
+      borderSide: BorderSide(color: defaultFocusColor, width: 1.r),
     );
 
     final errorBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(responsiveBorderRadius),
-      borderSide: BorderSide(color: defaultErrorColor, width: 1.5.r),
+      borderSide: BorderSide(color: defaultErrorColor, width: 1.r),
     );
 
     // Resolve suffix layout for toggler
@@ -275,7 +276,7 @@ class _CommonTextFieldState extends State<CommonTextField> {
       decoration: InputDecoration(
         labelText: widget.label,
         labelStyle: (widget.labelStyle ?? theme.textTheme.bodyMedium)?.copyWith(
-          color: context.appColors.textSecondary,
+          color: context.appColors.text,
           fontSize:
               (widget.labelStyle?.fontSize ??
                       theme.textTheme.bodyMedium?.fontSize ??
@@ -284,7 +285,7 @@ class _CommonTextFieldState extends State<CommonTextField> {
         ),
         hintText: widget.hint,
         hintStyle: (widget.hintStyle ?? theme.textTheme.bodyMedium)?.copyWith(
-          color: context.appColors.textMuted,
+          color: context.appColors.text,
           fontSize:
               (widget.hintStyle?.fontSize ??
                       theme.textTheme.bodyMedium?.fontSize ??

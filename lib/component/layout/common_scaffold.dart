@@ -12,7 +12,7 @@ class CommonScaffold extends StatelessWidget {
     this.floatingActionButton,
     this.drawer,
     this.safeArea = true,
-    this.padding = const EdgeInsets.all(AppSpacing.md),
+    this.padding = const EdgeInsets.all(0),
     this.scaffoldKey,
   });
 

@@ -19,6 +19,10 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
     required this.info,
     required this.accent,
     required this.tertiary,
+    required this.buttonGradientStart,
+    required this.buttonGradientEnd,
+    required this.primaryColor,
+    required this.primaryGradient,
   });
 
   final Color primary;
@@ -37,6 +41,10 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
   final Color info;
   final Color accent;
   final Color tertiary;
+  final Color buttonGradientStart;
+  final Color buttonGradientEnd;
+  final Color primaryColor;
+  final Gradient primaryGradient;
 
   // ===================== DARK THEME =====================
 
@@ -50,7 +58,7 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
     surfaceSecondary: Color(0xFF334155),
     border: Color(0xFF475569),
 
-    text: Color(0xFFF8FAFC),
+    text: Color(0xFFEFEBE7D9),
     textSecondary: Color(0xFFCBD5E1),
     textMuted: Color(0xFF94A3B8),
 
@@ -61,22 +69,34 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
 
     accent: Color(0xFF6366F1),
     tertiary: Color(0xFF8B5CF6),
+    buttonGradientStart: Color(0xFFAC7E5D),
+    buttonGradientEnd: Color(0xFF3E2B1E),
+    primaryColor: const Color(0xFF191615),
+    primaryGradient: const RadialGradient(
+      center: Alignment.topLeft,
+      radius: 1.4,
+      colors: [
+        Color(0x9E653F29), // #653F29 at 62% opacity
+        Color(0x00653F29), // #653F29 at 0% opacity
+      ],
+      stops: [0.0, 1.0],
+    ),
   );
 
   // ===================== LIGHT THEME =====================
 
   static const ThemeColor light = ThemeColor(
-    primary: Color(0xFF16A34A),
+    primary: Color(0xFF987154),
     primaryHover: Color(0xFF15803D),
-    secondary: Color(0xFF64748B),
+    secondary: Color(0xFF191615),
 
     background: Color(0xFFF8FAFC),
     surface: Color(0xFFFFFFFF),
     surfaceSecondary: Color(0xFFF1F5F9),
-    border: Color(0xFFE2E8F0),
+    border: Color(0xFF37322F),
 
-    text: Color(0xFF0F172A),
-    textSecondary: Color(0xFF475569),
+    text: Color(0xFFEFEBE7D9),
+    textSecondary: Color(0xFFAFA49D),
     textMuted: Color(0xFF64748B),
 
     success: Color(0xFF16A34A),
@@ -86,6 +106,18 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
 
     accent: Color(0xFF4F46E5),
     tertiary: Color(0xFF7C3AED),
+    buttonGradientStart: Color(0xFFAC7E5D),
+    buttonGradientEnd: Color(0xFF3E2B1E),
+    primaryColor: const Color(0xFF191615),
+    primaryGradient: const RadialGradient(
+      center: Alignment.topLeft,
+      radius: 1.4,
+      colors: [
+        Color(0x9E653F29), // #653F29 at 62% opacity
+        Color(0x00653F29), // #653F29 at 0% opacity
+      ],
+      stops: [0.0, 1.0],
+    ),
   );
 
   // ===================== COMMON COLORS =====================
@@ -115,6 +147,10 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
     Color? info,
     Color? accent,
     Color? tertiary,
+    Color? buttonGradientStart,
+    Color? buttonGradientEnd,
+    Color? primaryColor,
+    Gradient? primaryGradient,
   }) {
     return ThemeColor(
       primary: primary ?? this.primary,
@@ -133,6 +169,10 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
       info: info ?? this.info,
       accent: accent ?? this.accent,
       tertiary: tertiary ?? this.tertiary,
+      buttonGradientStart: buttonGradientStart ?? this.buttonGradientStart,
+      buttonGradientEnd: buttonGradientEnd ?? this.buttonGradientEnd,
+      primaryColor: primaryColor ?? this.primaryColor,
+      primaryGradient: primaryGradient ?? this.primaryGradient,
     );
   }
 
@@ -163,6 +203,10 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
       info: Color.lerp(info, other.info, t)!,
       accent: Color.lerp(accent, other.accent, t)!,
       tertiary: Color.lerp(tertiary, other.tertiary, t)!,
+      buttonGradientStart: Color.lerp(buttonGradientStart, other.buttonGradientStart, t)!,
+      buttonGradientEnd: Color.lerp(buttonGradientEnd, other.buttonGradientEnd, t)!,
+      primaryColor: Color.lerp(primaryColor, other.primaryColor, t)!,
+      primaryGradient: Gradient.lerp(primaryGradient, other.primaryGradient, t)!,
     );
   }
 }
