@@ -35,10 +35,10 @@ class MainBackground extends StatelessWidget {
       color: const Color(0xFF14100E),
       child: Stack(
         children: [
-          // Background SVG Asset using bg2
+          // Background SVG Asset using bg3
           Positioned.fill(
             child: SvgPicture.asset(
-              AppIcons.bg2,
+              AppIcons.bg3,
               fit: BoxFit.cover,
             ),
           ),
