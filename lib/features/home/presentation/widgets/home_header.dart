@@ -15,36 +15,17 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String userName =
-        Get.find<SharedPreferencesService>().getUser()?.name ?? 'Sazzad';
+        Get.find<SharedPreferencesService>().getUser()?.name ?? 'Unknown';
 
     return Container(
-      height: 270.h,
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/images/background.png'), // Page background landscape
-          fit: BoxFit.cover,
-        ),
+      height: 210.h,
+      padding: EdgeInsets.only(
+        left: 16.w,
+        right: 16.w,
+        top: MediaQuery.of(context).padding.top + 12.h,
+        bottom: 16.h,
       ),
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Colors.black.withValues(alpha: 0.1),
-              Colors.black.withValues(alpha: 0.8),
-              const Color(0xFF0F0C0B), // Fade to background color
-            ],
-            stops: const [0.0, 0.6, 1.0],
-          ),
-        ),
-        padding: EdgeInsets.only(
-          left: 16.w,
-          right: 16.w,
-          top: MediaQuery.of(context).padding.top + 12.h,
-          bottom: 16.h,
-        ),
-        child: Column(
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Top Row (Drawer, Profile, Greetings, Notifications)
@@ -203,7 +184,6 @@ class HomeHeader extends StatelessWidget {
             SizedBox(height: 8.h),
           ],
         ),
-      ),
-    );
+      );
   }
 }

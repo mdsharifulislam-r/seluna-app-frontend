@@ -7,16 +7,14 @@ class MessageScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: MainBackground(
-        showAppBar: true,
-        title: 'Messages',
-        showBack: false,
-        child: Center(
-          child: EmptyStateWidget(
-            title: 'No Messages',
-            message: 'Your conversations will appear here.',
-          ),
+    return const MainBackground(
+      showAppBar: true,
+      title: 'Messages',
+      showBack: false,
+      child: Center(
+        child: EmptyStateWidget(
+          title: 'No Messages',
+          message: 'Your conversations will appear here.',
         ),
       ),
     );

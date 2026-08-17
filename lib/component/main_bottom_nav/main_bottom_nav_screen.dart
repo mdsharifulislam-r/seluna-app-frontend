@@ -23,7 +23,9 @@ class MainBottomNavScreen extends GetView<MainBottomNavController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CommonScaffold(
+      safeArea: false,
+      scaffoldKey: controller.scaffoldKey,
       drawer: const CommonDrawer(),
       bottomNavigationBar: const MainBottomNavBar(),
       body: Obx(

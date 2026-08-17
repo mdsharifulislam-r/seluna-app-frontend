@@ -24,7 +24,7 @@ class ExclusiveDeals extends StatelessWidget {
 
   static const List<_DealItem> _deals = [
     _DealItem(
-      image: 'https://images.unsplash.com/photo-1509840144524-a7b1f3c33916?w=500',
+      image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500',
       discount: '20% off',
       badgeColor: Color(0xFF0284C7), // Blue capsule
       title: 'Lisbon stay',

@@ -16,42 +16,48 @@ class HomeScreen extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: MainBackground(
-        child: SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Header with sunset landscape, profiles, greetings, notifications & search
-              HomeHeader(),
+    return const MainBackground(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Static Header containing profile, greetings, notifications & search
+          HomeHeader(),
 
-              // Explore Categories horizontal grid (Cafes, Restaurants, etc.)
-              ExploreCategories(),
+          // Scrollable body containing all target section items
+          Expanded(
+            child: SingleChildScrollView(
+              physics: BouncingScrollPhysics(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Explore Categories horizontal grid (Cafes, Restaurants, etc.)
+                  ExploreCategories(),
 
-              // Recommended for you cards horizontal scroll
-              RecommendedDestinations(),
+                  // Recommended for you cards horizontal scroll
+                  RecommendedDestinations(),
 
-              // Trending destinations cards horizontal scroll
-              TrendingDestinations(),
+                  // Trending destinations cards horizontal scroll
+                  TrendingDestinations(),
 
-              // Popular events cards horizontal scroll with overlaps attendee counts
-              PopularEvents(),
+                  // Popular events cards horizontal scroll with overlaps attendee counts
+                  PopularEvents(),
 
-              // Women travelling soon profiles horizontal scroll
-              WomenTravellingSoon(),
+                  // Women travelling soon profiles horizontal scroll
+                  WomenTravellingSoon(),
 
-              // Exclusive deals horizontal scroll
-              ExclusiveDeals(),
+                  // Exclusive deals horizontal scroll
+                  ExclusiveDeals(),
 
-              // Recently reviewed places vertical stack
-              RecentlyReviewedPlaces(),
+                  // Recently reviewed places vertical stack
+                  RecentlyReviewedPlaces(),
 
-              // Extra space at bottom
-              SizedBox(height: 24),
-            ],
+                  // Extra space at bottom
+                  SizedBox(height: 24),
+                ],
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

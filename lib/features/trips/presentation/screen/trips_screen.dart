@@ -8,34 +8,32 @@ class TripsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: MainBackground(
-        showAppBar: false,
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.map_outlined,
-                size: 64,
-                color: Color(0xFFAC7E5D),
-              ),
-              const SizedBox(height: 16),
-              CommonText(
-                "Trips Screen",
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: context.appColors.white,
-              ),
-              const SizedBox(height: 8),
-              CommonText(
-                "Keep track of your active and upcoming trips.",
-                fontSize: 14,
-                color: context.appColors.textSecondary,
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
+    return MainBackground(
+      showAppBar: false,
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              Icons.map_outlined,
+              size: 64,
+              color: Color(0xFFAC7E5D),
+            ),
+            const SizedBox(height: 16),
+            CommonText(
+              "Trips Screen",
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: context.appColors.white,
+            ),
+            const SizedBox(height: 8),
+            CommonText(
+              "Keep track of your active and upcoming trips.",
+              fontSize: 14,
+              color: context.appColors.textSecondary,
+              textAlign: TextAlign.center,
+            ),
+          ],
         ),
       ),
     );

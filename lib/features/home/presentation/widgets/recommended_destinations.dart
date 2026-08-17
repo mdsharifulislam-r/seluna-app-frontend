@@ -34,7 +34,7 @@ class RecommendedDestinations extends StatelessWidget {
       travellingSoon: 13,
     ),
     _DestinationItem(
-      image: 'https://images.unsplash.com/photo-1509840144524-a7b1f3c33916?w=500',
+      image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500',
       title: 'Lisbon',
       country: 'Portugal',
       travellingSoon: 13,
