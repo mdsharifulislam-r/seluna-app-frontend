@@ -5,6 +5,19 @@ abstract final class AppIcons {
   static const String splashBackground = 'assets/icons/splash_background.svg';
   static const String appLogo = 'assets/icons/appLogo.svg';
   static const String key = 'assets/icons/key.svg';
+  static const String bg2 = 'assets/icons/bg2.svg';
+
+  // Bottom Navigation Icons
+  static const String selectedHome = 'assets/icons/selected_home.svg';
+  static const String unselectedHome = 'assets/icons/unselected_home.svg';
+  static const String selectedMatch = 'assets/icons/selected_match.svg';
+  static const String unselectedMatch = 'assets/icons/unselected_match.svg';
+  static const String selectedTrips = 'assets/icons/selected_trips.svg';
+  static const String unselectedTrips = 'assets/icons/unselected_trips.svg';
+  static const String selectedEvents = 'assets/icons/selected_events.svg';
+  static const String unselectedEvents = 'assets/icons/unselected_events.svg';
+  static const String selectedMessages = 'assets/icons/selected_message.svg';
+  static const String unselectedMessages = 'assets/icons/unselected_message.svg';
 
   static const String googleLogoSvg = '''
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">

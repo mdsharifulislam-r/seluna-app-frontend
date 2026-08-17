@@ -166,7 +166,7 @@ class _CommonSearchBarState extends State<CommonSearchBar> {
     final defaultBgColor = widget.backgroundColor ?? context.appColors.border;
     final resolvedRadius = BorderRadius.circular(widget.borderRadius.r);
 
-    final searchBarStyle = ButtonStyle(
+    Widget searchBar = SearchBar(
       backgroundColor: WidgetStateProperty.all(defaultBgColor),
       elevation: WidgetStateProperty.all(widget.elevation),
       padding: WidgetStateProperty.all(
@@ -175,9 +175,6 @@ class _CommonSearchBarState extends State<CommonSearchBar> {
       shape: WidgetStateProperty.all(
         RoundedRectangleBorder(borderRadius: resolvedRadius),
       ),
-    );
-
-    Widget searchBar = SearchBar(
       controller: _controller,
       focusNode: widget.focusNode,
       autoFocus: widget.autoFocus,
@@ -187,7 +184,7 @@ class _CommonSearchBarState extends State<CommonSearchBar> {
       hintStyle: WidgetStateProperty.all(
         widget.hintStyle ??
             theme.textTheme.bodyMedium?.copyWith(
-              color: context.appColors.text.withOpacity(0.5),
+              color: context.appColors.text.withValues(alpha: 0.5),
             ),
       ),
       textStyle: WidgetStateProperty.all(

@@ -1,49 +1,57 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:travel_seluna_app/component/app_bar/common_app_bar.dart';
-import 'package:travel_seluna_app/component/button/common_button.dart';
-import 'package:travel_seluna_app/component/card/common_card.dart';
-import 'package:travel_seluna_app/component/layout/common_scaffold.dart';
-import 'package:travel_seluna_app/component/layout/common_text.dart';
-import 'package:travel_seluna_app/core/theme/app_spacing.dart';
+import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
-import 'package:travel_seluna_app/component/main_bottom_nav/main_bottom_nav_controller.dart';
-import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/home_header.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/explore_categories.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/recommended_destinations.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/trending_destinations.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/popular_events.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/women_travelling_soon.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/exclusive_deals.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/recently_reviewed_places.dart';
 
 class HomeScreen extends GetView<HomeController> {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CommonScaffold(
-      appBar: CommonAppBar(
-        centerTitle: true,
-        titleColor: context.appColors.primary,
-        title: 'Home',
-        showBack: false,
-        leading: IconButton(
-          icon: Icon(Icons.menu, color: context.appColors.primary),
-          onPressed: () {
-            Get.find<MainBottomNavController>().openDrawer();
-          },
+    return const Scaffold(
+      body: MainBackground(
+        child: SingleChildScrollView(
+          physics: BouncingScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Header with sunset landscape, profiles, greetings, notifications & search
+              HomeHeader(),
+
+              // Explore Categories horizontal grid (Cafes, Restaurants, etc.)
+              ExploreCategories(),
+
+              // Recommended for you cards horizontal scroll
+              RecommendedDestinations(),
+
+              // Trending destinations cards horizontal scroll
+              TrendingDestinations(),
+
+              // Popular events cards horizontal scroll with overlaps attendee counts
+              PopularEvents(),
+
+              // Women travelling soon profiles horizontal scroll
+              WomenTravellingSoon(),
+
+              // Exclusive deals horizontal scroll
+              ExclusiveDeals(),
+
+              // Recently reviewed places vertical stack
+              RecentlyReviewedPlaces(),
+
+              // Extra space at bottom
+              SizedBox(height: 24),
+            ],
+          ),
         ),
-      ),
-      body: ListView(
-        padding: EdgeInsets.all(AppSpacing.lg),
-        children: [
-          CommonButton(
-            buttonColor: context.appColors.primary,
-            titleText: "This Is Button",
-          ),
-          SizedBox(height: AppSpacing.md),
-          CommonCard(
-            color: context.appColors.border,
-            child: CommonText(
-              "Welcome to GetX Template",
-              color: context.appColors.text,
-            ),
-          ),
-        ],
       ),
     );
   }

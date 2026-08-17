@@ -4,8 +4,10 @@ import 'package:travel_seluna_app/component/main_bottom_nav/main_bottom_nav_bar.
 import 'package:travel_seluna_app/component/layout/common_drawer.dart';
 import 'package:travel_seluna_app/component/layout/common_scaffold.dart';
 import 'package:travel_seluna_app/features/home/presentation/screen/home_screen.dart';
+import 'package:travel_seluna_app/features/match/presentation/screen/match_screen.dart';
+import 'package:travel_seluna_app/features/trips/presentation/screen/trips_screen.dart';
+import 'package:travel_seluna_app/features/events/presentation/screen/events_screen.dart';
 import 'package:travel_seluna_app/features/message/presentation/screen/message_screen.dart';
-import 'package:travel_seluna_app/features/profile/presentation/screen/profile_screen.dart';
 import 'package:travel_seluna_app/component/main_bottom_nav/main_bottom_nav_controller.dart';
 
 class MainBottomNavScreen extends GetView<MainBottomNavController> {
@@ -13,14 +15,15 @@ class MainBottomNavScreen extends GetView<MainBottomNavController> {
 
   static const List<Widget> _screens = [
     HomeScreen(),
+    MatchScreen(),
+    TripsScreen(),
+    EventsScreen(),
     MessageScreen(),
-    ProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
-    return CommonScaffold(
-      scaffoldKey: controller.scaffoldKey,
+    return Scaffold(
       drawer: const CommonDrawer(),
       bottomNavigationBar: const MainBottomNavBar(),
       body: Obx(
