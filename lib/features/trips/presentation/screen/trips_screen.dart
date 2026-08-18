@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/component/tab_bar/common_tab_bar.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/features/trips/presentation/controller/trips_controller.dart';
 import 'package:travel_seluna_app/features/trips/presentation/widgets/trip_hero_card.dart';
 import 'package:travel_seluna_app/features/trips/presentation/widgets/trip_match_card.dart';
@@ -45,9 +46,7 @@ class TripsScreen extends GetView<TripsController> {
                   ),
                   // Add Trip Button (Gold Gradient Circle)
                   GestureDetector(
-                    onTap: () {
-                      // Action to add trip
-                    },
+                    onTap: () => Get.toNamed(AppRoutes.createTrip),
                     child: Container(
                       width: 44.r,
                       height: 44.r,

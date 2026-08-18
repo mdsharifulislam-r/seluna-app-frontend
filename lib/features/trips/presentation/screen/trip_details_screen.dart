@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -82,20 +84,25 @@ class TripDetailsScreen extends GetView<TripsController> {
                 // 1. Hero Photo Header Stack
                 Stack(
                   children: [
-                    Image.network(
-                      image,
-                      height: 280.h,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
-                        height: 280.h,
-                        color: context.appColors.surfaceSecondary,
-                        child: Icon(
-                          Icons.image_not_supported_outlined,
-                          color: context.appColors.textSecondary.withValues(alpha: 0.4),
-                          size: 48.r,
-                        ),
-                      ),
+                    Builder(
+                      builder: (context) {
+                        final bool isNetwork = image.startsWith('http');
+                        return isNetwork
+                            ? Image.network(
+                                image,
+                                height: 280.h,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) => _buildErrorImage(),
+                              )
+                            : Image.file(
+                                File(image),
+                                height: 280.h,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) => _buildErrorImage(),
+                              );
+                      },
                     ),
                     // Dark Gradient Bottom Overlay
                     Positioned.fill(
@@ -425,6 +432,20 @@ class TripDetailsScreen extends GetView<TripsController> {
               ],
             ),
           ),
+        ),
+      );
+    });
+  }
+
+  Widget _buildErrorImage() {
+    return Builder(builder: (context) {
+      return Container(
+        height: 280.h,
+        color: context.appColors.surfaceSecondary,
+        child: Icon(
+          Icons.image_not_supported_outlined,
+          color: context.appColors.textSecondary.withValues(alpha: 0.4),
+          size: 48.r,
         ),
       );
     });

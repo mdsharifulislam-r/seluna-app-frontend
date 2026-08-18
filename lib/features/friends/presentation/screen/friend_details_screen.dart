@@ -19,9 +19,9 @@ class FriendDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Arguments should contain friend data and relation type
-    final Map<String, dynamic> data = Get.arguments ?? {};
-    final FriendRelationType relationType = data['relationType'] ?? FriendRelationType.suggested;
-    final Map<String, String> friend = data['friend'] ?? {};
+    final Map<String, dynamic> data = Get.arguments as Map<String, dynamic>? ?? {};
+    final FriendRelationType relationType = data['relationType'] as FriendRelationType? ?? FriendRelationType.suggested;
+    final Map<String, String> friend = (data['friend'] as Map?)?.cast<String, String>() ?? {};
 
     final String name = friend['name'] ?? 'Maya Rivera';
     final String location = friend['location'] ?? 'Bali, Indonesia';

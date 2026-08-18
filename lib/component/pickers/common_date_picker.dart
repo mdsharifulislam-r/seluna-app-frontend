@@ -26,14 +26,14 @@ class CommonDatePicker {
         return Container(
           height: 320,
           decoration: BoxDecoration(
-            color: context.appColors.surface,
+            color: context.appColors.secondary,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(20.0),
               topRight: Radius.circular(20.0),
             ),
             boxShadow: [
               BoxShadow(
-                color: context.appColors.black.withOpacity(0.1),
+                color: context.appColors.black.withValues(alpha: 0.1),
                 blurRadius: 10,
                 offset: const Offset(0, -5),
               ),

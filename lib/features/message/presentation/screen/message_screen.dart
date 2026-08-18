@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/component/text_field/common_text_field.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/component/search_bar/common_search_bar.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
@@ -39,15 +40,24 @@ class MessageScreen extends StatelessWidget {
           // Search Bar
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: CommonSearchBar(
-              hintText: 'Search conversations',
-              backgroundColor: context.appColors.white.withValues(alpha: 0.05),
-              borderRadius: 16.r,
-              height: 48.h,
-              leading: Icon(
-                Icons.search_rounded,
-                color: context.appColors.textSecondary.withValues(alpha: 0.5),
-                size: 20.r,
+            child: CommonTextField(
+              hint: 'Search conversations',
+              fillColor: context.appColors.white.withValues(alpha: 0.05),
+              borderRadius: 16.0,
+              borderColor: Colors.transparent,
+              focusBorderColor: Colors.transparent,
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 16.w,
+                vertical: 12.h,
+              ),
+              prefixIcon: Icons.search_rounded,
+              textStyle: TextStyle(
+                color: context.appColors.white,
+                fontSize: 14,
+              ),
+              hintStyle: TextStyle(
+                color: context.appColors.textSecondary.withValues(alpha: 0.4),
+                fontSize: 14,
               ),
             ),
           ),
@@ -62,7 +72,9 @@ class MessageScreen extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: CommonText(
                     'YOUR RECENT MATCHES',
-                    color: context.appColors.textSecondary.withValues(alpha: 0.5),
+                    color: context.appColors.textSecondary.withValues(
+                      alpha: 0.5,
+                    ),
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     style: const TextStyle(letterSpacing: 1.1),
@@ -71,16 +83,18 @@ class MessageScreen extends StatelessWidget {
                 SizedBox(height: 16.h),
                 SizedBox(
                   height: 100.h,
-                  child: Obx(() => ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.symmetric(horizontal: 20.w),
-                        itemCount: controller.recentMatches.length,
-                        separatorBuilder: (_, __) => SizedBox(width: 20.w),
-                        itemBuilder: (context, index) {
-                          final match = controller.recentMatches[index];
-                          return _buildMatchItem(context, match);
-                        },
-                      )),
+                  child: Obx(
+                    () => ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: EdgeInsets.symmetric(horizontal: 20.w),
+                      itemCount: controller.recentMatches.length,
+                      separatorBuilder: (_, __) => SizedBox(width: 20.w),
+                      itemBuilder: (context, index) {
+                        final match = controller.recentMatches[index];
+                        return _buildMatchItem(context, match);
+                      },
+                    ),
+                  ),
                 ),
 
                 SizedBox(height: 32.h),
@@ -90,28 +104,32 @@ class MessageScreen extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: CommonText(
                     'CHATS',
-                    color: context.appColors.textSecondary.withValues(alpha: 0.5),
+                    color: context.appColors.textSecondary.withValues(
+                      alpha: 0.5,
+                    ),
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     style: const TextStyle(letterSpacing: 1.1),
                   ),
                 ),
-                SizedBox(height: 8.h),
-                Obx(() => ListView.separated(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: controller.chats.length,
-                      separatorBuilder: (_, __) => Divider(
-                        color: context.appColors.white.withValues(alpha: 0.05),
-                        indent: 84.w,
-                        endIndent: 20.w,
-                        height: 1,
-                      ),
-                      itemBuilder: (context, index) {
-                        final chat = controller.chats[index];
-                        return _buildChatItem(context, chat);
-                      },
-                    )),
+                Obx(
+                  () => ListView.separated(
+                    shrinkWrap: true,
+                    padding: EdgeInsets.zero,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: controller.chats.length,
+                    separatorBuilder: (_, __) => Divider(
+                      color: context.appColors.white.withValues(alpha: 0.05),
+                      indent: 84.w,
+                      endIndent: 20.w,
+                      height: 1,
+                    ),
+                    itemBuilder: (context, index) {
+                      final chat = controller.chats[index];
+                      return _buildChatItem(context, chat);
+                    },
+                  ),
+                ),
               ],
             ),
           ),
@@ -132,14 +150,16 @@ class MessageScreen extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: hasStory
                     ? Border.all(
-                        color: context.appColors.buttonGradientStart.withValues(alpha: 0.5),
+                        color: context.appColors.buttonGradientStart.withValues(
+                          alpha: 0.5,
+                        ),
                         width: 2.r,
                       )
                     : null,
               ),
               child: ClipOval(
                 child: Image.network(
-                  match['avatar']!,
+                  match['avatar'] as String? ?? '',
                   width: 60.r,
                   height: 60.r,
                   fit: BoxFit.cover,
@@ -156,7 +176,10 @@ class MessageScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: context.appColors.buttonGradientStart,
                     shape: BoxShape.circle,
-                    border: Border.all(color: context.appColors.primaryColor, width: 2.r),
+                    border: Border.all(
+                      color: context.appColors.primaryColor,
+                      width: 2.r,
+                    ),
                   ),
                 ),
               ),
@@ -177,12 +200,12 @@ class MessageScreen extends StatelessWidget {
     return InkWell(
       onTap: () => Get.toNamed(AppRoutes.chat, arguments: chat),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
         child: Row(
           children: [
             ClipOval(
               child: Image.network(
-                chat['avatar'],
+                chat['avatar'] as String? ?? '',
                 width: 56.r,
                 height: 56.r,
                 fit: BoxFit.cover,
@@ -197,14 +220,16 @@ class MessageScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CommonText(
-                        chat['name'],
+                        chat['name'] as String? ?? '',
                         color: context.appColors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
                       CommonText(
-                        chat['time'],
-                        color: context.appColors.textSecondary.withValues(alpha: 0.5),
+                        chat['time'] as String? ?? '',
+                        color: context.appColors.textSecondary.withValues(
+                          alpha: 0.5,
+                        ),
                         fontSize: 12,
                       ),
                     ],
@@ -215,18 +240,21 @@ class MessageScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: CommonText(
-                          chat['lastMessage'],
-                          color: context.appColors.textSecondary.withValues(alpha: 0.7),
+                          chat['lastMessage'] as String? ?? '',
+                          color: context.appColors.textSecondary.withValues(
+                            alpha: 0.7,
+                          ),
                           fontSize: 14,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      if (chat['unreadCount'] > 0)
+                      if ((chat['unreadCount'] as num? ?? 0) > 0)
                         Container(
                           padding: EdgeInsets.all(6.r),
                           decoration: BoxDecoration(
-                            color: context.appColors.buttonGradientStart.withValues(alpha: 0.8),
+                            color: context.appColors.buttonGradientStart
+                                .withValues(alpha: 0.8),
                             shape: BoxShape.circle,
                           ),
                           child: CommonText(

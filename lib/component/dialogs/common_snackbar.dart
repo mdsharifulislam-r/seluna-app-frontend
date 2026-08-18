@@ -72,7 +72,6 @@ class CommonSnackbar {
         defaultIcon = Icons.warning_rounded;
         break;
       case SnackbarType.info:
-      default:
         backgroundColor = isDark
             ? const Color(0xFF0C4A6E).withValues(alpha: 0.65)
             : const Color(0xFFF0F9FF).withValues(alpha: 0.75);

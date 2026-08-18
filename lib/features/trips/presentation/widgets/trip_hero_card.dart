@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
@@ -45,18 +46,23 @@ class TripHeroCard extends StatelessWidget {
           children: [
             // 1. Cover Image (with errorBuilder to prevent 404 crashes)
             Positioned.fill(
-              child: Image.network(
-                image,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  color: context.appColors.surfaceSecondary,
-                  alignment: Alignment.center,
-                  child: Icon(
-                    Icons.image_not_supported_outlined,
-                    color: context.appColors.textSecondary.withValues(alpha: 0.4),
-                    size: 40.r,
-                  ),
-                ),
+              child: Builder(
+                builder: (context) {
+                  final bool isNetwork = image.startsWith('http');
+                  if (isNetwork) {
+                    return Image.network(
+                      image,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => _buildErrorState(context),
+                    );
+                  } else {
+                    return Image.file(
+                      File(image),
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => _buildErrorState(context),
+                    );
+                  }
+                },
               ),
             ),
 
@@ -168,6 +174,18 @@ class TripHeroCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildErrorState(BuildContext context) {
+    return Container(
+      color: context.appColors.surfaceSecondary,
+      alignment: Alignment.center,
+      child: Icon(
+        Icons.image_not_supported_outlined,
+        color: context.appColors.textSecondary.withValues(alpha: 0.4),
+        size: 40.r,
       ),
     );
   }

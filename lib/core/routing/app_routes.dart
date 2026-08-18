@@ -26,6 +26,8 @@ import 'package:travel_seluna_app/features/home/presentation/screen/see_all_scre
 import 'package:travel_seluna_app/features/home/presentation/screen/destination_details_screen.dart';
 import 'package:travel_seluna_app/features/match/presentation/screen/match_details_screen.dart';
 import 'package:travel_seluna_app/features/trips/presentation/screen/trip_details_screen.dart';
+import 'package:travel_seluna_app/features/trips/presentation/screen/create_trip_screen.dart';
+import 'package:travel_seluna_app/features/trips/presentation/screen/trip_created_screen.dart';
 import 'package:travel_seluna_app/features/trips/presentation/screen/edit_trip_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/friends_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/friend_details_screen.dart';
@@ -63,6 +65,8 @@ class AppRoutes {
   static const String destinationDetails = '/home/destination-details';
   static const String matchDetails = '/match/details';
   static const String tripDetails = '/trip/details';
+  static const String createTrip = '/trip/create';
+  static const String tripCreatedSuccess = '/trip/created-success';
   static const String editTrip = '/trip/edit';
   static const String friends = '/friends';
   static const String friendDetails = '/friends/details';
@@ -98,6 +102,8 @@ class AppRoutes {
     GetPage(name: destinationDetails, page: () => const DestinationDetailsScreen()),
     GetPage(name: matchDetails, page: () => const MatchDetailsScreen()),
     GetPage(name: tripDetails, page: () => const TripDetailsScreen()),
+    GetPage(name: createTrip, page: () => const CreateTripScreen()),
+    GetPage(name: tripCreatedSuccess, page: () => const TripCreatedScreen()),
     GetPage(name: editTrip, page: () => const EditTripScreen()),
     GetPage(name: friends, page: () => const FriendsScreen()),
     GetPage(name: friendDetails, page: () => const FriendDetailsScreen()),

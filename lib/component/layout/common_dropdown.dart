@@ -17,6 +17,7 @@ class CommonDropdown<T> extends StatelessWidget {
     this.borderColor,
     this.focusBorderColor,
     this.errorBorderColor,
+    this.dropdownColor,
     this.borderRadius = 12.0,
     this.contentPadding,
   });
@@ -36,6 +37,7 @@ class CommonDropdown<T> extends StatelessWidget {
   final Color? borderColor;
   final Color? focusBorderColor;
   final Color? errorBorderColor;
+  final Color? dropdownColor;
   final double borderRadius;
   final EdgeInsetsGeometry? contentPadding;
 
@@ -83,7 +85,7 @@ class CommonDropdown<T> extends StatelessWidget {
         focusedBorder: focusBorder,
         errorBorder: errorBorder,
       ),
-      dropdownColor: context.appColors.surface,
+      dropdownColor: dropdownColor ?? context.appColors.surface,
       borderRadius: BorderRadius.circular(responsiveBorderRadius),
     );
   }
