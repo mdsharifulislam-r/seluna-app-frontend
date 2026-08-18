@@ -9,6 +9,8 @@ import 'package:travel_seluna_app/features/auth/presentation/screen/reset_passwo
 import 'package:travel_seluna_app/features/auth/presentation/screen/profile_setup_name_screen.dart';
 import 'package:travel_seluna_app/features/auth/presentation/screen/profile_setup_photos_screen.dart';
 import 'package:travel_seluna_app/features/auth/presentation/screen/profile_setup_interests_screen.dart';
+import 'package:travel_seluna_app/features/message/presentation/screen/message_screen.dart';
+import 'package:travel_seluna_app/features/message/presentation/screen/chat_screen.dart';
 import 'package:travel_seluna_app/features/notifications/presentation/screen/notification_screen.dart';
 import 'package:travel_seluna_app/features/onboarding/presentation/screen/onboarding_screen.dart';
 import 'package:travel_seluna_app/features/profile/presentation/screen/profile_screen.dart';
@@ -26,6 +28,7 @@ import 'package:travel_seluna_app/features/match/presentation/screen/match_detai
 import 'package:travel_seluna_app/features/trips/presentation/screen/trip_details_screen.dart';
 import 'package:travel_seluna_app/features/trips/presentation/screen/edit_trip_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/friends_screen.dart';
+import 'package:travel_seluna_app/features/friends/presentation/screen/friend_details_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/connection_requests_screen.dart';
 import 'package:travel_seluna_app/features/legal/presentation/screen/community_guidelines_screen.dart';
 import 'package:travel_seluna_app/features/legal/presentation/screen/terms_conditions_screen.dart';
@@ -49,6 +52,7 @@ class AppRoutes {
   static const String notifications = '/notifications';
   static const String settings = '/settings';
   static const String profile = '/profile';
+  static const String chat = '/chat';
   static const String editProfile = '/profile/edit';
   static const String noInternet = '/no-internet';
   static const String updateRequired = '/update-required';
@@ -61,6 +65,7 @@ class AppRoutes {
   static const String tripDetails = '/trip/details';
   static const String editTrip = '/trip/edit';
   static const String friends = '/friends';
+  static const String friendDetails = '/friends/details';
   static const String connectionRequests = '/friends/connection-requests';
   static const String communityGuidelines = '/legal/community-guidelines';
   static const String termsConditions = '/legal/terms-conditions';
@@ -82,6 +87,7 @@ class AppRoutes {
     GetPage(name: notifications, page: () => const NotificationScreen()),
     GetPage(name: settings, page: () => const SettingsScreen()),
     GetPage(name: profile, page: () => const ProfileScreen()),
+    GetPage(name: chat, page: () => const ChatScreen()),
     GetPage(name: editProfile, page: () => const EditProfileScreen()),
     GetPage(name: noInternet, page: () => const NoInternetScreen()),
     GetPage(name: updateRequired, page: () => const UpdateRequiredScreen()),
@@ -94,6 +100,7 @@ class AppRoutes {
     GetPage(name: tripDetails, page: () => const TripDetailsScreen()),
     GetPage(name: editTrip, page: () => const EditTripScreen()),
     GetPage(name: friends, page: () => const FriendsScreen()),
+    GetPage(name: friendDetails, page: () => const FriendDetailsScreen()),
     GetPage(name: connectionRequests, page: () => const ConnectionRequestsScreen()),
     GetPage(name: communityGuidelines, page: () => const CommunityGuidelinesScreen()),
     GetPage(name: termsConditions, page: () => const TermsConditionsScreen()),

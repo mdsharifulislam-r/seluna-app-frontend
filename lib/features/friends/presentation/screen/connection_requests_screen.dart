@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/features/friends/presentation/controller/friends_controller.dart';
+import 'package:travel_seluna_app/features/friends/presentation/screen/friend_details_screen.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class ConnectionRequestsScreen extends StatelessWidget {
@@ -54,6 +56,15 @@ class ConnectionRequestsScreen extends StatelessWidget {
                 avatar: request['avatar'] ?? '',
                 onConnect: () => controller.acceptRequest(index),
                 onDecline: () => controller.declineRequest(index),
+                onTap: () {
+                  Get.toNamed(
+                    AppRoutes.friendDetails,
+                    arguments: {
+                      'friend': request,
+                      'relationType': FriendRelationType.request,
+                    },
+                  );
+                },
               );
             },
           );
@@ -69,8 +80,11 @@ class ConnectionRequestsScreen extends StatelessWidget {
     required String avatar,
     required VoidCallback onConnect,
     required VoidCallback onDecline,
+    required VoidCallback onTap,
   }) {
-    return Container(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       decoration: BoxDecoration(
         color: context.appColors.white.withValues(alpha: 0.03),
@@ -186,6 +200,7 @@ class ConnectionRequestsScreen extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }

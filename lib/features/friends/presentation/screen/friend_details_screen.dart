@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/utils/constants/app_string.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
@@ -41,7 +42,7 @@ class FriendDetailsScreen extends StatelessWidget {
     final String tripDates = "2026-08-15 - 2026-08-22";
 
     return Scaffold(
-      bottomNavigationBar: _buildBottomActions(context, relationType),
+      bottomNavigationBar: _buildBottomActions(context, relationType, name, avatar),
       body: MainBackground(
         showAppBar: false,
         child: SingleChildScrollView(
@@ -311,7 +312,7 @@ class FriendDetailsScreen extends StatelessWidget {
     });
   }
 
-  Widget _buildBottomActions(BuildContext context, FriendRelationType relationType) {
+  Widget _buildBottomActions(BuildContext context, FriendRelationType relationType, String name, String avatar) {
     return Container(
       padding: EdgeInsets.only(
         left: 20.w,
@@ -319,24 +320,35 @@ class FriendDetailsScreen extends StatelessWidget {
         bottom: 24.h + MediaQuery.of(context).padding.bottom,
         top: 10.h,
       ),
-      color: Colors.transparent,
+      color: context.appColors.secondary,
       child: relationType == FriendRelationType.request
           ? Row(
               children: [
-                Expanded(child: _buildActionButton(context, "Connect", Icons.person_add_alt_1_rounded, isPrimary: true)),
+                Expanded(child: _buildActionButton(context, "Connect", Icons.person_add_alt_1_rounded, isPrimary: true, onTap: () {})),
                 SizedBox(width: 12.w),
-                Expanded(child: _buildActionButton(context, "Decline", Icons.close_rounded, isPrimary: false)),
+                Expanded(child: _buildActionButton(context, "Decline", Icons.close_rounded, isPrimary: false, onTap: () {})),
               ],
             )
           : relationType == FriendRelationType.suggested
-              ? _buildActionButton(context, "Connect", Icons.person_add_alt_1_rounded, isPrimary: true)
-              : _buildActionButton(context, "Send message", Icons.chat_bubble_outline_rounded, isPrimary: true),
+              ? _buildActionButton(context, "Connect", Icons.person_add_alt_1_rounded, isPrimary: true, onTap: () {})
+              : _buildActionButton(
+                  context,
+                  "Send message",
+                  Icons.chat_bubble_outline_rounded,
+                  isPrimary: true,
+                  onTap: () {
+                    Get.toNamed(AppRoutes.chat, arguments: {
+                      'name': name,
+                      'avatar': avatar,
+                    });
+                  },
+                ),
     );
   }
 
-  Widget _buildActionButton(BuildContext context, String label, IconData icon, {required bool isPrimary}) {
+  Widget _buildActionButton(BuildContext context, String label, IconData icon, {required bool isPrimary, required VoidCallback onTap}) {
     return GestureDetector(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         height: 52.h,
         decoration: BoxDecoration(
@@ -348,8 +360,8 @@ class FriendDetailsScreen extends StatelessWidget {
                   end: Alignment.bottomCenter,
                 )
               : null,
-          color: isPrimary ? null : context.appColors.white.withValues(alpha: 0.06),
-          border: isPrimary ? null : Border.all(color: context.appColors.white.withValues(alpha: 0.1)),
+          color: isPrimary ? null : context.appColors.white.withValues(alpha: 0.1),
+          border: isPrimary ? null : Border.all(color: context.appColors.white.withValues(alpha: 0.2)),
         ),
         alignment: Alignment.center,
         child: Row(

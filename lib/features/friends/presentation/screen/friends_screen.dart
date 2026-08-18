@@ -5,6 +5,7 @@ import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/features/friends/presentation/controller/friends_controller.dart';
+import 'package:travel_seluna_app/features/friends/presentation/screen/friend_details_screen.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class FriendsScreen extends StatelessWidget {
@@ -40,7 +41,13 @@ class FriendsScreen extends StatelessWidget {
                     location: friend['location'] ?? '',
                     avatar: friend['avatar'] ?? '',
                     onTap: () {
-                      // Navigate to profile
+                      Get.toNamed(
+                        AppRoutes.friendDetails,
+                        arguments: {
+                          'friend': friend,
+                          'relationType': FriendRelationType.friend,
+                        },
+                      );
                     },
                   ),
                 );
@@ -75,7 +82,13 @@ class FriendsScreen extends StatelessWidget {
                     avatar: suggested['avatar'] ?? '',
                     onConnect: () => controller.connectSuggested(index),
                     onTap: () {
-                      // Navigate to profile
+                      Get.toNamed(
+                        AppRoutes.friendDetails,
+                        arguments: {
+                          'friend': suggested,
+                          'relationType': FriendRelationType.suggested,
+                        },
+                      );
                     },
                   ),
                 );
