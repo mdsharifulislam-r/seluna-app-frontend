@@ -11,6 +11,7 @@ import 'package:travel_seluna_app/features/auth/presentation/screen/profile_setu
 import 'package:travel_seluna_app/features/auth/presentation/screen/profile_setup_interests_screen.dart';
 import 'package:travel_seluna_app/features/notifications/presentation/screen/notification_screen.dart';
 import 'package:travel_seluna_app/features/onboarding/presentation/screen/onboarding_screen.dart';
+import 'package:travel_seluna_app/features/profile/presentation/screen/profile_screen.dart';
 import 'package:travel_seluna_app/features/profile/presentation/screen/edit_profile_screen.dart';
 import 'package:travel_seluna_app/features/settings/presentation/screen/settings_screen.dart';
 import 'package:travel_seluna_app/features/splash/presentation/screen/splash_screen.dart';
@@ -47,6 +48,7 @@ class AppRoutes {
   static const String mainBottomNavScreen = '/main-bottom-nav-screen';
   static const String notifications = '/notifications';
   static const String settings = '/settings';
+  static const String profile = '/profile';
   static const String editProfile = '/profile/edit';
   static const String noInternet = '/no-internet';
   static const String updateRequired = '/update-required';
@@ -79,6 +81,7 @@ class AppRoutes {
     GetPage(name: mainBottomNavScreen, page: () => const MainBottomNavScreen()),
     GetPage(name: notifications, page: () => const NotificationScreen()),
     GetPage(name: settings, page: () => const SettingsScreen()),
+    GetPage(name: profile, page: () => const ProfileScreen()),
     GetPage(name: editProfile, page: () => const EditProfileScreen()),
     GetPage(name: noInternet, page: () => const NoInternetScreen()),
     GetPage(name: updateRequired, page: () => const UpdateRequiredScreen()),

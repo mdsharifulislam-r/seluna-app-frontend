@@ -79,7 +79,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
           GestureDetector(
             onTap: () {
               Get.back();
-              Get.toNamed(AppRoutes.editProfile);
+              Get.toNamed(AppRoutes.profile);
             },
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),

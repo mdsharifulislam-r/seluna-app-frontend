@@ -56,18 +56,21 @@ class HomeHeader extends StatelessWidget {
                 SizedBox(width: 12.w),
 
                 // Profile Image Avatar
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10.r),
-                  child: Image.network(
-                    'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
-                    width: 40.r,
-                    height: 40.r,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => Container(
+                GestureDetector(
+                  onTap: () => Get.toNamed(AppRoutes.profile),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10.r),
+                    child: Image.network(
+                      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
                       width: 40.r,
                       height: 40.r,
-                      color: Colors.grey,
-                      child: const Icon(Icons.person, color: Colors.white),
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        width: 40.r,
+                        height: 40.r,
+                        color: Colors.grey,
+                        child: const Icon(Icons.person, color: Colors.white),
+                      ),
                     ),
                   ),
                 ),
