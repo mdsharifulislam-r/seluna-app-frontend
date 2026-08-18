@@ -6,6 +6,7 @@ import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
+import 'package:travel_seluna_app/utils/constants/app_string.dart';
 
 class CommonDrawer extends StatefulWidget {
   const CommonDrawer({super.key});
@@ -19,23 +20,11 @@ class _CommonDrawerState extends State<CommonDrawer> {
 
   Future<void> logOut() async {
     await storage.clearUser();
-    // storage.setBool(StorageKeys.onboardingSeen, false);
     Get.offAllNamed(AppRoutes.login);
   }
 
-  void _navigateTo(String route) {
-    // If we're already on that route, just close the drawer
-    if (Get.currentRoute == route) {
-      Get.back();
-      return;
-    }
-    // Close drawer and navigate
-    Get.back();
-    Get.offAllNamed(route);
-  }
-
   void _showLogoutDialog(BuildContext context) {
-    Get.back();
+    Get.back(); // close drawer
 
     CommonDialog.showWarning(
       onPrimaryTap: () async {
@@ -44,68 +33,182 @@ class _CommonDrawerState extends State<CommonDrawer> {
       showCloseButton: false,
       context: context,
       title: "Log-Out",
-      subtitle: "Are you sure want to logout",
+      subtitle: "Are you sure want to logout?",
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
     return Drawer(
-      backgroundColor: context.appColors.background,
+      backgroundColor: context.appColors.primaryColor,
       elevation: 0,
-      width: 280.w,
+      width: MediaQuery.of(context).size.width * 0.82,
       child: Column(
         children: [
-          // Header - Premium User Profile Card
-          _buildProfileHeader(context, isDark),
-
-          // Drawer Body - Scrolling Menu List
-          Expanded(
-            child: ListView(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
+          // 1. Drawer Header Row (MENU + Close button)
+          Padding(
+            padding: EdgeInsets.only(
+              top: MediaQuery.of(context).padding.top + 16.h,
+              left: 20.w,
+              right: 16.w,
+              bottom: 12.h,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildMenuItem(
-                  context: context,
-                  icon: Icons.help_outline_sharp,
-                  label: 'Help & support',
-                  route: AppRoutes.mainBottomNavScreen,
+                CommonText(
+                  'MENU',
+                  color: context.appColors.buttonGradientStart,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  style: const TextStyle(letterSpacing: 1.2),
                 ),
-                Divider(
-                  height: 32.h,
-                  thickness: 0.5.r,
-                  color: theme.dividerColor,
+                GestureDetector(
+                  onTap: () => Get.back(),
+                  child: Icon(
+                    Icons.close_rounded,
+                    color: context.appColors.white.withValues(alpha: 0.6),
+                    size: 20.r,
+                  ),
                 ),
-
-                // Theme Toggle Tile
-                _buildThemeToggle(context, isDark),
               ],
             ),
           ),
 
-          // Drawer Footer - Logout
+          // 2. Profile Row Area
+          GestureDetector(
+            onTap: () {
+              Get.back();
+              Get.toNamed(AppRoutes.editProfile);
+            },
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+              color: context.appColors.transparent,
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16.r),
+                    child: Image.network(
+                      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800',
+                      width: 48.r,
+                      height: 48.r,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        width: 48.r,
+                        height: 48.r,
+                        color: context.appColors.surfaceSecondary,
+                        child: Icon(
+                          Icons.person,
+                          color: context.appColors.textSecondary,
+                          size: 22.r,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 14.w),
+                  Expanded(
+                    child: CommonText(
+                      'MD NAZMUL',
+                      color: context.appColors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: context.appColors.textSecondary.withValues(alpha: 0.6),
+                    size: 20.r,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Divider(
+            color: context.appColors.white.withValues(alpha: 0.05),
+            height: 16.h,
+            thickness: 1.r,
+          ),
+
+          // 3. Scrollable List Body
+          Expanded(
+            child: ListView(
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+              children: [
+                // SOCIAL SECTION
+                _buildSectionHeader('SOCIAL'),
+                _buildDrawerItem(
+                  context,
+                  icon: Icons.people_alt_outlined,
+                  label: 'Friends',
+                  badge: '2',
+                  onTap: () {
+                    Get.back();
+                    Get.toNamed(AppRoutes.friends);
+                  },
+                ),
+                SizedBox(height: 16.h),
+
+                // YOUR LIBRARY SECTION
+                _buildSectionHeader('YOUR LIBRARY'),
+                _buildDrawerItem(
+                  context,
+                  icon: Icons.bookmark_border_rounded,
+                  label: 'Saved',
+                  onTap: () {
+                    Get.back();
+                  },
+                ),
+                SizedBox(height: 16.h),
+
+                // SUPPORT SECTION
+                _buildSectionHeader('SUPPORT'),
+                _buildDrawerItem(
+                  context,
+                  icon: Icons.favorite_border_rounded,
+                  label: 'Community guidelines',
+                  onTap: () {
+                    Get.back();
+                    Get.toNamed(AppRoutes.communityGuidelines);
+                  },
+                ),
+                _buildDrawerItem(
+                  context,
+                  icon: Icons.description_outlined,
+                  label: 'Terms & conditions',
+                  onTap: () {
+                    Get.back();
+                    Get.toNamed(AppRoutes.termsConditions);
+                  },
+                ),
+                _buildDrawerItem(
+                  context,
+                  icon: Icons.shield_outlined,
+                  label: 'Privacy policy',
+                  onTap: () {
+                    Get.back();
+                    Get.toNamed(AppRoutes.privacyPolicy);
+                  },
+                ),
+              ],
+            ),
+          ),
+
+          // 4. Log out Bottom Footer item
+          Divider(
+            color: context.appColors.white.withValues(alpha: 0.05),
+            height: 1.h,
+            thickness: 1.r,
+          ),
           SafeArea(
             top: false,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-              child: ListTile(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+              child: _buildDrawerItem(
+                context,
+                icon: Icons.logout_rounded,
+                label: 'Log out',
                 onTap: () => _showLogoutDialog(context),
-                leading: Icon(
-                  Icons.logout_rounded,
-                  color: theme.colorScheme.error,
-                  size: 22.r,
-                ),
-                title: CommonText(
-                  'Logout',
-                  fontWeight: FontWeight.w500,
-                  color: theme.colorScheme.error,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                tileColor: theme.colorScheme.error.withValues(alpha: 0.08),
               ),
             ),
           ),
@@ -114,97 +217,87 @@ class _CommonDrawerState extends State<CommonDrawer> {
     );
   }
 
-  Widget _buildProfileHeader(BuildContext context, bool isDark) {
-    final theme = Theme.of(context);
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(20.w, 60.h, 20.w, 24.h),
-      decoration: BoxDecoration(
-        color: context.appColors.background,
-        border: Border(
-          bottom: BorderSide(color: context.appColors.border, width: 1.r),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                radius: 28.r,
-                backgroundColor: theme.primaryColor.withValues(alpha: 0.15),
-                child: Icon(
-                  Icons.person_rounded,
-                  size: 28.r,
-                  color: theme.primaryColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 16.h),
-          CommonText('MD EBRAHIM NAZMUL', fontWeight: FontWeight.bold),
-          SizedBox(height: 4.h),
-          CommonText('ibrahimsparktech@gmail.com', color: Colors.grey),
-        ],
+  Widget _buildSectionHeader(String text) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 12.h, top: 8.h),
+      child: CommonText(
+        text,
+        color: context.appColors.textSecondary.withValues(alpha: 0.5),
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        style: const TextStyle(letterSpacing: 0.8),
       ),
     );
   }
 
-  Widget _buildMenuItem({
-    required BuildContext context,
+  Widget _buildDrawerItem(
+    BuildContext context, {
     required IconData icon,
     required String label,
-    required String route,
+    String? badge,
+    required VoidCallback onTap,
   }) {
-    final isSelected = Get.currentRoute == route;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 8.h),
+        color: context.appColors.transparent,
+        child: Row(
+          children: [
+            // Dark icon container box
+            Container(
+              width: 36.r,
+              height: 36.r,
+              decoration: BoxDecoration(
+                color: context.appColors.white.withValues(alpha: 0.03),
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              alignment: Alignment.center,
+              child: Icon(
+                icon,
+                color: context.appColors.textSecondary.withValues(alpha: 0.8),
+                size: 18.r,
+              ),
+            ),
+            SizedBox(width: 14.w),
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: 6.h),
-      child: ListTile(
-        onTap: () => _navigateTo(route),
-        leading: Icon(
-          icon,
-          color: isSelected
-              ? context.appColors.primary
-              : context.appColors.textSecondary,
-          size: 22.r,
-        ),
-        title: CommonText(
-          label,
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-          color: isSelected ? context.appColors.text : null,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        selected: isSelected,
-        selectedTileColor: context.appColors.primary.withValues(alpha: 0.8),
-        splashColor: context.appColors.primary.withValues(alpha: 0.8),
-      ),
-    );
-  }
+            // Item Name
+            Expanded(
+              child: CommonText(
+                label,
+                color: context.appColors.white.withValues(alpha: 0.9),
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
 
-  Widget _buildThemeToggle(BuildContext context, bool isDark) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 6.h),
-      child: SwitchListTile(
-        value: isDark,
-        onChanged: (bool val) {
-          Get.changeThemeMode(val ? ThemeMode.dark : ThemeMode.light);
-        },
-        secondary: Icon(
-          isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
-          color: context.appColors.primary,
-          size: 22.r,
+            // Optional circular orange/brown badge
+            if (badge != null) ...[
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                decoration: BoxDecoration(
+                  color: context.appColors.buttonGradientStart,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: CommonText(
+                  badge,
+                  color: context.appColors.white,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              SizedBox(width: 10.w),
+            ],
+
+            // Right Chevron
+            Icon(
+              Icons.chevron_right_rounded,
+              color: context.appColors.textSecondary.withValues(alpha: 0.4),
+              size: 18.r,
+            ),
+          ],
         ),
-        title: CommonText(
-          isDark ? 'Dark Mode' : 'Light Mode',
-          fontWeight: FontWeight.w500,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        activeColor: context.appColors.primary,
       ),
     );
   }

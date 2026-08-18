@@ -127,6 +127,9 @@ class TripsController extends BaseController {
         'durationDays': 7,
         'latitude': 48.8566,
         'longitude': 2.3522,
+        'ownerName': 'Isabella Chen',
+        'ownerAvatar': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200',
+        'ownerRelation': 'Friend',
       },
       {
         'title': 'Tokyo Lights',
@@ -142,6 +145,9 @@ class TripsController extends BaseController {
         'durationDays': 6,
         'latitude': 35.6762,
         'longitude': 139.6503,
+        'ownerName': 'Ava Laurent',
+        'ownerAvatar': 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200',
+        'ownerRelation': 'Friend',
       },
       {
         'title': 'Paris Autumn',
@@ -157,6 +163,9 @@ class TripsController extends BaseController {
         'durationDays': 7,
         'latitude': 48.8566,
         'longitude': 2.3522,
+        'ownerName': 'Sophie Martin',
+        'ownerAvatar': 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200',
+        'ownerRelation': 'Mutual',
       },
       {
         'title': 'Tokyo Lights',
@@ -172,6 +181,9 @@ class TripsController extends BaseController {
         'durationDays': 6,
         'latitude': 35.6762,
         'longitude': 139.6503,
+        'ownerName': 'Maya Rivera',
+        'ownerAvatar': 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200',
+        'ownerRelation': 'Friend',
       },
       {
         'title': 'Paris Autumn',
@@ -187,6 +199,9 @@ class TripsController extends BaseController {
         'durationDays': 7,
         'latitude': 48.8566,
         'longitude': 2.3522,
+        'ownerName': 'Emma Thompson',
+        'ownerAvatar': 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200',
+        'ownerRelation': 'Mutual',
       },
       {
         'title': 'Tokyo Lights',
@@ -202,6 +217,9 @@ class TripsController extends BaseController {
         'durationDays': 6,
         'latitude': 35.6762,
         'longitude': 139.6503,
+        'ownerName': 'Isabella Chen',
+        'ownerAvatar': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200',
+        'ownerRelation': 'Friend',
       },
     ]);
 

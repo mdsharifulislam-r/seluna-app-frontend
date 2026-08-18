@@ -6,6 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/component/text_field/common_text_field.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
+import 'package:travel_seluna_app/features/match/presentation/controller/match_controller.dart';
 import 'package:travel_seluna_app/features/trips/presentation/controller/trips_controller.dart';
 import 'package:travel_seluna_app/utils/constants/app_string.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
@@ -62,6 +64,9 @@ class TripDetailsScreen extends GetView<TripsController> {
       final double lat = _getDouble(trip, 'latitude');
       final double lng = _getDouble(trip, 'longitude');
       final bool isMyTrip = trip['isMyTrip'] == true;
+      final String ownerName = _getString(trip, 'ownerName');
+      final String ownerAvatar = _getString(trip, 'ownerAvatar');
+      final String ownerRelation = _getString(trip, 'ownerRelation');
 
       final isActive = status == 'Active Now';
 
@@ -338,6 +343,17 @@ class TripDetailsScreen extends GetView<TripsController> {
                         SizedBox(height: 24.h),
                       ],
 
+                      // Planned By section (only for other people's trips)
+                      if (!isMyTrip && ownerName.isNotEmpty) ...[
+                        _buildPlannedBySection(
+                          context,
+                          ownerName: ownerName,
+                          ownerAvatar: ownerAvatar,
+                          ownerRelation: ownerRelation,
+                        ),
+                        SizedBox(height: 24.h),
+                      ],
+
                       // Destination Interactive Map Section
                       Row(
                         children: [
@@ -428,25 +444,32 @@ class TripDetailsScreen extends GetView<TripsController> {
         left: 20.w,
         right: 20.w,
         bottom: 24.h + MediaQuery.of(context).padding.bottom,
-        top: 10.h,
+        top: 14.h,
       ),
-      color: context.appColors.transparent,
+      decoration: BoxDecoration(
+        color: context.appColors.primaryColor,
+        border: Border(
+          top: BorderSide(
+            color: context.appColors.white.withValues(alpha: 0.05),
+            width: 1.r,
+          ),
+        ),
+      ),
       child: Row(
         children: [
           // Directions Button
           Expanded(
-            flex: isMyTrip ? 9 : 10,
             child: GestureDetector(
               onTap: () => _launchDirections(lat, lng),
               child: Container(
                 height: 48.h,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24.r),
+                  borderRadius: BorderRadius.circular(16.r),
                   border: Border.all(
                     color: context.appColors.white.withValues(alpha: 0.15),
                     width: 1.r,
                   ),
-                  color: context.appColors.white.withValues(alpha: 0.02),
+                  color: context.appColors.primary,
                 ),
                 alignment: Alignment.center,
                 child: Row(
@@ -473,13 +496,12 @@ class TripDetailsScreen extends GetView<TripsController> {
             SizedBox(width: 12.w),
             // Edit Button (shown only for my trips)
             Expanded(
-              flex: 10,
               child: GestureDetector(
-                onTap: () => _showEditBottomSheet(context, title, desc, dates),
+                onTap: () => Get.toNamed(AppRoutes.editTrip),
                 child: Container(
                   height: 48.h,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24.r),
+                    borderRadius: BorderRadius.circular(16.r),
                     gradient: LinearGradient(
                       colors: [
                         context.appColors.buttonGradientStart,
@@ -501,6 +523,97 @@ class TripDetailsScreen extends GetView<TripsController> {
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  Widget _buildPlannedBySection(
+    BuildContext context, {
+    required String ownerName,
+    required String ownerAvatar,
+    required String ownerRelation,
+  }) {
+    return GestureDetector(
+      onTap: () {
+        // Navigate to match details screen with owner profile
+        final matchController = Get.find<MatchController>();
+        matchController.viewProfileDetails({
+          'name': ownerName,
+          'image': ownerAvatar,
+          'age': 28,
+          'location': 'Traveler',
+          'matchPercentage': 85,
+          'bio': 'Fellow traveler who loves exploring new destinations.',
+          'interests': ['Travel', 'Culture', 'Adventure'],
+          'trips': [
+            {'location': 'Multiple destinations', 'dates': 'Various dates'},
+          ],
+        });
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        decoration: BoxDecoration(
+          color: context.appColors.white.withValues(alpha: 0.04),
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(
+            color: context.appColors.white.withValues(alpha: 0.06),
+            width: 1.r,
+          ),
+        ),
+        child: Row(
+          children: [
+            ClipOval(
+              child: Image.network(
+                ownerAvatar,
+                width: 48.r,
+                height: 48.r,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  width: 48.r,
+                  height: 48.r,
+                  color: context.appColors.white.withValues(alpha: 0.1),
+                  child: Icon(
+                    Icons.person,
+                    color: context.appColors.textSecondary,
+                    size: 24.r,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: 14.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CommonText(
+                    'Planned by',
+                    color: context.appColors.textSecondary.withValues(alpha: 0.5),
+                    fontSize: 12,
+                  ),
+                  SizedBox(height: 2.h),
+                  CommonText(
+                    ownerName,
+                    color: context.appColors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  SizedBox(height: 2.h),
+                  CommonText(
+                    ownerRelation,
+                    color: context.appColors.buttonGradientStart,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.person_outline_rounded,
+              color: context.appColors.textSecondary.withValues(alpha: 0.4),
+              size: 22.r,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -530,7 +643,7 @@ class TripDetailsScreen extends GetView<TripsController> {
             GestureDetector(
               onTap: () {
                 Get.back(); // close sheets menu
-                _showEditBottomSheet(context, title, desc, dates);
+                Get.toNamed(AppRoutes.editTrip);
               },
               child: Container(
                 padding: EdgeInsets.symmetric(vertical: 14.h),

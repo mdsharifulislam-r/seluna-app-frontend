@@ -23,6 +23,12 @@ import 'package:travel_seluna_app/features/home/presentation/screen/see_all_scre
 import 'package:travel_seluna_app/features/home/presentation/screen/destination_details_screen.dart';
 import 'package:travel_seluna_app/features/match/presentation/screen/match_details_screen.dart';
 import 'package:travel_seluna_app/features/trips/presentation/screen/trip_details_screen.dart';
+import 'package:travel_seluna_app/features/trips/presentation/screen/edit_trip_screen.dart';
+import 'package:travel_seluna_app/features/friends/presentation/screen/friends_screen.dart';
+import 'package:travel_seluna_app/features/friends/presentation/screen/connection_requests_screen.dart';
+import 'package:travel_seluna_app/features/legal/presentation/screen/community_guidelines_screen.dart';
+import 'package:travel_seluna_app/features/legal/presentation/screen/terms_conditions_screen.dart';
+import 'package:travel_seluna_app/features/legal/presentation/screen/privacy_policy_screen.dart';
 
 class AppRoutes {
   AppRoutes._();
@@ -51,6 +57,12 @@ class AppRoutes {
   static const String destinationDetails = '/home/destination-details';
   static const String matchDetails = '/match/details';
   static const String tripDetails = '/trip/details';
+  static const String editTrip = '/trip/edit';
+  static const String friends = '/friends';
+  static const String connectionRequests = '/friends/connection-requests';
+  static const String communityGuidelines = '/legal/community-guidelines';
+  static const String termsConditions = '/legal/terms-conditions';
+  static const String privacyPolicy = '/legal/privacy-policy';
 
   final List<GetPage<dynamic>> routes = [
     GetPage(name: splash, page: () => const SplashScreen()),
@@ -77,6 +89,12 @@ class AppRoutes {
     GetPage(name: destinationDetails, page: () => const DestinationDetailsScreen()),
     GetPage(name: matchDetails, page: () => const MatchDetailsScreen()),
     GetPage(name: tripDetails, page: () => const TripDetailsScreen()),
+    GetPage(name: editTrip, page: () => const EditTripScreen()),
+    GetPage(name: friends, page: () => const FriendsScreen()),
+    GetPage(name: connectionRequests, page: () => const ConnectionRequestsScreen()),
+    GetPage(name: communityGuidelines, page: () => const CommunityGuidelinesScreen()),
+    GetPage(name: termsConditions, page: () => const TermsConditionsScreen()),
+    GetPage(name: privacyPolicy, page: () => const PrivacyPolicyScreen()),
   ];
 
   final unknownRoute = GetPage(
