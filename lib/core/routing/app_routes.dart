@@ -19,6 +19,10 @@ import 'package:travel_seluna_app/features/system/presentation/screen/maintenanc
 import 'package:travel_seluna_app/features/system/presentation/screen/no_internet_screen.dart';
 import 'package:travel_seluna_app/features/system/presentation/screen/update_required_screen.dart';
 import 'package:travel_seluna_app/component/main_bottom_nav/main_bottom_nav_screen.dart';
+import 'package:travel_seluna_app/features/home/presentation/screen/see_all_screen.dart';
+import 'package:travel_seluna_app/features/home/presentation/screen/destination_details_screen.dart';
+import 'package:travel_seluna_app/features/match/presentation/screen/match_details_screen.dart';
+import 'package:travel_seluna_app/features/trips/presentation/screen/trip_details_screen.dart';
 
 class AppRoutes {
   AppRoutes._();
@@ -43,6 +47,10 @@ class AppRoutes {
   static const String maintenance = '/maintenance';
   static const String error = '/error';
   static const String changePassword = '/change-password-screen';
+  static const String seeAll = '/home/see-all';
+  static const String destinationDetails = '/home/destination-details';
+  static const String matchDetails = '/match/details';
+  static const String tripDetails = '/trip/details';
 
   final List<GetPage<dynamic>> routes = [
     GetPage(name: splash, page: () => const SplashScreen()),
@@ -65,6 +73,10 @@ class AppRoutes {
     GetPage(name: maintenance, page: () => const MaintenanceScreen()),
     GetPage(name: error, page: () => const ErrorScreen()),
     GetPage(name: changePassword, page: () => const ChangePasswordScreen()),
+    GetPage(name: seeAll, page: () => const SeeAllScreen()),
+    GetPage(name: destinationDetails, page: () => const DestinationDetailsScreen()),
+    GetPage(name: matchDetails, page: () => const MatchDetailsScreen()),
+    GetPage(name: tripDetails, page: () => const TripDetailsScreen()),
   ];
 
   final unknownRoute = GetPage(

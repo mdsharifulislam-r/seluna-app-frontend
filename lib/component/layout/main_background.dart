@@ -35,10 +35,10 @@ class MainBackground extends StatelessWidget {
       color: const Color(0xFF14100E),
       child: Stack(
         children: [
-          // Background SVG Asset using bg3
+          // Background SVG Asset using bg4
           Positioned.fill(
             child: SvgPicture.asset(
-              AppIcons.bg3,
+              AppIcons.bg4,
               fit: BoxFit.cover,
             ),
           ),
@@ -62,53 +62,62 @@ class MainBackground extends StatelessWidget {
               height: appBarHeight,
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: NavigationToolbar(
-                  leading: showBack
-                      ? Builder(
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    if (showBack)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Builder(
                           builder: (context) {
                             final ModalRoute<dynamic>? parentRoute = ModalRoute.of(context);
                             final bool canPop = parentRoute?.canPop ?? false;
                             if (!canPop) return const SizedBox.shrink();
 
-                            return Align(
-                              alignment: Alignment.centerLeft,
-                              child: GestureDetector(
-                                onTap: onBackTap ?? () => Navigator.maybePop(context),
-                                child: Container(
-                                  width: 40.r,
-                                  height: 40.r,
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFF1C1917), // Dark circular background
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(
-                                    Icons.arrow_back,
-                                    color: Colors.white,
-                                    size: 20,
-                                  ),
+                            return GestureDetector(
+                              onTap: onBackTap ?? () => Navigator.maybePop(context),
+                              child: Container(
+                                width: 40.r,
+                                height: 40.r,
+                                decoration: const BoxDecoration(
+                                  color: Color(0xFF1C1917), // Dark circular background
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.arrow_back,
+                                  color: Colors.white,
+                                  size: 20,
                                 ),
                               ),
                             );
                           },
-                        )
-                      : null,
-                  middle: titleWidget ??
-                      (title != null
-                          ? CommonText(
-                              title!,
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                              textAlign: TextAlign.center,
-                            )
-                          : null),
-                  trailing: actions != null
-                      ? Row(
+                        ),
+                      ),
+                    if (titleWidget != null)
+                      titleWidget!
+                    else if (title != null)
+                      Positioned(
+                        left: 56.w,
+                        right: 56.w,
+                        child: CommonText(
+                          title!,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    if (actions != null)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: actions!,
-                        )
-                      : null,
-                  centerMiddle: true,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),

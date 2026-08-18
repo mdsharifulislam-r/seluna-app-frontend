@@ -93,18 +93,17 @@ class HomeHeader extends StatelessWidget {
                             color: Colors.white,
                             fontFamily: 'Outfit',
                           ),
-                          children: const [
-                            TextSpan(
+                          children: [
+                            const TextSpan(
                               text: "Where are you going ",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                              )
-
+                              ),
                             ),
                             TextSpan(
                               text: "next?",
                               style: TextStyle(
-                                color: Color(0xFFAC7E5D),
+                                color: context.appColors.buttonGradientStart,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -150,8 +149,8 @@ class HomeHeader extends StatelessWidget {
                       child: Container(
                         width: 8.r,
                         height: 8.r,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFFEA4335), // Red badge color
+                        decoration: BoxDecoration(
+                          color: context.appColors.error, // Red badge color
                           shape: BoxShape.circle,
                         ),
                       ),

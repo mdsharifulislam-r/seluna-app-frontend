@@ -76,7 +76,7 @@ class ExploreCategories extends StatelessWidget {
                     children: [
                       Icon(
                         item.icon,
-                        color: const Color(0xFFAC7E5D), // Gold/Brown accent
+                        color: context.appColors.buttonGradientStart, // Gold/Brown accent
                         size: 26.r,
                       ),
                       SizedBox(height: 8.h),

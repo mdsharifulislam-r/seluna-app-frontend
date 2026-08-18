@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class _DealItem {
   final String image;
   final String discount;
-  final Color badgeColor;
+  final String badgeColor;
   final String title;
   final String location;
 
@@ -26,14 +28,14 @@ class ExclusiveDeals extends StatelessWidget {
     _DealItem(
       image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500',
       discount: '20% off',
-      badgeColor: Color(0xFF0284C7), // Blue capsule
+      badgeColor: 'info', // Blue capsule
       title: 'Lisbon stay',
       location: 'Lisbon',
     ),
     _DealItem(
       image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500',
       discount: '15% off',
-      badgeColor: Color(0xFF57534E), // Grey/stone capsule
+      badgeColor: 'stone', // Grey/stone capsule
       title: 'Bali retreat',
       location: 'Ubud',
     ),
@@ -57,12 +59,16 @@ class ExclusiveDeals extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
               GestureDetector(
-                onTap: () {
-                  // View all trigger placeholder
-                },
-                child: const CommonText(
+                onTap: () => Get.toNamed(
+                  AppRoutes.seeAll,
+                  arguments: {
+                    'title': 'Exclusive deals',
+                    'type': 'deals',
+                  },
+                ),
+                child: CommonText(
                   "See all",
-                  color: Color(0xFFAC7E5D), // Gold/Brown accent
+                  color: context.appColors.buttonGradientStart, // Gold/Brown accent
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
@@ -116,7 +122,9 @@ class ExclusiveDeals extends StatelessWidget {
                               vertical: 6.h,
                             ),
                             decoration: BoxDecoration(
-                              color: item.badgeColor,
+                              color: item.badgeColor == 'info'
+                                  ? context.appColors.info
+                                  : context.appColors.surfaceSecondary,
                               borderRadius: BorderRadius.circular(12.r),
                             ),
                             child: CommonText(

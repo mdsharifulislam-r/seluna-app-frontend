@@ -235,7 +235,7 @@ class CommonDialog extends StatelessWidget {
   Color _getAccentColor(BuildContext context) {
     switch (type) {
       case DialogType.success:
-        return context.appColors.success;
+        return context.appColors.primaryHover;
       case DialogType.error:
         return context.appColors.error;
       case DialogType.warning:

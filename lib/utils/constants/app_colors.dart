@@ -87,7 +87,7 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
 
   static const ThemeColor light = ThemeColor(
     primary: Color(0xFF987154),
-    primaryHover: Color(0xFF15803D),
+    primaryHover: Color(0xFF37322F),
     secondary: Color(0xFF191615),
 
     background: Color(0xFFF8FAFC),

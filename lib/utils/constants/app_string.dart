@@ -399,4 +399,68 @@ class AppString {
   static const String gettingAround = 'Getting around';
   static const String hi = 'Hi';
   static const String refresh = 'Refresh';
+
+  // Destination Details - Paris
+  static const String parisLocation = 'Paris, France';
+  static const String parisTitle = 'Paris';
+  static const String badgeEurope = 'Europe';
+  static const String badgeMild = 'Mild';
+  static const String badgeSoloFriendly = 'Solo-friendly';
+  static const String parisDescription = "Art, pastries and golden-hour walks — timeless for a girls' trip.";
+  static const String tipNavigo = 'Buy a Navigo Easy for metro day passes.';
+  static const String tipPicnic = 'Picnic at Canal Saint-Martin, not the Champs.';
+  static const String tipMuseum = 'Free museum first Sundays.';
+  static const String tipBonjour = "Greet with 'Bonjour' before asking anything.";
+  static const String safetyPickpocket = 'Watch for pickpockets at Sacré-Cœur and on the RER.';
+  static const String safetyZipped = 'Keep bags zipped in tourist crowds.';
+  static const String safetyStations = 'Stick to lit métro stations at night.';
+  static const String areaLeMarais = 'Le Marais';
+  static const String areaLeMaraisDesc = 'Boutiques, cafés, central.';
+  static const String areaCanal = 'Canal Saint-Martin';
+  static const String areaCanalDesc = 'Local, relaxed, picnic spots.';
+  static const String areaMontmartre = 'Montmartre';
+  static const String areaMontmartreDesc = 'Views and charm — mind pickpockets.';
+  static const String gettingAroundDesc = 'Métro everywhere; walk the centre; Velib bikes for riverside rides.';
+
+  // Paris details additional sections
+  static const String womenHereLabel = 'Women here';
+  static const String cafesLabel = 'Cafés';
+  static const String restaurantsLabel = 'Restaurants';
+  static const String hotelsLabel = 'Hotels';
+  static const String createTripToParis = 'Create trip to Paris';
+  
+  static const String memberIsabellaChen = 'Isabella Chen';
+  static const String dateIsabella = 'Sep 2 – 8, 2026';
+  static const String cafeDeFlore = 'Café de Flore';
+  static const String cafeBoot = 'Boot Café';
+  static const String restSushi = 'Sushi Saito';
+  static const String restOlive = 'Olive & Vine';
+  static const String restBistro = 'Le Petit Bistro';
+  static const String hotelMaison = 'Maison du Parc';
+
+  // Match Screen Strings
+  static const String mayaName = 'Maya Rivera';
+  static const String mayaBio = 'Love exploring local cafes, hiking, and capturing sunsets! Traveling to Bali soon and looking for companions.';
+  static const String isabellaBio = 'Art, pastries and golden-hour walks — looking for someone to share galleries and cafes with.';
+  static const String hanaBio = 'Excited about sushi tours, street photography, and exploring Tokyo\'s hidden alleys.';
+
+  // Match Details Strings
+  static const String langEnglish = 'English';
+  static const String langSpanish = 'Spanish';
+  static const String langGerman = 'German';
+  static const String langFrench = 'French';
+  static const String langKorean = 'Korean';
+  static const String langJapanese = 'Japanese';
+  static const String upcomingTripsLabel = 'Upcoming trips';
+
+  // Report Dialog Strings
+  static const String reportSuccessMessage = 'Our team will review this profile and take action if needed.';
+  static const String alsoBlockMember = 'Also block this member';
+  static const String reportFake = 'Fake or misleading profile';
+  static const String reportHarassment = 'Harassment or abuse';
+  static const String reportInappropriate = 'Inappropriate content';
+  static const String reportSpam = 'Spam or scam';
+  static const String reportSafety = 'Safety concern';
+  static const String reportOther = 'Other';
+  static const String helpKeepSafe = 'Help us keep Seluna safe.';
 }

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
+import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class _TrendingItem {
@@ -59,12 +62,16 @@ class TrendingDestinations extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
               GestureDetector(
-                onTap: () {
-                  // View all trigger placeholder
-                },
-                child: const CommonText(
+                onTap: () => Get.toNamed(
+                  AppRoutes.seeAll,
+                  arguments: {
+                    'title': 'Trending destinations',
+                    'type': 'trending',
+                  },
+                ),
+                child: CommonText(
                   "See all",
-                  color: Color(0xFFAC7E5D), // Gold/Brown accent
+                  color: context.appColors.buttonGradientStart, // Gold/Brown accent
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
@@ -83,16 +90,20 @@ class TrendingDestinations extends StatelessWidget {
               separatorBuilder: (context, index) => SizedBox(width: 12.w),
               itemBuilder: (context, index) {
                 final item = _items[index];
-                return Container(
-                  width: 154.w,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20.r),
-                    image: DecorationImage(
-                      image: NetworkImage(item.image),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                return GestureDetector(
+                  onTap: () {
+                    Get.find<HomeController>().loadDestinationDetails(item.title);
+                  },
                   child: Container(
+                    width: 154.w,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20.r),
+                      image: DecorationImage(
+                        image: NetworkImage(item.image),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20.r),
                       gradient: LinearGradient(
@@ -167,7 +178,7 @@ class TrendingDestinations extends StatelessWidget {
                               SizedBox(height: 4.h),
                               CommonText(
                                 "${item.travellingSoon} travelling soon",
-                                color: const Color(0xFFAC7E5D), // Gold highlight count
+                                color: context.appColors.buttonGradientStart, // Gold highlight count
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -177,6 +188,7 @@ class TrendingDestinations extends StatelessWidget {
                       ],
                     ),
                   ),
+                  )
                 );
               },
             ),

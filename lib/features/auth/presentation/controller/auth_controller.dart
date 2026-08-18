@@ -182,7 +182,7 @@ class AuthController extends BaseController {
 
   void verifyOtp() {
     if (otpFormKey.currentState?.validate() ?? false) {
-      final String from = Get.arguments?['from'] ?? 'forgot_password';
+      final String from = (Get.arguments?['from'] as String?) ?? 'forgot_password';
       if (from == 'register') {
         Get.offNamed(AppRoutes.onboardingName);
       } else {

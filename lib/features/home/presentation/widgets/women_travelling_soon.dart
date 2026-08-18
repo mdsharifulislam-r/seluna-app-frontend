@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class _WomanItem {
@@ -54,12 +56,16 @@ class WomenTravellingSoon extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
               GestureDetector(
-                onTap: () {
-                  // View all trigger placeholder
-                },
-                child: const CommonText(
+                onTap: () => Get.toNamed(
+                  AppRoutes.seeAll,
+                  arguments: {
+                    'title': 'Women travelling soon',
+                    'type': 'women',
+                  },
+                ),
+                child: CommonText(
                   "See all",
-                  color: Color(0xFFAC7E5D), // Gold/Brown accent
+                  color: context.appColors.buttonGradientStart, // Gold/Brown accent
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
