@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class _CategoryItem {
@@ -61,32 +63,39 @@ class ExploreCategories extends StatelessWidget {
               separatorBuilder: (context, index) => SizedBox(width: 12.w),
               itemBuilder: (context, index) {
                 final item = _items[index];
-                return Container(
-                  width: 96.w,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.04),
-                    borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.06),
-                      width: 1.r,
-                    ),
+                return GestureDetector(
+                  onTap: () => Get.toNamed(
+                    AppRoutes.exploreList,
+                    arguments: item.label,
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        item.icon,
-                        color: context.appColors.buttonGradientStart, // Gold/Brown accent
-                        size: 26.r,
+                  child: Container(
+                    width: 96.w,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.04),
+                      borderRadius: BorderRadius.circular(16.r),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.06),
+                        width: 1.r,
                       ),
-                      SizedBox(height: 8.h),
-                      CommonText(
-                        item.label,
-                        color: context.appColors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ],
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          item.icon,
+                          color: context.appColors
+                              .buttonGradientStart, // Gold/Brown accent
+                          size: 26.r,
+                        ),
+                        SizedBox(height: 8.h),
+                        CommonText(
+                          item.label,
+                          color: context.appColors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },

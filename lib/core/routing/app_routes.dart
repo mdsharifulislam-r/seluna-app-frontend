@@ -38,6 +38,8 @@ import 'package:travel_seluna_app/features/trips/presentation/screen/trip_create
 import 'package:travel_seluna_app/features/trips/presentation/screen/edit_trip_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/friends_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/friend_details_screen.dart';
+import 'package:travel_seluna_app/features/explore/presentation/screen/explore_list_screen.dart';
+import 'package:travel_seluna_app/features/explore/presentation/screen/explore_details_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/connection_requests_screen.dart';
 import 'package:travel_seluna_app/features/legal/presentation/screen/community_guidelines_screen.dart';
 import 'package:travel_seluna_app/features/legal/presentation/screen/terms_conditions_screen.dart';
@@ -88,6 +90,8 @@ class AppRoutes {
   static const String communityGuidelines = '/legal/community-guidelines';
   static const String termsConditions = '/legal/terms-conditions';
   static const String privacyPolicy = '/legal/privacy-policy';
+  static const String exploreList = '/explore/list';
+  static const String exploreDetails = '/explore/details';
 
   final List<GetPage<dynamic>> routes = [
     GetPage(name: splash, page: () => const SplashScreen()),
@@ -132,6 +136,8 @@ class AppRoutes {
     GetPage(name: communityGuidelines, page: () => const CommunityGuidelinesScreen()),
     GetPage(name: termsConditions, page: () => const TermsConditionsScreen()),
     GetPage(name: privacyPolicy, page: () => const PrivacyPolicyScreen()),
+    GetPage(name: exploreList, page: () => const ExploreListScreen()),
+    GetPage(name: exploreDetails, page: () => const ExploreDetailsScreen()),
   ];
 
   final unknownRoute = GetPage(

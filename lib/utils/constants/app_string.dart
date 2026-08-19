@@ -183,6 +183,23 @@ class AppString {
   static const String noMoreConnections =
       'No more travel connections right now. Check back soon for new members.';
   static const String filterMembers = 'Filter Members';
+  static const String filter = 'Filter';
+  static const String narrowResultsBy = 'Narrow results by amenities, price & rating';
+  static const String amenities = 'AMENITIES';
+  static const String price = 'Price';
+  static const String rating = 'Rating';
+  static const String any = 'Any';
+  static const String priceAny = 'Price Any';
+  static const String ratingAny = 'Rating Any';
+  static const String showResults = 'Show results';
+  static const String wifi = 'Wi-Fi';
+  static const String workSpot = 'Work spot';
+  static const String outdoor = 'Outdoor';
+  static const String seaView = 'Sea view';
+  static const String vegan = 'Vegan';
+  static const String solo = 'Solo';
+  static const String accessible = 'Accessible';
+  static const String petFriendly = 'Pet friendly';
   static const String narrowDownMatches = 'Narrow down travel matches';
   static const String ageRange = 'Age range';
   static const String languages = 'Languages';
@@ -439,6 +456,10 @@ class AppString {
   static const String gettingAround = 'Getting around';
   static const String hi = 'Hi';
   static const String refresh = 'Refresh';
+  static const String facilities = 'Facilities';
+  static const String memberReviews = 'Member reviews';
+  static const String writeAReview = 'Write a review';
+  static const String reviews = 'reviews';
 
   // Destination Details - Paris
   static const String parisLocation = 'Paris, France';
