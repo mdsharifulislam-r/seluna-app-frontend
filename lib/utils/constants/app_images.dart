@@ -10,6 +10,7 @@ abstract final class AppImages {
   static const String firstOnboardingImage="assets/images/first_onboarding_image.jpg";
   static const String secondOnboardingImage="assets/images/second_onboarding_image.jpg";
   static const String thirdOnboardingImage="assets/images/third_onboarding_image.jpg";
+  static const String homeBg = 'assets/images/home_bg.png';
 
 
   // Add other raster image assets here

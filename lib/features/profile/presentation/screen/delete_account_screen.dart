@@ -42,7 +42,7 @@ class DeleteAccountScreen extends StatelessWidget {
                     CommonText(
                       AppString.cannotBeUndone,
                       color: const Color(0xFFE08D8D),
-                      fontSize: 14.sp,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                   ],
@@ -52,15 +52,15 @@ class DeleteAccountScreen extends StatelessWidget {
                 // Warning description paragraphs
                 CommonText(
                   AppString.deleteAccountDesc1,
-                  color: context.appColors.textSecondary.withValues(alpha: 0.7),
-                  fontSize: 13.sp,
+                  color: context.appColors.textSecondary,
+                  fontSize: 14,
                   height: 1.4,
                 ),
                 SizedBox(height: 16.h),
                 CommonText(
                   AppString.deleteAccountDesc2,
-                  color: context.appColors.textSecondary.withValues(alpha: 0.7),
-                  fontSize: 13.sp,
+                  color: context.appColors.textSecondary,
+                  fontSize: 14,
                   height: 1.4,
                 ),
                 SizedBox(height: 28.h),

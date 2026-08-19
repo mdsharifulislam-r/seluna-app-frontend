@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/dialogs/common_dialog.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
@@ -34,7 +35,8 @@ class ProfileScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: context.appColors.buttonGradientStart.withValues(alpha: 0.3),
+                          color: context.appColors.buttonGradientStart
+                              .withValues(alpha: 0.3),
                           width: 2.r,
                         ),
                       ),
@@ -47,7 +49,9 @@ class ProfileScreen extends StatelessWidget {
                           errorBuilder: (_, __, ___) => Container(
                             width: 90.r,
                             height: 90.r,
-                            color: context.appColors.white.withValues(alpha: 0.1),
+                            color: context.appColors.white.withValues(
+                              alpha: 0.1,
+                            ),
                             child: Icon(
                               Icons.person,
                               color: context.appColors.textSecondary,
@@ -63,30 +67,35 @@ class ProfileScreen extends StatelessWidget {
               SizedBox(height: 16.h),
 
               // Profile Name & Age Row
-              Obx(() => Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CommonText(
-                        '${controller.rxUser.value?.name ?? 'Clara Nielsen'} · 30',
-                        color: context.appColors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      SizedBox(width: 6.w),
-                      Icon(
-                        Icons.check_circle,
-                        color: context.appColors.buttonGradientStart,
-                        size: 18.r,
-                      ),
-                    ],
-                  )),
+              Obx(
+                () => Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CommonText(
+                      '${controller.rxUser.value?.name ?? 'Clara Nielsen'} · 30',
+                      color: context.appColors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    SizedBox(width: 6.w),
+                    Icon(
+                      Icons.check_circle,
+                      color: context.appColors.buttonGradientStart,
+                      size: 18.r,
+                    ),
+                  ],
+                ),
+              ),
               SizedBox(height: 20.h),
 
               // Seluna Plus Member Banner Card
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 14.h,
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16.r),
                     gradient: LinearGradient(
@@ -98,7 +107,9 @@ class ProfileScreen extends StatelessWidget {
                       end: Alignment.bottomRight,
                     ),
                     border: Border.all(
-                      color: context.appColors.buttonGradientStart.withValues(alpha: 0.15),
+                      color: context.appColors.buttonGradientStart.withValues(
+                        alpha: 0.15,
+                      ),
                       width: 1.r,
                     ),
                   ),
@@ -108,7 +119,9 @@ class ProfileScreen extends StatelessWidget {
                         padding: EdgeInsets.all(8.r),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: context.appColors.white.withValues(alpha: 0.05),
+                          color: context.appColors.white.withValues(
+                            alpha: 0.05,
+                          ),
                         ),
                         child: Icon(
                           Icons.workspace_premium_rounded,
@@ -130,19 +143,26 @@ class ProfileScreen extends StatelessWidget {
                             SizedBox(height: 2.h),
                             CommonText(
                               'Exclusive deals & verified travel community',
-                              color: context.appColors.textSecondary.withValues(alpha: 0.6),
+                              color: context.appColors.textSecondary.withValues(
+                                alpha: 0.6,
+                              ),
                               fontSize: 11,
                             ),
                           ],
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 4.h,
+                        ),
                         decoration: BoxDecoration(
-                          color: context.appColors.buttonGradientStart.withValues(alpha: 0.15),
+                          color: context.appColors.buttonGradientStart
+                              .withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
-                            color: context.appColors.buttonGradientStart.withValues(alpha: 0.3),
+                            color: context.appColors.buttonGradientStart
+                                .withValues(alpha: 0.3),
                             width: 0.5.r,
                           ),
                         ),
@@ -226,7 +246,8 @@ class ProfileScreen extends StatelessWidget {
                         context,
                         icon: Icons.notifications_none_rounded,
                         title: 'Notification Settings',
-                        onTap: () => Get.toNamed(AppRoutes.notificationSettings),
+                        onTap: () =>
+                            Get.toNamed(AppRoutes.notificationSettings),
                       ),
                       _buildDivider(context),
                       _buildListTile(
@@ -269,12 +290,6 @@ class ProfileScreen extends StatelessWidget {
                         onTap: () => Get.toNamed(AppRoutes.helpSupport),
                       ),
                       _buildDivider(context),
-                      _buildListTile(
-                        context,
-                        icon: Icons.logout_rounded,
-                        title: 'Log out',
-                        onTap: () => controller.logout(),
-                      ),
                       _buildDivider(context),
                       _buildListTile(
                         context,
@@ -318,7 +333,9 @@ class ProfileScreen extends StatelessWidget {
     required VoidCallback onTap,
     bool isDanger = false,
   }) {
-    final Color color = isDanger ? context.appColors.error : context.appColors.white;
+    final Color color = isDanger
+        ? context.appColors.error
+        : context.appColors.white;
     return GestureDetector(
       onTap: onTap,
       child: Container(

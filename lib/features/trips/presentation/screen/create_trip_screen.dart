@@ -135,7 +135,7 @@ class CreateTripScreen extends StatelessWidget {
         _buildLabel(AppString.cityLabel),
         CommonTextField(
           controller: controller.cityController,
-          hint: "Lisbon",
+          hint: "Dhaka",
           onChanged: (value) => controller.rxCity.value = value,
           fillColor: context.appColors.white.withValues(alpha: 0.05),
           borderColor: context.appColors.white.withValues(alpha: 0.1),
@@ -330,7 +330,7 @@ class CreateTripScreen extends StatelessWidget {
         _buildLabel(AppString.tripNameOptional),
         CommonTextField(
           controller: controller.tripNameController,
-          hint: "Trip to Lisbon",
+          hint: "Trip to Sitakundo",
           fillColor: context.appColors.white.withValues(alpha: 0.05),
           borderColor: context.appColors.white.withValues(alpha: 0.1),
         ),

@@ -9,6 +9,7 @@ abstract final class AppIcons {
   static const String bg3 = 'assets/icons/bg3.svg';
   static const String bg4 = 'assets/icons/bg4.svg';
 
+
   // Bottom Navigation Icons
   static const String selectedHome = 'assets/icons/selected_home.svg';
   static const String unselectedHome = 'assets/icons/unselected_home.svg';

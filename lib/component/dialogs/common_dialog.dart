@@ -239,7 +239,7 @@ class CommonDialog extends StatelessWidget {
       case DialogType.error:
         return context.appColors.error;
       case DialogType.warning:
-        return context.appColors.warning;
+        return context.appColors.secondary;
       case DialogType.info:
         return context.appColors.info;
       case DialogType.confirmation:
@@ -343,7 +343,7 @@ class CommonDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final Color resolvedBg = context.appColors.surface;
+    final Color resolvedBg = context.appColors.primary;
     final Color accentColor = _getAccentColor(context);
 
     return Dialog(
@@ -369,7 +369,7 @@ class CommonDialog extends StatelessWidget {
                     textAlign: TextAlign.center,
                     fontSize: titleFontSize,
                     fontWeight: FontWeight.bold,
-                    color: titleColor ?? theme.colorScheme.onSurface,
+                    color: titleColor ?? context.appColors.primary,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),

@@ -27,13 +27,14 @@ class _CommonDrawerState extends State<CommonDrawer> {
     Get.back(); // close drawer
 
     CommonDialog.showWarning(
-      onPrimaryTap: () async {
-        await logOut();
-      },
-      showCloseButton: false,
-      context: context,
-      title: "Log-Out",
-      subtitle: "Are you sure want to logout?",
+
+        context: context,
+        title: "Are you sure?",
+        subtitle: "Do you want to log out",
+        primaryButtonText: "Yes",
+        secondaryButtonText: "No",
+        onPrimaryTap: logOut,
+        onSecondaryTap: ()=>Get.back()
     );
   }
 
