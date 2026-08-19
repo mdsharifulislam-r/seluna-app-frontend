@@ -19,8 +19,6 @@ import 'package:travel_seluna_app/utils/helper/validators.dart';
 import 'package:travel_seluna_app/features/auth/presentation/controller/auth_controller.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-
-
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
@@ -81,7 +79,6 @@ class LoginScreen extends StatelessWidget {
 
                   // Email Field
                   CommonTextField(
-
                     hint: "example@gmail.com",
                     controller: controller.emailController,
                     prefixIcon: Icons.email_outlined,
@@ -98,7 +95,6 @@ class LoginScreen extends StatelessWidget {
 
                   // Password Field
                   CommonTextField(
-
                     hint: "Enter your password",
 
                     controller: controller.passwordController,
@@ -115,7 +111,7 @@ class LoginScreen extends StatelessWidget {
                       alignment: Alignment.centerRight,
                       child: CommonText(
                         decoration: TextDecoration.underline,
-                       AppString.forgotPassword,
+                        AppString.forgotPassword,
                         color: const Color(0xFFAC7E5D),
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
@@ -125,20 +121,17 @@ class LoginScreen extends StatelessWidget {
                   SizedBox(height: 36.h),
 
                   // Login Button
-                  Obx(() {
-                    if (controller.isLoading.value) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-
-                    return CommonButton(
+                  Obx(
+                    () => CommonButton(
                       isLoading: controller.isLoading.value,
                       borderWidth: 1,
                       buttonRadius: 16.0,
-                      titleText:AppString.signIn,
+                      titleText: AppString.signIn,
                       buttonWidth: double.maxFinite,
                       onTap: controller.submitLogin,
-                    );
-                  }),
+                    ),
+                  ),
+
                   SizedBox(height: 24.h),
 
                   // OR Divider
@@ -146,14 +139,16 @@ class LoginScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Divider(
-                          color: context.appColors.border.withValues(alpha: 0.3),
+                          color: context.appColors.border.withValues(
+                            alpha: 0.3,
+                          ),
                           thickness: 1,
                         ),
                       ),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
                         child: CommonText(
-                         AppString.or,
+                          AppString.or,
                           color: context.appColors.textMuted,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -161,7 +156,9 @@ class LoginScreen extends StatelessWidget {
                       ),
                       Expanded(
                         child: Divider(
-                          color: context.appColors.border.withValues(alpha: 0.3),
+                          color: context.appColors.border.withValues(
+                            alpha: 0.3,
+                          ),
                           thickness: 1,
                         ),
                       ),
@@ -176,7 +173,7 @@ class LoginScreen extends StatelessWidget {
                     buttonColor: Colors.transparent,
                     buttonRadius: 16.0,
                     titleColor: context.appColors.white,
-                    titleText:AppString.continueWithGoogle,
+                    titleText: AppString.continueWithGoogle,
                     buttonWidth: double.maxFinite,
                     prefix: SvgPicture.string(
                       AppIcons.googleLogoSvg,
@@ -193,9 +190,7 @@ class LoginScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      CommonText(
-                        "Don't have an account ?  ",
-                      ),
+                      CommonText("Don't have an account ?  "),
                       GestureDetector(
                         onTap: () => Get.toNamed(AppRoutes.register),
                         child: CommonText(
@@ -207,10 +202,7 @@ class LoginScreen extends StatelessWidget {
                     ],
                   ),
 
-
-
                   20.height,
-
                 ],
               ),
             ),

@@ -108,7 +108,7 @@ class _CommonButtonState extends State<CommonButton>
         widget.borderColor ?? const Color(0x47DFBE90);
     final double resolvedBorderWidth = widget.borderWidth ?? 1.0;
     final double resolvedRadius = widget.buttonRadius ?? 20.0;
-    final double resolvedHeight = widget.buttonHeight ?? 56.0;
+    final double resolvedHeight = widget.buttonHeight ?? 48.0;
     final double resolvedElevation = widget.elevation ?? 0.0;
 
     final Gradient defaultGradient = LinearGradient(

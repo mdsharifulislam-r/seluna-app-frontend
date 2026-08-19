@@ -18,6 +18,8 @@ class AuthController extends BaseController {
 
   List<String> tabList = ['All', 'new', 'old'];
 
+ RxBool loginLoading = false.obs;
+
   final loginFormKey = GlobalKey<FormState>();
   final registerFormKey = GlobalKey<FormState>();
   final forgotPasswordFormKey = GlobalKey<FormState>();
@@ -64,36 +66,41 @@ class AuthController extends BaseController {
 
   Future<void> submitLogin() async {
     debugPrint("--> [Login] submitLogin button clicked");
-
     AppLog.info("Login Button Clicked");
 
-    final isValid = loginFormKey.currentState?.validate() ?? false;
+    if (isLoading.value) return;
 
+    final isValid = loginFormKey.currentState?.validate() ?? false;
     AppLog.info("Form validation status: $isValid");
 
     if (isValid) {
       try {
-        /* await runWithLoading(() => _authRepository.login(
-          emailController.text.trim(),
-          passwordController.text,
-        ));*/
+        await runWithLoading(() async {
+          // Simulate network call loading state
+          await Future<void>.delayed(const Duration(milliseconds: 1500));
 
-        // Save mock user details locally
-        final user = UserModel(
-          id: '123',
-          name: emailController.text.trim().split('@').first.capitalizeFirst,
-          email: emailController.text.trim(),
-          token: 'hello-i-am-dummy-jwt-token',
-        );
-        debugPrint("--> [Login] Saving User to Storage: ${user.toJson()}");
-
-        await _storage.saveUser(user);
+          // Save mock user details locally
+          final user = UserModel(
+            id: '123',
+            name: emailController.text
+                .trim()
+                .split('@')
+                .first
+                .capitalizeFirst,
+            email: emailController.text.trim(),
+            token: 'hello-i-am-dummy-jwt-token',
+          );
+          debugPrint("--> [Login] Saving User to Storage: ${user.toJson()}");
+          await _storage.saveUser(user);
+        });
 
         debugPrint(
-          "--> [Login] Read back user from Storage: ${_storage.getUser()?.toJson()}",
+          "--> [Login] Read back user from Storage: ${_storage
+              .getUser()
+              ?.toJson()}",
         );
 
-        Get.offAllNamed(AppRoutes.mainBottomNavScreen);
+        Get.offAllNamed<dynamic>(AppRoutes.mainBottomNavScreen);
       } catch (error) {
         CommonSnackbar.showError(title: 'Error', message: error.toString());
       }

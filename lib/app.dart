@@ -36,8 +36,8 @@ class StarterApp extends StatelessWidget {
             getPages: AppRoutes.instance.routes,
             unknownRoute: AppRoutes.instance.unknownRoute,
             theme: AppTheme.light,
-            darkTheme: AppTheme.dark,
-            themeMode: ThemeMode.system,
+            darkTheme: AppTheme.light,
+            themeMode: ThemeMode.light,
             routingCallback: (routing) {
               if (routing != null && routing.current.isNotEmpty) {
                 if (routing.isDialog == true || routing.isBottomSheet == true) {

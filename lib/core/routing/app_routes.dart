@@ -15,6 +15,13 @@ import 'package:travel_seluna_app/features/notifications/presentation/screen/not
 import 'package:travel_seluna_app/features/onboarding/presentation/screen/onboarding_screen.dart';
 import 'package:travel_seluna_app/features/profile/presentation/screen/profile_screen.dart';
 import 'package:travel_seluna_app/features/profile/presentation/screen/edit_profile_screen.dart';
+import 'package:travel_seluna_app/features/profile/presentation/screen/edit_photos_screen.dart';
+import 'package:travel_seluna_app/features/profile/presentation/screen/edit_preferences_screen.dart';
+import 'package:travel_seluna_app/features/profile/presentation/screen/edit_privacy_screen.dart';
+import 'package:travel_seluna_app/features/profile/presentation/screen/blocked_members_screen.dart';
+import 'package:travel_seluna_app/features/profile/presentation/screen/help_support_screen.dart';
+import 'package:travel_seluna_app/features/profile/presentation/screen/delete_account_screen.dart';
+import 'package:travel_seluna_app/features/notifications/presentation/screen/notification_settings_screen.dart';
 import 'package:travel_seluna_app/features/settings/presentation/screen/settings_screen.dart';
 import 'package:travel_seluna_app/features/splash/presentation/screen/splash_screen.dart';
 import 'package:travel_seluna_app/features/system/presentation/screen/error_screen.dart';
@@ -56,6 +63,13 @@ class AppRoutes {
   static const String profile = '/profile';
   static const String chat = '/chat';
   static const String editProfile = '/profile/edit';
+  static const String editPhotos = '/profile/edit-photos';
+  static const String editPreferences = '/profile/edit-preferences';
+  static const String editPrivacy = '/profile/privacy';
+  static const String notificationSettings = '/profile/notification-settings';
+  static const String blockedMembers = '/profile/blocked-members';
+  static const String helpSupport = '/profile/help-support';
+  static const String deleteAccount = '/profile/delete-account';
   static const String noInternet = '/no-internet';
   static const String updateRequired = '/update-required';
   static const String maintenance = '/maintenance';
@@ -93,6 +107,13 @@ class AppRoutes {
     GetPage(name: profile, page: () => const ProfileScreen()),
     GetPage(name: chat, page: () => const ChatScreen()),
     GetPage(name: editProfile, page: () => const EditProfileScreen()),
+    GetPage(name: editPhotos, page: () => const EditPhotosScreen()),
+    GetPage(name: editPreferences, page: () => const EditPreferencesScreen()),
+    GetPage(name: editPrivacy, page: () => const EditPrivacyScreen()),
+    GetPage(name: notificationSettings, page: () => const NotificationSettingsScreen()),
+    GetPage(name: blockedMembers, page: () => const BlockedMembersScreen()),
+    GetPage(name: helpSupport, page: () => const HelpSupportScreen()),
+    GetPage(name: deleteAccount, page: () => const DeleteAccountScreen()),
     GetPage(name: noInternet, page: () => const NoInternetScreen()),
     GetPage(name: updateRequired, page: () => const UpdateRequiredScreen()),
     GetPage(name: maintenance, page: () => const MaintenanceScreen()),
