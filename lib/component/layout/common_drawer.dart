@@ -34,7 +34,9 @@ class _CommonDrawerState extends State<CommonDrawer> {
         primaryButtonText: "Yes",
         secondaryButtonText: "No",
         onPrimaryTap: logOut,
+
         onSecondaryTap: ()=>Get.back()
+
     );
   }
 

@@ -20,7 +20,7 @@ class HomeScreen extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    return MainBackground(
+    return const MainBackground(
       child: Stack(
         children: [
           Positioned.fill(
@@ -29,7 +29,7 @@ class HomeScreen extends GetView<HomeController> {
                 src: AppImages.homeBg),
 
           ),
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // Static Header containing profile, greetings, notifications & search
@@ -64,7 +64,7 @@ class HomeScreen extends GetView<HomeController> {
                       RecentlyReviewedPlaces(),
 
                       // Extra space at bottom
-                      SizedBox(height: 24),
+                      SizedBox(height: 12),
                     ],
                   ),
                 ),

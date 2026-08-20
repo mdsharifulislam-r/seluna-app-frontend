@@ -171,7 +171,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
     final theme = Theme.of(context);
 
     // Style configurations based on theme
-    final backgroundColor = context.appColors.surface;
+    final backgroundColor = context.appColors.secondary;
     final secondaryTextColor = context.appColors.textSecondary;
     final dividerColor = context.appColors.border;
     final searchFillColor = context.appColors.surfaceSecondary;
@@ -245,12 +245,12 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
                     padding: EdgeInsets.all(6.r),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: context.appColors.surfaceSecondary,
+                      color: context.appColors.primary,
                     ),
                     child: Icon(
                       Icons.close,
                       size: 16.r,
-                      color: context.appColors.text,
+                      color: context.appColors.secondary,
                     ),
                   ),
                 ),
@@ -264,7 +264,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
             child: TextField(
               controller: _searchController,
               onChanged: _filter,
-              style: TextStyle(fontSize: 15.sp, color: context.appColors.text),
+              style: TextStyle(fontSize: 15.sp, color: context.appColors.secondary),
               decoration: InputDecoration(
                 hintText: widget.searchHint,
                 hintStyle: TextStyle(
@@ -284,7 +284,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
                         },
                         child: Icon(
                           Icons.cancel_rounded,
-                          color: context.appColors.textMuted,
+                          color: context.appColors.secondary,
                           size: 20.r,
                         ),
                       )
@@ -354,7 +354,7 @@ class _CountryPickerBottomSheetState extends State<_CountryPickerBottomSheet> {
                         decoration: BoxDecoration(
                           color: isSelected
                               ? widget.primaryColor.withValues(alpha: 0.15)
-                              : context.appColors.surfaceSecondary,
+                              : context.appColors.secondary,
                           borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
                             color: isSelected

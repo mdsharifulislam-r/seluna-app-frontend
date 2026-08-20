@@ -38,7 +38,7 @@ class CommonTimePicker {
         return Container(
           height: 320.h,
           decoration: BoxDecoration(
-            color: context.appColors.surface,
+            color: context.appColors.secondary,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(24.r),
               topRight: Radius.circular(24.r),

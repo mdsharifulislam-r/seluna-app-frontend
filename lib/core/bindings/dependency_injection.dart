@@ -19,6 +19,8 @@ import 'package:travel_seluna_app/features/match/presentation/controller/match_c
 import 'package:travel_seluna_app/features/trips/presentation/controller/trips_controller.dart';
 import 'package:travel_seluna_app/features/explore/presentation/controller/explore_list_controller.dart';
 import 'package:travel_seluna_app/features/friends/presentation/controller/friends_controller.dart';
+import 'package:travel_seluna_app/features/events/presentation/controller/events_controller.dart';
+import 'package:travel_seluna_app/features/events/presentation/controller/create_event_controller.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/services/connectivity/connectivity_service.dart';
 import 'package:travel_seluna_app/services/dialog/dialog_service.dart';
@@ -61,5 +63,7 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => TripsController(), fenix: true);
     Get.lazyPut(() => FriendsController(), fenix: true);
     Get.lazyPut(() => ExploreListController(), fenix: true);
+    Get.lazyPut(() => EventsController(), fenix: true);
+    Get.lazyPut(() => CreateEventController(), fenix: true);
   }
 }

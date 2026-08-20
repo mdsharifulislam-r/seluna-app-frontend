@@ -235,15 +235,15 @@ class CommonDialog extends StatelessWidget {
   Color _getAccentColor(BuildContext context) {
     switch (type) {
       case DialogType.success:
-        return context.appColors.primaryHover;
+        return context.appColors.success;
       case DialogType.error:
         return context.appColors.error;
       case DialogType.warning:
-        return context.appColors.secondary;
+        return context.appColors.warning;
       case DialogType.info:
         return context.appColors.info;
       case DialogType.confirmation:
-        return context.appColors.primary;
+        return context.appColors.buttonGradientStart;
     }
   }
 
@@ -267,7 +267,7 @@ class CommonDialog extends StatelessWidget {
         iconData = icon ?? Icons.error_outline_rounded;
         break;
       case DialogType.warning:
-        iconData = icon ?? Icons.warning_amber_rounded;
+        iconData = icon ?? Icons.warning_amber_outlined;
         break;
       case DialogType.info:
         iconData = icon ?? Icons.info_outline_rounded;
@@ -286,7 +286,11 @@ class CommonDialog extends StatelessWidget {
         color: finalIconColor.withValues(alpha: 0.12),
         shape: BoxShape.circle,
       ),
-      child: Icon(iconData, size: 40.sp, color: finalIconColor),
+      child: Icon(
+        iconData,
+        size: 40.sp,
+        color: finalIconColor,
+      ),
     );
   }
 
@@ -315,7 +319,7 @@ class CommonDialog extends StatelessWidget {
               titleText: secondaryButtonText!,
               titleSize: 13,
               buttonHeight: 46.h,
-              buttonColor: isDark ? Colors.transparent : Colors.white,
+              buttonColor: context.appColors.transparent,
               titleColor: resolvedSecondaryColor,
               borderColor: resolvedSecondaryColor,
               border: true,
@@ -343,14 +347,20 @@ class CommonDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final Color resolvedBg = context.appColors.primary;
+    final Color resolvedBg = context.appColors.primaryColor;
     final Color accentColor = _getAccentColor(context);
 
     return Dialog(
       backgroundColor: resolvedBg,
       elevation: 6,
       insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16.r),
+        side: BorderSide(
+          color: context.appColors.white.withValues(alpha: 0.05),
+          width: 1.r,
+        ),
+      ),
       child: Container(
         constraints: BoxConstraints(maxWidth: 340.w),
         child: Stack(
@@ -369,7 +379,7 @@ class CommonDialog extends StatelessWidget {
                     textAlign: TextAlign.center,
                     fontSize: titleFontSize,
                     fontWeight: FontWeight.bold,
-                    color: titleColor ?? context.appColors.primary,
+                    color: titleColor ?? context.appColors.white,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -379,9 +389,7 @@ class CommonDialog extends StatelessWidget {
                     textAlign: TextAlign.center,
                     fontSize: subtitleFontSize,
                     fontWeight: FontWeight.normal,
-                    color:
-                        subtitleColor ??
-                        theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                    color: subtitleColor ?? context.appColors.textSecondary,
                     maxLines: 6,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -401,15 +409,17 @@ class CommonDialog extends StatelessWidget {
                     width: 28.w,
                     height: 28.w,
                     decoration: BoxDecoration(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.1)
-                          : Colors.black.withValues(alpha: 0.05),
+                      color: context.appColors.white.withValues(alpha: 0.05),
                       shape: BoxShape.circle,
+                      border: Border.all(
+                        color: context.appColors.white.withValues(alpha: 0.05),
+                        width: 1.r,
+                      ),
                     ),
                     child: Icon(
                       Icons.close_rounded,
                       size: 16.sp,
-                      color: isDark ? Colors.white70 : Colors.black54,
+                      color: context.appColors.white,
                     ),
                   ),
                 ),

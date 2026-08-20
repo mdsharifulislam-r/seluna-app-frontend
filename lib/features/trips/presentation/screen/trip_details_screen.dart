@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:travel_seluna_app/component/button/common_button.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
@@ -18,7 +19,11 @@ class TripDetailsScreen extends GetView<TripsController> {
   const TripDetailsScreen({super.key});
 
   // Type-safe helper methods for dynamic Map lookups
-  String _getString(Map<String, dynamic> item, String key, {String defaultValue = ''}) {
+  String _getString(
+    Map<String, dynamic> item,
+    String key, {
+    String defaultValue = '',
+  }) {
     return (item[key] as String?) ?? defaultValue;
   }
 
@@ -26,7 +31,11 @@ class TripDetailsScreen extends GetView<TripsController> {
     return (item[key] as int?) ?? defaultValue;
   }
 
-  double _getDouble(Map<String, dynamic> item, String key, {double defaultValue = 0.0}) {
+  double _getDouble(
+    Map<String, dynamic> item,
+    String key, {
+    double defaultValue = 0.0,
+  }) {
     return (item[key] as double?) ?? defaultValue;
   }
 
@@ -46,9 +55,7 @@ class TripDetailsScreen extends GetView<TripsController> {
             showAppBar: true,
             title: AppString.tripDetails,
             showBack: true,
-            child: const Center(
-              child: CommonText('No trip selected.'),
-            ),
+            child: const Center(child: CommonText('No trip selected.')),
           ),
         );
       }
@@ -73,7 +80,15 @@ class TripDetailsScreen extends GetView<TripsController> {
       final isActive = status == 'Active Now';
 
       return Scaffold(
-        bottomNavigationBar: _buildBottomActions(context, lat, lng, isMyTrip, title, description, dates),
+        bottomNavigationBar: _buildBottomActions(
+          context,
+          lat,
+          lng,
+          isMyTrip,
+          title,
+          description,
+          dates,
+        ),
         body: MainBackground(
           showAppBar: false,
           child: SingleChildScrollView(
@@ -93,14 +108,16 @@ class TripDetailsScreen extends GetView<TripsController> {
                                 height: 280.h,
                                 width: double.infinity,
                                 fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) => _buildErrorImage(),
+                                errorBuilder: (context, error, stackTrace) =>
+                                    _buildErrorImage(),
                               )
                             : Image.file(
                                 File(image),
                                 height: 280.h,
                                 width: double.infinity,
                                 fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) => _buildErrorImage(),
+                                errorBuilder: (context, error, stackTrace) =>
+                                    _buildErrorImage(),
                               );
                       },
                     ),
@@ -135,7 +152,9 @@ class TripDetailsScreen extends GetView<TripsController> {
                               width: 40.r,
                               height: 40.r,
                               decoration: BoxDecoration(
-                                color: context.appColors.black.withValues(alpha: 0.4),
+                                color: context.appColors.black.withValues(
+                                  alpha: 0.4,
+                                ),
                                 shape: BoxShape.circle,
                               ),
                               alignment: Alignment.center,
@@ -149,12 +168,19 @@ class TripDetailsScreen extends GetView<TripsController> {
                           // Show menu dropdown only if it is my trip
                           if (isMyTrip)
                             GestureDetector(
-                              onTap: () => _showTripMenu(context, title, description, dates),
+                              onTap: () => _showTripMenu(
+                                context,
+                                title,
+                                description,
+                                dates,
+                              ),
                               child: Container(
                                 width: 40.r,
                                 height: 40.r,
                                 decoration: BoxDecoration(
-                                  color: context.appColors.black.withValues(alpha: 0.4),
+                                  color: context.appColors.black.withValues(
+                                    alpha: 0.4,
+                                  ),
                                   shape: BoxShape.circle,
                                 ),
                                 alignment: Alignment.center,
@@ -174,7 +200,10 @@ class TripDetailsScreen extends GetView<TripsController> {
                       bottom: 20.h,
                       right: 20.w,
                       child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 6.h,
+                        ),
                         decoration: BoxDecoration(
                           color: isActive
                               ? const Color(0xFF0F3D30).withValues(alpha: 0.8)
@@ -183,7 +212,9 @@ class TripDetailsScreen extends GetView<TripsController> {
                           border: Border.all(
                             color: isActive
                                 ? const Color(0xFF22C55E).withValues(alpha: 0.3)
-                                : context.appColors.white.withValues(alpha: 0.1),
+                                : context.appColors.white.withValues(
+                                    alpha: 0.1,
+                                  ),
                             width: 1.r,
                           ),
                         ),
@@ -200,7 +231,11 @@ class TripDetailsScreen extends GetView<TripsController> {
                             ],
                             CommonText(
                               status,
-                              color: isActive ? const Color(0xFF22C55E) : context.appColors.white.withValues(alpha: 0.9),
+                              color: isActive
+                                  ? const Color(0xFF22C55E)
+                                  : context.appColors.white.withValues(
+                                      alpha: 0.9,
+                                    ),
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                             ),
@@ -213,7 +248,10 @@ class TripDetailsScreen extends GetView<TripsController> {
 
                 // 2. Info details panel
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                    vertical: 20.h,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -267,12 +305,19 @@ class TripDetailsScreen extends GetView<TripsController> {
                         children: [
                           if (travelStyle.isNotEmpty) ...[
                             Container(
-                              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 6.h,
+                              ),
                               decoration: BoxDecoration(
-                                color: context.appColors.white.withValues(alpha: 0.05),
+                                color: context.appColors.white.withValues(
+                                  alpha: 0.05,
+                                ),
                                 borderRadius: BorderRadius.circular(20.r),
                                 border: Border.all(
-                                  color: context.appColors.white.withValues(alpha: 0.08),
+                                  color: context.appColors.white.withValues(
+                                    alpha: 0.08,
+                                  ),
                                   width: 1.r,
                                 ),
                               ),
@@ -287,12 +332,19 @@ class TripDetailsScreen extends GetView<TripsController> {
                           ],
                           if (privacy.isNotEmpty)
                             Container(
-                              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 6.h,
+                              ),
                               decoration: BoxDecoration(
-                                color: context.appColors.white.withValues(alpha: 0.05),
+                                color: context.appColors.white.withValues(
+                                  alpha: 0.05,
+                                ),
                                 borderRadius: BorderRadius.circular(20.r),
                                 border: Border.all(
-                                  color: context.appColors.white.withValues(alpha: 0.08),
+                                  color: context.appColors.white.withValues(
+                                    alpha: 0.08,
+                                  ),
                                   width: 1.r,
                                 ),
                               ),
@@ -320,7 +372,9 @@ class TripDetailsScreen extends GetView<TripsController> {
                       if (lookingFor.isNotEmpty) ...[
                         CommonText(
                           'LOOKING FOR',
-                          color: context.appColors.textSecondary.withValues(alpha: 0.6),
+                          color: context.appColors.textSecondary.withValues(
+                            alpha: 0.6,
+                          ),
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                         ),
@@ -330,18 +384,27 @@ class TripDetailsScreen extends GetView<TripsController> {
                           runSpacing: 8.h,
                           children: lookingFor.map((tag) {
                             return Container(
-                              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 14.w,
+                                vertical: 8.h,
+                              ),
                               decoration: BoxDecoration(
-                                color: context.appColors.white.withValues(alpha: 0.03),
+                                color: context.appColors.white.withValues(
+                                  alpha: 0.03,
+                                ),
                                 borderRadius: BorderRadius.circular(20.r),
                                 border: Border.all(
-                                  color: context.appColors.white.withValues(alpha: 0.06),
+                                  color: context.appColors.white.withValues(
+                                    alpha: 0.06,
+                                  ),
                                   width: 1.r,
                                 ),
                               ),
                               child: CommonText(
                                 tag,
-                                color: context.appColors.white.withValues(alpha: 0.85),
+                                color: context.appColors.white.withValues(
+                                  alpha: 0.85,
+                                ),
                                 fontSize: 12,
                               ),
                             );
@@ -388,7 +451,9 @@ class TripDetailsScreen extends GetView<TripsController> {
                           width: double.infinity,
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: context.appColors.white.withValues(alpha: 0.08),
+                              color: context.appColors.white.withValues(
+                                alpha: 0.08,
+                              ),
                               width: 1.r,
                             ),
                           ),
@@ -414,13 +479,17 @@ class TripDetailsScreen extends GetView<TripsController> {
                         children: [
                           Icon(
                             Icons.location_on_outlined,
-                            color: context.appColors.textSecondary.withValues(alpha: 0.6),
+                            color: context.appColors.textSecondary.withValues(
+                              alpha: 0.6,
+                            ),
                             size: 13.r,
                           ),
                           SizedBox(width: 4.w),
                           CommonText(
                             location,
-                            color: context.appColors.textSecondary.withValues(alpha: 0.7),
+                            color: context.appColors.textSecondary.withValues(
+                              alpha: 0.7,
+                            ),
                             fontSize: 12,
                           ),
                         ],
@@ -438,17 +507,19 @@ class TripDetailsScreen extends GetView<TripsController> {
   }
 
   Widget _buildErrorImage() {
-    return Builder(builder: (context) {
-      return Container(
-        height: 280.h,
-        color: context.appColors.surfaceSecondary,
-        child: Icon(
-          Icons.image_not_supported_outlined,
-          color: context.appColors.textSecondary.withValues(alpha: 0.4),
-          size: 48.r,
-        ),
-      );
-    });
+    return Builder(
+      builder: (context) {
+        return Container(
+          height: 280.h,
+          color: context.appColors.surfaceSecondary,
+          child: Icon(
+            Icons.image_not_supported_outlined,
+            color: context.appColors.textSecondary.withValues(alpha: 0.4),
+            size: 48.r,
+          ),
+        );
+      },
+    );
   }
 
   Widget _buildBottomActions(
@@ -480,37 +551,9 @@ class TripDetailsScreen extends GetView<TripsController> {
         children: [
           // Directions Button
           Expanded(
-            child: GestureDetector(
+            child: CommonButton(
+              titleText: AppString.directions,
               onTap: () => _launchDirections(lat, lng),
-              child: Container(
-                height: 48.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.r),
-                  border: Border.all(
-                    color: context.appColors.white.withValues(alpha: 0.15),
-                    width: 1.r,
-                  ),
-                  color: context.appColors.primary,
-                ),
-                alignment: Alignment.center,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.navigation_outlined,
-                      color: context.appColors.white,
-                      size: 18.r,
-                    ),
-                    SizedBox(width: 8.w),
-                    CommonText(
-                      'Directions',
-                      color: context.appColors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ],
-                ),
-              ),
             ),
           ),
           if (isMyTrip) ...[
@@ -608,7 +651,9 @@ class TripDetailsScreen extends GetView<TripsController> {
                 children: [
                   CommonText(
                     'Planned by',
-                    color: context.appColors.textSecondary.withValues(alpha: 0.5),
+                    color: context.appColors.textSecondary.withValues(
+                      alpha: 0.5,
+                    ),
                     fontSize: 12,
                   ),
                   SizedBox(height: 2.h),
@@ -640,13 +685,19 @@ class TripDetailsScreen extends GetView<TripsController> {
   }
 
   void _launchDirections(double lat, double lng) async {
-    final googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=$lat,$lng';
+    final googleMapsUrl =
+        'https://www.google.com/maps/search/?api=1&query=$lat,$lng';
     if (await canLaunchUrl(Uri.parse(googleMapsUrl))) {
       await launchUrl(Uri.parse(googleMapsUrl));
     }
   }
 
-  void _showTripMenu(BuildContext context, String title, String desc, String dates) {
+  void _showTripMenu(
+    BuildContext context,
+    String title,
+    String desc,
+    String dates,
+  ) {
     Get.bottomSheet(
       Container(
         padding: EdgeInsets.all(20.r),
@@ -718,14 +769,21 @@ class TripDetailsScreen extends GetView<TripsController> {
     );
   }
 
-  void _showEditBottomSheet(BuildContext context, String title, String desc, String dates) {
+  void _showEditBottomSheet(
+    BuildContext context,
+    String title,
+    String desc,
+    String dates,
+  ) {
     final titleController = TextEditingController(text: title);
     final descController = TextEditingController(text: desc);
     final datesController = TextEditingController(text: dates);
 
     Get.bottomSheet(
       Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
         child: Container(
           padding: EdgeInsets.all(20.r),
           decoration: BoxDecoration(
@@ -766,8 +824,14 @@ class TripDetailsScreen extends GetView<TripsController> {
                   fillColor: context.appColors.white.withValues(alpha: 0.03),
                   borderColor: context.appColors.white.withValues(alpha: 0.06),
                   focusBorderColor: context.appColors.buttonGradientStart,
-                  textStyle: TextStyle(color: context.appColors.white, fontSize: 13),
-                  labelStyle: TextStyle(color: context.appColors.textSecondary, fontSize: 12),
+                  textStyle: TextStyle(
+                    color: context.appColors.white,
+                    fontSize: 13,
+                  ),
+                  labelStyle: TextStyle(
+                    color: context.appColors.textSecondary,
+                    fontSize: 12,
+                  ),
                 ),
                 SizedBox(height: 16.h),
 
@@ -780,8 +844,14 @@ class TripDetailsScreen extends GetView<TripsController> {
                   fillColor: context.appColors.white.withValues(alpha: 0.03),
                   borderColor: context.appColors.white.withValues(alpha: 0.06),
                   focusBorderColor: context.appColors.buttonGradientStart,
-                  textStyle: TextStyle(color: context.appColors.white, fontSize: 13),
-                  labelStyle: TextStyle(color: context.appColors.textSecondary, fontSize: 12),
+                  textStyle: TextStyle(
+                    color: context.appColors.white,
+                    fontSize: 13,
+                  ),
+                  labelStyle: TextStyle(
+                    color: context.appColors.textSecondary,
+                    fontSize: 12,
+                  ),
                 ),
                 SizedBox(height: 16.h),
 
@@ -795,8 +865,14 @@ class TripDetailsScreen extends GetView<TripsController> {
                   fillColor: context.appColors.white.withValues(alpha: 0.03),
                   borderColor: context.appColors.white.withValues(alpha: 0.06),
                   focusBorderColor: context.appColors.buttonGradientStart,
-                  textStyle: TextStyle(color: context.appColors.white, fontSize: 13),
-                  labelStyle: TextStyle(color: context.appColors.textSecondary, fontSize: 12),
+                  textStyle: TextStyle(
+                    color: context.appColors.white,
+                    fontSize: 13,
+                  ),
+                  labelStyle: TextStyle(
+                    color: context.appColors.textSecondary,
+                    fontSize: 12,
+                  ),
                 ),
                 SizedBox(height: 24.h),
 
@@ -813,7 +889,9 @@ class TripDetailsScreen extends GetView<TripsController> {
                       Get.snackbar(
                         'Success',
                         'Trip details updated successfully.',
-                        backgroundColor: context.appColors.black.withValues(alpha: 0.8),
+                        backgroundColor: context.appColors.black.withValues(
+                          alpha: 0.8,
+                        ),
                         colorText: context.appColors.white,
                         snackPosition: SnackPosition.BOTTOM,
                       );

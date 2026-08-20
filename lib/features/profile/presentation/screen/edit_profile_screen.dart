@@ -8,6 +8,7 @@ import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/features/profile/presentation/controller/profile_controller.dart';
 import 'package:travel_seluna_app/utils/constants/app_string.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
+import 'package:travel_seluna_app/utils/extensions/screen_extensions.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -153,9 +154,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
 
           
-            CommonButton(
-              buttonWidth: double.maxFinite,
-              titleText: AppString.saveDetails,onTap: controller.saveProfile,)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: CommonButton(
+                buttonWidth: double.maxFinite,
+                titleText: AppString.saveDetails,onTap: controller.saveProfile,),
+            ),
+
+
+            30.height,
             
           ],
         ),

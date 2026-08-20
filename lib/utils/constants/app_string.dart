@@ -11,13 +11,14 @@ class AppString {
   static const String areYouSure = 'Are you sure';
   static const String enterYouPassword = 'Enter you password';
   static const String cancel = 'Cancel';
+  static const String remove = 'Remove';
   static const String done = 'Done';
-  static const String deleteDetails =
-      'All your changes will be deleted and you will no longer be able to access them.';
+  static const String deleteDetails = 'All your changes will be deleted and you will no longer be able to access them.';
   static const String someThingWrong = 'Some Thing Wrong';
   static const String tryAgain = 'Try Again';
   static const String phoneNumber = 'Phone Number';
   static const String test = 'Test';
+  static const String eventDetails = 'Event Details';
   static const String providerNearYou = 'Provider Near You';
   static const String changePassword = 'Change Password';
   static const String currentPassword = 'Current Password';
@@ -43,27 +44,27 @@ class AppString {
   // App / Brand
   //this is comment==============================
 
+
   static const String appName = 'Seluna';
   static const String appTagline1 = 'Travel, Connect, discover';
   static const String appTagline2 = 'Never Explore Alone';
   static const String appTagline3 = 'Join events that feel like real';
-  static const String onboardSubtitle1 =
-      'The safest travel community for women. Connect with travel friends, join meetups, and discover places.';
-  static const String onboardSubtitle2 =
-      'Find companions heading to your city. Match, chat and plan before you even land.';
-  static const String onboardSubtitle3 =
-      'Wellness meetups, travel adventures, and social gatherings enjoy new experiences together.';
+  static const String onboardSubtitle1 = 'The safest travel community for women. Connect with travel friends, join meetups, and discover places.';
+  static const String onboardSubtitle2 = 'Find companions heading to your city. Match, chat and plan before you even land.';
+  static const String onboardSubtitle3 = 'Wellness meetups, travel adventures, and social gatherings enjoy new experiences together.';
+
+
 
   //this is comment==============================
   // Auth - Sign in / Sign up
   //this is comment==============================
 
+
+
   static const String welcomeBack = 'Welcome back';
-  static const String signInSubtitle =
-      'Sign in to keep planning trips with women like you.';
+  static const String signInSubtitle = 'Sign in to keep planning trips with women like you.';
   static const String createAccount = 'Create account';
-  static const String createAccountSubtitle =
-      'Create your account. Photos and interests come next — you can skip them.';
+  static const String createAccountSubtitle = 'Create your account. Photos and interests come next — you can skip them.';
   static const String signIn = 'Sign in';
   static const String signUp = 'Sign up';
   static const String emailHint = 'example@gmail.com';
@@ -75,22 +76,22 @@ class AppString {
   static const String haveAccountPrompt = 'Already have an account? Sign in';
   static const String skipForNow = 'Skip for now';
 
+
   //this is comment==============================
   // Auth - Forgot / Reset password
   //this is comment==============================
 
-  static const String forgotPasswordSubtitle =
-      "Enter your email and we'll send a 6-digit code.";
+
+
+
+  static const String forgotPasswordSubtitle = "Enter your email and we'll send a 6-digit code.";
   static const String sendCode = 'Send code';
   static const String enterYourCode = 'Enter your code';
   static const String codeSentTo = 'We sent a code to';
   static const String verificationCode = 'Verification code';
   static const String verifyCode = 'Verify code';
-
-  static const String resendHint =
-      "Didn't get it? Check spam, or resend below.";
+  static const String resendHint = "Didn't get it? Check spam, or resend below.";
   static const String resetPassword = 'Reset Password';
-
   static const String choosePasswordHint = "Choose a password you'll remember.";
   static const String updatePassword = 'Update password';
   static const String backToSignIn = 'Back to sign in';
@@ -98,17 +99,16 @@ class AppString {
   //this is comment==============================
   // Profile setup / onboarding steps
   //this is comment==============================
+
+
   static const String whatShouldWeCallYou = 'What should we call you?';
-  static const String nameHint =
-      'A first name is enough. Skip anything and edit later in Profile.';
+  static const String nameHint = 'A first name is enough. Skip anything and edit later in Profile.';
   static const String displayName = 'Display name';
   static const String addFewPhotos = 'Add a few photos';
   static const String addPhoto = 'Add photo';
-  static const String photoCountHint =
-      'photos · drag to reorder · tap ★ for main photo · minimum 2 required';
+  static const String photoCountHint = 'photos · drag to reorder · tap ★ for main photo · minimum 2 required';
   static const String whatAreYouInto = 'What are you into?';
-  static const String interestsHint =
-      'Pick a few interests — or skip and edit anytime in Profile.';
+  static const String interestsHint = 'Pick a few interests — or skip and edit anytime in Profile.';
   static const String writeYourLocation = 'write your location';
   static const String travelStyle = 'Travel style';
   static const String almostDone = 'Almost done';
@@ -256,8 +256,43 @@ class AppString {
   // Events
   //this is comment==============================
   static const String joinOrHostMeetup = 'Join or host a meetup';
+  static const String findMeetupOrHost = 'Find a meetup, or host one';
+  static const String going = 'Going';
+  static const String myEvents = 'My events';
+  static const String goingCountSuffix = 'going'; // formatted as "%d going"
   static const String upcomingEventPrefix =
       'Upcoming event:'; // e.g. "Upcoming event: Sunset Yoga"
+  static const String addEvent = 'Add event';
+  static const String editEvent = 'Edit event';
+  static const String stepOf = 'Step %d of %d';
+  static const String titleLabel = 'Title *';
+  static const String categoryLabel = 'Category *';
+  static const String aboutLabel = 'About *';
+  static const String aboutHint = 'What you will do, who it is for, what to bring...';
+  static const String whenAndWhere = 'When & where';
+  static const String whenAndWhereSubtitle = 'Public spot only \u2014 never a private home.';
+  static const String dateLabel = 'Date *';
+  static const String startsLabel = 'Starts *';
+  static const String endsLabel = 'Ends *';
+  static const String meetingPointLabel = 'Meeting point *';
+  static const String howManyCanJoinLabel = 'How many can join? *';
+  static const String coverPhoto = 'Cover photo';
+  static const String coverPhotoSubtitle = 'Optional \u2014 we will use a category image if you skip.';
+  static const String languagesLabel = 'Languages';
+  static const String minAge = 'Min age';
+  static const String maxAge = 'Max age';
+  static const String paidTickets = 'Paid tickets';
+  static const String paidTicketsSubtitle = 'Free meetup unless you add a ticket link';
+  static const String openToJoinSubtitle = 'Anyone can join instantly';
+  static const String publish = 'Publish';
+  static const String update = 'Update';
+  static const String hostedBy = 'Hosted by';
+  static const String openToJoin = 'Open to join';
+  static const String whosComing = 'Who\'s coming';
+  static const String joinEvent = 'Join event';
+  static const String deleteEvent = 'Delete event';
+  static const String maxPrefix = 'max';
+  static const String languagesPrefix = 'Languages';
 
   //this is comment==============================
   // Messages / Chat
@@ -456,6 +491,13 @@ class AppString {
   static const String gettingAround = 'Getting around';
   static const String hi = 'Hi';
   static const String refresh = 'Refresh';
+  static const String coffeeLabel = 'Coffee';
+  static const String brunchLabel = 'Brunch';
+  static const String dinnerLabel = 'Dinner';
+  static const String beachLabel = 'Beach';
+  static const String nightlifeLabel = 'Nightlife';
+  static const String wellnessLabel = 'Wellness';
+  static const String allLabel = 'All';
   static const String facilities = 'Facilities';
   static const String memberReviews = 'Member reviews';
   static const String writeAReview = 'Write a review';

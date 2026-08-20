@@ -67,8 +67,8 @@ class ChatScreen extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                         CommonText(
-                          'Tap to view profile',
-                          color: context.appColors.textSecondary.withValues(alpha: 0.5),
+                          'Online',
+                          color: context.appColors.textSecondary,
                           fontSize: 12,
                         ),
                       ],

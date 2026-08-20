@@ -40,6 +40,9 @@ import 'package:travel_seluna_app/features/friends/presentation/screen/friends_s
 import 'package:travel_seluna_app/features/friends/presentation/screen/friend_details_screen.dart';
 import 'package:travel_seluna_app/features/explore/presentation/screen/explore_list_screen.dart';
 import 'package:travel_seluna_app/features/explore/presentation/screen/explore_details_screen.dart';
+import 'package:travel_seluna_app/features/events/presentation/screen/event_details_screen.dart';
+import 'package:travel_seluna_app/features/events/presentation/screen/create_event_screen.dart';
+import 'package:travel_seluna_app/features/events/presentation/screen/whos_coming_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/connection_requests_screen.dart';
 import 'package:travel_seluna_app/features/legal/presentation/screen/community_guidelines_screen.dart';
 import 'package:travel_seluna_app/features/legal/presentation/screen/terms_conditions_screen.dart';
@@ -92,6 +95,9 @@ class AppRoutes {
   static const String privacyPolicy = '/legal/privacy-policy';
   static const String exploreList = '/explore/list';
   static const String exploreDetails = '/explore/details';
+  static const String eventDetails = '/events/details';
+  static const String createEvent = '/events/create';
+  static const String whosComing = '/events/whos-coming';
 
   final List<GetPage<dynamic>> routes = [
     GetPage(name: splash, page: () => const SplashScreen()),
@@ -138,6 +144,9 @@ class AppRoutes {
     GetPage(name: privacyPolicy, page: () => const PrivacyPolicyScreen()),
     GetPage(name: exploreList, page: () => const ExploreListScreen()),
     GetPage(name: exploreDetails, page: () => const ExploreDetailsScreen()),
+    GetPage(name: eventDetails, page: () => const EventDetailsScreen()),
+    GetPage(name: whosComing, page: () => const WhosComingScreen()),
+    GetPage(name: createEvent, page: () => const CreateEventScreen()),
   ];
 
   final unknownRoute = GetPage(
