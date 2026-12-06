@@ -8,7 +8,6 @@ import 'package:travel_seluna_app/features/events/presentation/widgets/event_car
 import 'package:travel_seluna_app/features/events/presentation/widgets/events_category_filters.dart';
 import 'package:travel_seluna_app/features/events/presentation/widgets/events_header.dart';
 import 'package:travel_seluna_app/features/events/presentation/widgets/events_main_tabs.dart';
-import 'package:travel_seluna_app/utils/constants/app_string.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 import 'package:travel_seluna_app/utils/extensions/screen_extensions.dart';
 
@@ -33,7 +32,8 @@ class EventsScreen extends GetView<EventsController> {
               if (events.isEmpty) {
                 return Center(
                   child: CommonText(
-                    AppString.dataEmpty,
+                    'No events here yet. Check another tab or create one.',
+                    textAlign: TextAlign.center,
                     color: context.appColors.textSecondary,
                   ),
                 );

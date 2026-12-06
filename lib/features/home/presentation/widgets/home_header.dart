@@ -6,6 +6,7 @@ import 'package:travel_seluna_app/component/main_bottom_nav/main_bottom_nav_cont
 import 'package:travel_seluna_app/component/search_bar/common_search_bar.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
+import 'package:travel_seluna_app/utils/constants/api_constants.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 import 'package:travel_seluna_app/utils/extensions/screen_extensions.dart';
 
@@ -15,7 +16,10 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String userName =
-        Get.find<SharedPreferencesService>().getUser()?.name ?? 'Unknown';
+        (Get.find<SharedPreferencesService>().getUser()?.name?.trim().isNotEmpty ??
+                false)
+            ? Get.find<SharedPreferencesService>().getUser()!.name!.trim()
+            : 'Traveler';
 
     return Container(
       height: 210.h,
@@ -61,7 +65,12 @@ class HomeHeader extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(10.r),
                     child: Image.network(
-                      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
+                      ApiConstants.resolveMediaUrl(
+                            Get.find<SharedPreferencesService>()
+                                .getUser()
+                                ?.profileImage,
+                          ) ??
+                          'https://i.ibb.co/z5YHLV9/profile.png',
                       width: 40.r,
                       height: 40.r,
                       fit: BoxFit.cover,
