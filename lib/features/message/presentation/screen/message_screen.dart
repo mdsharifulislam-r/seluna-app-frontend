@@ -67,37 +67,43 @@ class MessageScreen extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.symmetric(vertical: 24.h),
               children: [
-                // Recent Matches Section
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: CommonText(
-                    'YOUR RECENT MATCHES',
-                    color: context.appColors.textSecondary.withValues(
-                      alpha: 0.5,
-                    ),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    style: const TextStyle(letterSpacing: 1.1),
-                  ),
+                // Recent Matches Section (hidden when there are none)
+                Obx(
+                  () => controller.recentMatches.isEmpty
+                      ? const SizedBox.shrink()
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 20.w),
+                              child: CommonText(
+                                'YOUR RECENT MATCHES',
+                                color: context.appColors.textSecondary
+                                    .withValues(alpha: 0.5),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                style: const TextStyle(letterSpacing: 1.1),
+                              ),
+                            ),
+                            SizedBox(height: 16.h),
+                            SizedBox(
+                              height: 100.h,
+                              child: ListView.separated(
+                                scrollDirection: Axis.horizontal,
+                                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                                itemCount: controller.recentMatches.length,
+                                separatorBuilder: (_, __) =>
+                                    SizedBox(width: 20.w),
+                                itemBuilder: (context, index) {
+                                  final match = controller.recentMatches[index];
+                                  return _buildMatchItem(context, match);
+                                },
+                              ),
+                            ),
+                            SizedBox(height: 32.h),
+                          ],
+                        ),
                 ),
-                SizedBox(height: 16.h),
-                SizedBox(
-                  height: 100.h,
-                  child: Obx(
-                    () => ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      padding: EdgeInsets.symmetric(horizontal: 20.w),
-                      itemCount: controller.recentMatches.length,
-                      separatorBuilder: (_, __) => SizedBox(width: 20.w),
-                      itemBuilder: (context, index) {
-                        final match = controller.recentMatches[index];
-                        return _buildMatchItem(context, match);
-                      },
-                    ),
-                  ),
-                ),
-
-                SizedBox(height: 32.h),
 
                 // Chats Section
                 Padding(
