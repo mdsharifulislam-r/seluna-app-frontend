@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,11 +23,6 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
       );
       return;
     }
-    Get.toNamed(AppRoutes.onboardingInterests);
-  }
-
-  void _onSkip(AuthController controller) {
-    // Proceed to Step 3 interests selection
     Get.toNamed(AppRoutes.onboardingInterests);
   }
 
@@ -81,7 +75,7 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: CommonText(
-                  AppString.nameHint,
+                  'Add at least 2 photos so other travellers can see who you are.',
                   color: context.appColors.textSecondary,
                   fontSize: 14,
                 ),
@@ -257,20 +251,6 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
                 buttonRadius: 16.0,
                 titleText: "Continue \u2192", // Renders "Continue →"
                 onTap: () => _onContinue(controller),
-              ),
-              SizedBox(height: 24.h),
-
-              // Skip Link
-              GestureDetector(
-                onTap: () => _onSkip(controller),
-                child: Center(
-                  child: CommonText(
-                    AppString.skip,
-                    color: context.appColors.textSecondary,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
               ),
             ],
           ),

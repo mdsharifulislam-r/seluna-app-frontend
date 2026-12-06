@@ -309,6 +309,15 @@ class AuthController extends BaseController {
         _storage.getUser()?.id ??
         '';
 
+    if (selectedImages.length < 2) {
+      CommonSnackbar.showError(
+        title: "Photos required",
+        message: "Please add at least 2 photos before finishing setup.",
+      );
+      Get.until((r) => r.settings.name == AppRoutes.onboardingPhotos);
+      return;
+    }
+
     try {
       await runWithLoading(() async {
         final authRes = await _authRepository.completeOnboarding(

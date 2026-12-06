@@ -41,24 +41,29 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                       child: ClipOval(
-                        child: Image.network(
-                          'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300',
-                          width: 90.r,
-                          height: 90.r,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Container(
+                        child: Obx(() {
+                          final url = controller.avatarUrl;
+                          Widget placeholder() => Container(
+                                width: 90.r,
+                                height: 90.r,
+                                color: context.appColors.white.withValues(
+                                  alpha: 0.1,
+                                ),
+                                child: Icon(
+                                  Icons.person,
+                                  color: context.appColors.textSecondary,
+                                  size: 40.r,
+                                ),
+                              );
+                          if (url == null || url.isEmpty) return placeholder();
+                          return Image.network(
+                            url,
                             width: 90.r,
                             height: 90.r,
-                            color: context.appColors.white.withValues(
-                              alpha: 0.1,
-                            ),
-                            child: Icon(
-                              Icons.person,
-                              color: context.appColors.textSecondary,
-                              size: 40.r,
-                            ),
-                          ),
-                        ),
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => placeholder(),
+                          );
+                        }),
                       ),
                     ),
                   ],
@@ -72,24 +77,30 @@ class ProfileScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CommonText(
-                      '${controller.rxUser.value?.name ?? 'Clara Nielsen'} · 30',
+                      controller.rxProfile.value?.age != null
+                          ? '${controller.displayName} · ${controller.rxProfile.value!.age}'
+                          : controller.displayName,
                       color: context.appColors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                     ),
-                    SizedBox(width: 6.w),
-                    Icon(
-                      Icons.check_circle,
-                      color: context.appColors.buttonGradientStart,
-                      size: 18.r,
-                    ),
+                    if (controller.rxProfile.value?.verified == true) ...[
+                      SizedBox(width: 6.w),
+                      Icon(
+                        Icons.check_circle,
+                        color: context.appColors.buttonGradientStart,
+                        size: 18.r,
+                      ),
+                    ],
                   ],
                 ),
               ),
               SizedBox(height: 20.h),
 
-              // Seluna Plus Member Banner Card
-              Padding(
+              // Seluna Plus Member Banner Card (paid, active subscriptions only)
+              Obx(() => !controller.isPlus
+                  ? const SizedBox.shrink()
+                  : Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Container(
                   padding: EdgeInsets.symmetric(
@@ -176,7 +187,7 @@ class ProfileScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-              ),
+              )),
               SizedBox(height: 24.h),
 
               // PERSONAL INFO SECTION

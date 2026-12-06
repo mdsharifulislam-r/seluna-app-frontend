@@ -11,6 +11,7 @@ import 'package:travel_seluna_app/data/models/user_models.dart';
 import 'package:travel_seluna_app/data/repositories/profile_repository.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
+import 'package:travel_seluna_app/utils/constants/api_constants.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class ProfileController extends BaseController {
@@ -37,6 +38,29 @@ class ProfileController extends BaseController {
 
   // Photos list reactive state
   final RxList<String> photos = <String>[].obs;
+
+  /// Display photo: the real profile photo, or null when the user has none.
+  String? get avatarUrl =>
+      rxProfile.value?.resolvedImageUrl ??
+      ApiConstants.resolveMediaUrl(rxUser.value?.profileImage);
+
+  String get displayName {
+    final n = (rxProfile.value?.name ?? rxUser.value?.name ?? '').trim();
+    return n.isNotEmpty ? n : 'Traveler';
+  }
+
+  /// True only for a paid, active subscription (the free plan shows no banner).
+  bool get isPlus {
+    final sub = rxProfile.value?.subscription;
+    if (sub == null) return false;
+    if ('${sub['status']}'.toLowerCase() != 'active') return false;
+    if (sub['isFree'] == true) return false;
+    final plan = sub['plan'];
+    final name =
+        '${sub['planName'] ?? sub['name'] ?? (plan is Map ? plan['name'] : plan) ?? ''}'
+            .toLowerCase();
+    return name.isNotEmpty && name != 'free' && name != 'null';
+  }
 
   @override
   void onInit() {
