@@ -40,18 +40,29 @@ class NotificationScreen extends GetView<NotificationsController> {
           ),
         ],
         child: Obx(() {
+          if (controller.isLoading.value && controller.notifications.isEmpty) {
+            return const Center(
+              child: CircularProgressIndicator(color: Color(0xFFAC7E5D)),
+            );
+          }
           if (controller.notifications.isEmpty) {
-            return const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
+            final failed = controller.errorMessage.value.isNotEmpty;
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: EmptyStateWidget(
-                title: 'No notifications',
-                message:
-                    'Push and in-app notifications can be connected through NotificationService.',
+                title: failed ? 'Something went wrong' : 'No notifications',
+                message: failed
+                    ? controller.errorMessage.value
+                    : 'You are all caught up. New matches, events and messages will show up here.',
+                actionLabel: failed ? 'Try again' : null,
+                onAction: failed ? controller.loadNotifications : null,
               ),
             );
           }
 
-          return ListView.separated(
+          return RefreshIndicator(
+            onRefresh: controller.loadNotifications,
+            child: ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             itemCount: controller.notifications.length,
             separatorBuilder: (context, index) => Divider(
@@ -60,8 +71,12 @@ class NotificationScreen extends GetView<NotificationsController> {
             ),
             itemBuilder: (context, index) {
               final notification = controller.notifications[index];
-              return _NotificationItem(notification: notification);
+              return InkWell(
+                onTap: () => controller.markAsRead(notification.id),
+                child: _NotificationItem(notification: notification),
+              );
             },
+          ),
           );
         }),
       ),
@@ -152,6 +167,8 @@ class _NotificationItem extends StatelessWidget {
         return Icons.notifications_none;
       case 'message':
         return Icons.chat_bubble_outline;
+      case 'trip':
+        return Icons.map_outlined;
       default:
         return Icons.notifications_none;
     }

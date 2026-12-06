@@ -55,10 +55,8 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
 
   void _resendCode() {
     _startTimer();
-    CommonSnackbar.showSuccess(
-      title: "Success",
-      message: "A new OTP code has been sent successfully.",
-    );
+    final controller = Get.find<AuthController>();
+    controller.resendOtp();
   }
 
   @override
@@ -137,14 +135,14 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       textAlign: TextAlign.center,
                       color: context.appColors.textSecondary,
                       fontSize: 14,
-                      "We sent a code to example@gmail.com",
+                      "We sent a 4-digit code to ${controller.emailController.text.trim().isNotEmpty ? controller.emailController.text.trim() : 'your email'}",
                     ),
                   ),
                   SizedBox(height: 36.h),
 
                   Center(
                     child: Pinput(
-                      length: 6,
+                      length: 4,
                       controller: controller.otpController,
                       validator: (value) =>
                           Validators.required(value, field: 'Code'),

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:travel_seluna_app/core/config/app_config.dart';
+import 'package:travel_seluna_app/core/network/api_envelope.dart';
 import 'package:travel_seluna_app/utils/constants/api_constants.dart';
 import 'package:travel_seluna_app/utils/errors/app_exception.dart';
 import 'package:travel_seluna_app/core/network/api_interceptor.dart';
@@ -192,8 +193,13 @@ class ApiClient {
     try {
       return await call();
     } on DioException catch (e) {
+      if (e.error is ApiException) {
+        throw e.error as ApiException;
+      }
       throw _handleDioError(e);
     } on AppException {
+      rethrow;
+    } on ApiException {
       rethrow;
     } catch (e, stack) {
       AppLog.error('Unexpected network error', error: e, stackTrace: stack);
@@ -293,6 +299,17 @@ class ApiClient {
   String? _extractMessage(dynamic data) {
     if (data is String && data.isNotEmpty) return data;
     if (data is! Map<String, dynamic>) return null;
+
+    // errorMessages: [{ path: '...', message: '...' }]
+    if (data['errorMessages'] is List) {
+      final errList = data['errorMessages'] as List;
+      final msgs = errList
+          .whereType<Map>()
+          .map((m) => m['message']?.toString())
+          .where((m) => m != null && m.isNotEmpty)
+          .toList();
+      if (msgs.isNotEmpty) return msgs.join(', ');
+    }
 
     // Try common keys
     if (data['message'] is String) return data['message'] as String;

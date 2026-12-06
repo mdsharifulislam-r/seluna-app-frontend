@@ -145,6 +145,8 @@ class _CommonButtonState extends State<CommonButton>
     );
 
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: canTap ? widget.onTap : null,
       onTapDown: (_) => setState(() => _isPressed = true),
       onTapUp: (_) => setState(() => _isPressed = false),
       onTapCancel: () => setState(() => _isPressed = false),

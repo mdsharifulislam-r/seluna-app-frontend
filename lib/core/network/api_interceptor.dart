@@ -1,4 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart' hide Response;
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
+import 'package:travel_seluna_app/core/network/api_envelope.dart';
 import 'package:travel_seluna_app/utils/constants/api_constants.dart';
 import 'package:travel_seluna_app/core/network/token_manager.dart';
 
@@ -12,11 +15,96 @@ class ApiInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = await _tokenManager.accessToken;
-    if (token != null && token.isNotEmpty) {
-      options.headers[ApiConstants.authorization] =
-          '${ApiConstants.bearer} $token';
+    // Check if rawAuth was passed in extra (e.g. for /auth/reset-password)
+    if (options.extra.containsKey('rawAuth')) {
+      final rawToken = options.extra['rawAuth'];
+      if (rawToken != null && rawToken.toString().isNotEmpty) {
+        options.headers[ApiConstants.authorization] = rawToken.toString();
+      }
+    } else {
+      final token = await _tokenManager.accessToken;
+      if (token != null && token.isNotEmpty && token != 'null' && token != 'undefined') {
+        options.headers[ApiConstants.authorization] =
+            '${ApiConstants.bearer} $token';
+      }
     }
     handler.next(options);
+  }
+
+  @override
+  void onResponse(Response response, ResponseInterceptorHandler handler) {
+    final b = response.data;
+    // Check for unverified account quirk (statusCode 400 with success: true or suggestRoute)
+    if (b is Map) {
+      final isSuccess = b['success'] == true;
+      final suggestRoute = b['suggestRoute'];
+      final code = b['code'];
+      if (!isSuccess || suggestRoute != null || code == 'ACCOUNT_NOT_VERIFIED') {
+        final apiException = ApiException.fromResponse(response.statusCode ?? 400, b);
+        handler.reject(
+          DioException(
+            requestOptions: response.requestOptions,
+            response: response,
+            error: apiException,
+            type: DioExceptionType.badResponse,
+          ),
+        );
+        return;
+      }
+    }
+    handler.next(response);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) async {
+    final status = err.response?.statusCode;
+    final b = err.response?.data;
+
+    // 1. Session expiration handling: clear stored tokens on any authenticated 401
+    if (status == 401) {
+      final path = err.requestOptions.path;
+      if (!path.contains('/auth/login') &&
+          !path.contains('/auth/verify-email')) {
+        await _tokenManager.clear();
+        // Session is gone: leave protected screens (once, not per request).
+        final current = Get.currentRoute;
+        final onAuthFlow = current == '/' ||
+            current.startsWith('/auth') ||
+            current == AppRoutes.onboarding;
+        if (!onAuthFlow) {
+          Get.offAllNamed(AppRoutes.authWelcome);
+        }
+      }
+    }
+
+    // 2. Unverified account handling: HTTP 403 (or legacy 400) with code == 'ACCOUNT_NOT_VERIFIED' or suggestRoute
+    if (b is Map && (b['code'] == 'ACCOUNT_NOT_VERIFIED' || b['suggestRoute'] != null)) {
+      final apiException = ApiException.fromResponse(status ?? 403, b);
+      handler.reject(
+        DioException(
+          requestOptions: err.requestOptions,
+          response: err.response,
+          error: apiException,
+          type: DioExceptionType.badResponse,
+        ),
+      );
+      return;
+    }
+
+    // 3. Structured backend error envelope handling (400, 403, 404, 409, 429, 500)
+    if (b is Map && (b.containsKey('errorMessages') || b.containsKey('message') || b.containsKey('code'))) {
+      final apiException = ApiException.fromResponse(status ?? 500, b);
+      handler.reject(
+        DioException(
+          requestOptions: err.requestOptions,
+          response: err.response,
+          error: apiException,
+          type: DioExceptionType.badResponse,
+        ),
+      );
+      return;
+    }
+
+    handler.next(err);
   }
 }

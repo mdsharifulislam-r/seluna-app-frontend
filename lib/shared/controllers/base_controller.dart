@@ -4,6 +4,10 @@ abstract class BaseController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxString errorMessage = ''.obs;
 
+  void setLoading(bool val) {
+    isLoading.value = val;
+  }
+
   Future<T?> runWithLoading<T>(Future<T> Function() task) async {
     try {
       isLoading.value = true;

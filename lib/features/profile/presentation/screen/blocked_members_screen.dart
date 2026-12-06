@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
+import 'package:travel_seluna_app/data/models/user_models.dart';
 import 'package:travel_seluna_app/features/profile/presentation/controller/blocked_members_controller.dart';
 import 'package:travel_seluna_app/utils/constants/app_string.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
@@ -81,7 +82,7 @@ class BlockedMembersScreen extends StatelessWidget {
   Widget _buildMemberCard(
     BuildContext context,
     BlockedMembersController controller,
-    BlockedMember member,
+    BlockedMemberItem member,
     int index,
   ) {
     return Container(

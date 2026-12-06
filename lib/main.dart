@@ -25,6 +25,9 @@ Future<void> main() async {
       const appConfig = AppConfig();
       final secureStorage = SecureStorageService();
       final tokenManager = TokenManager(secureStorage);
+      Get.put(secureStorage, permanent: true);
+      Get.put(tokenManager, permanent: true);
+      await tokenManager.restore();
 
       // Initialize Global Network Clients
       ApiClient.instance.init(config: appConfig, tokenManager: tokenManager);

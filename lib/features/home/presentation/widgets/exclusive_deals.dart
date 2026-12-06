@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
@@ -24,25 +25,19 @@ class _DealItem {
 class ExclusiveDeals extends StatelessWidget {
   const ExclusiveDeals({super.key});
 
-  static const List<_DealItem> _deals = [
-    _DealItem(
-      image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500',
-      discount: '20% off',
-      badgeColor: 'info', // Blue capsule
-      title: 'Lisbon stay',
-      location: 'Lisbon',
-    ),
-    _DealItem(
-      image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500',
-      discount: '15% off',
-      badgeColor: 'stone', // Grey/stone capsule
-      title: 'Bali retreat',
-      location: 'Ubud',
-    ),
-  ];
+  List<_DealItem> get _deals =>
+      Get.find<HomeController>().dealsData.map((m) => _DealItem(image: '${m['image']}', discount: '${m['discount']}', badgeColor: '${m['badgeColor']}', title: '${m['title']}', location: '${m['location']}')).toList();
 
   @override
   Widget build(BuildContext context) {
+    return Obx(
+      () => _deals.isEmpty
+          ? const SizedBox.shrink()
+          : _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(

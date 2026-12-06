@@ -1,6 +1,14 @@
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/core/config/app_lifecycle_observer.dart';
 import 'package:travel_seluna_app/data/repositories/auth_repository.dart';
+import 'package:travel_seluna_app/data/repositories/profile_repository.dart';
+import 'package:travel_seluna_app/data/repositories/event_repository.dart';
+import 'package:travel_seluna_app/data/repositories/trip_repository.dart';
+import 'package:travel_seluna_app/data/repositories/match_repository.dart';
+import 'package:travel_seluna_app/data/repositories/chat_repository.dart';
+import 'package:travel_seluna_app/data/repositories/place_repository.dart';
+import 'package:travel_seluna_app/data/repositories/notification_repository.dart';
+import 'package:travel_seluna_app/data/repositories/deal_repository.dart';
 import 'package:travel_seluna_app/features/auth/presentation/controller/auth_controller.dart';
 import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
 import 'package:travel_seluna_app/features/notifications/presentation/controller/notifications_controller.dart';
@@ -21,6 +29,8 @@ import 'package:travel_seluna_app/features/explore/presentation/controller/explo
 import 'package:travel_seluna_app/features/friends/presentation/controller/friends_controller.dart';
 import 'package:travel_seluna_app/features/events/presentation/controller/events_controller.dart';
 import 'package:travel_seluna_app/features/events/presentation/controller/create_event_controller.dart';
+import 'package:travel_seluna_app/features/message/presentation/controller/message_controller.dart';
+import 'package:travel_seluna_app/features/trips/presentation/controller/create_trip_controller.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/services/connectivity/connectivity_service.dart';
 import 'package:travel_seluna_app/services/dialog/dialog_service.dart';
@@ -42,6 +52,14 @@ class DependencyInjection extends Bindings {
 
     // Repositories
     Get.lazyPut(() => AuthRepository(), fenix: true);
+    Get.lazyPut(() => ProfileRepository(), fenix: true);
+    Get.lazyPut(() => EventRepository(), fenix: true);
+    Get.lazyPut(() => TripRepository(), fenix: true);
+    Get.lazyPut(() => MatchRepository(), fenix: true);
+    Get.lazyPut(() => ChatRepository(), fenix: true);
+    Get.lazyPut(() => PlaceRepository(), fenix: true);
+    Get.lazyPut(() => NotificationRepository(), fenix: true);
+    Get.lazyPut(() => DealRepository(), fenix: true);
 
     // Controllers
     Get.lazyPut(() => MainBottomNavController(), fenix: true);
@@ -65,5 +83,7 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => ExploreListController(), fenix: true);
     Get.lazyPut(() => EventsController(), fenix: true);
     Get.lazyPut(() => CreateEventController(), fenix: true);
+    Get.lazyPut(() => MessageController(), fenix: true);
+    Get.lazyPut(() => CreateTripController(), fenix: true);
   }
 }

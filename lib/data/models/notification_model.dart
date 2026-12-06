@@ -4,7 +4,12 @@ class NotificationModel {
   final String message;
   final DateTime timestamp;
   final bool isRead;
-  final String type; // match, event, message
+
+  /// UI category: match | event | message | trip | general
+  final String type;
+
+  /// Id of the related object (trip, event, chat, user), when provided.
+  final String? referenceId;
 
   NotificationModel({
     required this.id,
@@ -13,7 +18,40 @@ class NotificationModel {
     required this.timestamp,
     this.isRead = false,
     required this.type,
+    this.referenceId,
   });
+
+  /// Backend `filePath` enum: booking|payment|general|review|referral|
+  /// newssletter|imagebanner|other|trip|event|connect.
+  static String _typeFromFilePath(String? filePath) {
+    switch (filePath) {
+      case 'connect':
+        return 'match';
+      case 'event':
+        return 'event';
+      case 'trip':
+        return 'trip';
+      case 'message':
+        return 'message';
+      default:
+        return 'general';
+    }
+  }
+
+  factory NotificationModel.fromJson(Map<String, dynamic> json) {
+    final created =
+        DateTime.tryParse('${json['createdAt'] ?? ''}')?.toLocal() ??
+            DateTime.now();
+    return NotificationModel(
+      id: '${json['_id'] ?? json['id'] ?? ''}',
+      title: '${json['title'] ?? ''}',
+      message: '${json['message'] ?? ''}',
+      timestamp: created,
+      isRead: json['isRead'] == true,
+      type: _typeFromFilePath(json['filePath']?.toString()),
+      referenceId: json['referenceId']?.toString(),
+    );
+  }
 
   NotificationModel copyWith({
     String? id,
@@ -22,6 +60,7 @@ class NotificationModel {
     DateTime? timestamp,
     bool? isRead,
     String? type,
+    String? referenceId,
   }) {
     return NotificationModel(
       id: id ?? this.id,
@@ -30,6 +69,7 @@ class NotificationModel {
       timestamp: timestamp ?? this.timestamp,
       isRead: isRead ?? this.isRead,
       type: type ?? this.type,
+      referenceId: referenceId ?? this.referenceId,
     );
   }
 }

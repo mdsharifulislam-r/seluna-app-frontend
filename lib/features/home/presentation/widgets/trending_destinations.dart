@@ -23,29 +23,19 @@ class _TrendingItem {
 class TrendingDestinations extends StatelessWidget {
   const TrendingDestinations({super.key});
 
-  static const List<_TrendingItem> _items = [
-    _TrendingItem(
-      image: 'https://images.unsplash.com/photo-1507608869274-d3177c8bb4c7?w=500',
-      title: 'Cappadocia',
-      country: 'Türkiye',
-      travellingSoon: 3,
-    ),
-    _TrendingItem(
-      image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500',
-      title: 'Bali',
-      country: 'Indonesia',
-      travellingSoon: 3,
-    ),
-    _TrendingItem(
-      image: 'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=500',
-      title: 'Amalfi Coast',
-      country: 'Italy',
-      travellingSoon: 3,
-    ),
-  ];
+  List<_TrendingItem> get _items =>
+      Get.find<HomeController>().trendingData.map((m) => _TrendingItem(image: '${m['image']}', title: '${m['title']}', country: '${m['country']}', travellingSoon: (m['count'] as num?)?.toInt() ?? 0)).toList();
 
   @override
   Widget build(BuildContext context) {
+    return Obx(
+      () => _items.isEmpty
+          ? const SizedBox.shrink()
+          : _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(

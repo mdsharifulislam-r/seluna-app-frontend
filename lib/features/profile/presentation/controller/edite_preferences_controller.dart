@@ -1,10 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
+import 'package:travel_seluna_app/data/repositories/profile_repository.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
 
 class EditePreferencesController extends BaseController {
   final SharedPreferencesService _storage = Get.find<SharedPreferencesService>();
+  final ProfileRepository _profileRepository = Get.find<ProfileRepository>();
 
   // Available options
   final List<String> languages = [
@@ -37,6 +40,7 @@ class EditePreferencesController extends BaseController {
   void onInit() {
     super.onInit();
     _loadPreferences();
+    _fetchRemotePreferences();
   }
 
   void _loadPreferences() {
@@ -47,7 +51,6 @@ class EditePreferencesController extends BaseController {
     if (savedLang != null && savedLang.isNotEmpty) {
       selectedLanguages.assignAll(savedLang.split(','));
     } else {
-      // Default fallback matching screenshot
       selectedLanguages.assignAll(['English', 'Danish', 'Swedish']);
     }
 
@@ -61,6 +64,23 @@ class EditePreferencesController extends BaseController {
       selectedInterests.assignAll(savedInterests.split(','));
     } else {
       selectedInterests.assignAll(['Cafes', 'Yoga', 'Culture', 'Photography']);
+    }
+  }
+
+  Future<void> _fetchRemotePreferences() async {
+    try {
+      final profile = await _profileRepository.getProfile();
+      if (profile.languages.isNotEmpty) {
+        selectedLanguages.assignAll(profile.languages);
+      }
+      if (profile.interests.isNotEmpty) {
+        selectedInterests.assignAll(profile.interests);
+      }
+      if (profile.travelStyles.isNotEmpty) {
+        selectedTravelStyles.assignAll(profile.travelStyles);
+      }
+    } catch (e) {
+      debugPrint('Failed to fetch remote preferences: $e');
     }
   }
 
@@ -88,10 +108,26 @@ class EditePreferencesController extends BaseController {
     }
   }
 
-  void savePreferences() {
+  Future<void> savePreferences() async {
     _storage.setString('preferences_languages', selectedLanguages.join(','));
     _storage.setString('preferences_travel_styles', selectedTravelStyles.join(','));
     _storage.setString('preferences_interests', selectedInterests.join(','));
+
+    setLoading(true);
+    try {
+      await _profileRepository.updateProfile(
+        data: {
+          'location_visibility': _storage.getString('privacy_location_visibility') ?? 'Show exact city',
+          'languages': selectedLanguages.toList(),
+          'interests': selectedInterests.toList(),
+          'travel_styles': selectedTravelStyles.toList(),
+        },
+      );
+    } catch (e) {
+      debugPrint('Failed to sync preferences remotely: $e');
+    } finally {
+      setLoading(false);
+    }
 
     Get.back<void>();
 

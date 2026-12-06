@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/utils/constants/api_constants.dart';
+import 'package:travel_seluna_app/features/friends/presentation/controller/friends_controller.dart';
 import 'package:travel_seluna_app/component/dialogs/common_dialog.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/core/network/token_manager.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
-import 'package:travel_seluna_app/core/routing/app_routes.dart';
-import 'package:travel_seluna_app/utils/constants/app_string.dart';
 
 class CommonDrawer extends StatefulWidget {
   const CommonDrawer({super.key});
@@ -20,7 +22,10 @@ class _CommonDrawerState extends State<CommonDrawer> {
 
   Future<void> logOut() async {
     await storage.clearUser();
-    Get.offAllNamed(AppRoutes.login);
+    if (Get.isRegistered<TokenManager>()) {
+      await Get.find<TokenManager>().clear();
+    }
+    Get.offAllNamed(AppRoutes.authWelcome);
   }
 
   void _showLogoutDialog(BuildContext context) {
@@ -92,7 +97,8 @@ class _CommonDrawerState extends State<CommonDrawer> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16.r),
                     child: Image.network(
-                      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800',
+                      ApiConstants.resolveMediaUrl(storage.getUser()?.profileImage) ??
+                          'https://i.ibb.co/z5YHLV9/profile.png',
                       width: 48.r,
                       height: 48.r,
                       fit: BoxFit.cover,
@@ -111,7 +117,9 @@ class _CommonDrawerState extends State<CommonDrawer> {
                   SizedBox(width: 14.w),
                   Expanded(
                     child: CommonText(
-                      'MD NAZMUL',
+                      (storage.getUser()?.name?.trim().isNotEmpty ?? false)
+                          ? storage.getUser()!.name!.trim()
+                          : 'Traveler',
                       color: context.appColors.white,
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
@@ -140,16 +148,20 @@ class _CommonDrawerState extends State<CommonDrawer> {
               children: [
                 // SOCIAL SECTION
                 _buildSectionHeader('SOCIAL'),
-                _buildDrawerItem(
-                  context,
-                  icon: Icons.people_alt_outlined,
-                  label: 'Friends',
-                  badge: '2',
-                  onTap: () {
-                    Get.back();
-                    Get.toNamed(AppRoutes.friends);
-                  },
-                ),
+                Obx(() {
+                  final pending =
+                      Get.find<FriendsController>().connectionRequests.length;
+                  return _buildDrawerItem(
+                    context,
+                    icon: Icons.people_alt_outlined,
+                    label: 'Friends',
+                    badge: pending > 0 ? '$pending' : null,
+                    onTap: () {
+                      Get.back();
+                      Get.toNamed(AppRoutes.friends);
+                    },
+                  );
+                }),
                 SizedBox(height: 16.h),
 
                 // YOUR LIBRARY SECTION

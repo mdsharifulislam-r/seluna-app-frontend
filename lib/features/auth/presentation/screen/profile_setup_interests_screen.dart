@@ -71,8 +71,17 @@ class _ProfileSetupInterestsScreenState extends State<ProfileSetupInterestsScree
   }
 
   void _onContinue() {
+    final styles = _selectedTravelStyles
+        .map((k) => _travelStyleLabels[k] ?? k)
+        .toList();
+    final interests = _selectedInterests
+        .map((k) => _interestLabels[k] ?? k)
+        .toList();
     // Finalize registration step and redirect user to main screen
-    Get.find<AuthController>().submitRegister();
+    Get.find<AuthController>().submitOnboarding(
+      travelStyles: styles,
+      interests: interests,
+    );
   }
 
   Widget _buildCategoryTitle(String text) {

@@ -32,7 +32,7 @@ class SeeAllScreen extends GetView<HomeController> {
         showAppBar: true,
         title: title,
         showBack: true,
-        child: _buildBody(context, type),
+        child: Obx(() => _buildBody(context, type)),
       ),
     );
   }
