@@ -8,7 +8,6 @@ import 'package:travel_seluna_app/features/home/presentation/widgets/exclusive_d
 import 'package:travel_seluna_app/features/home/presentation/widgets/explore_categories.dart';
 import 'package:travel_seluna_app/features/home/presentation/widgets/home_header.dart';
 import 'package:travel_seluna_app/features/home/presentation/widgets/popular_events.dart';
-import 'package:travel_seluna_app/features/home/presentation/widgets/recently_reviewed_places.dart';
 import 'package:travel_seluna_app/features/home/presentation/widgets/recommended_destinations.dart';
 import 'package:travel_seluna_app/features/home/presentation/widgets/trending_destinations.dart';
 import 'package:travel_seluna_app/features/home/presentation/widgets/women_travelling_soon.dart';
@@ -59,9 +58,6 @@ class HomeScreen extends GetView<HomeController> {
 
                       // Exclusive deals horizontal scroll
                       ExclusiveDeals(),
-
-                      // Recently reviewed places vertical stack
-                      RecentlyReviewedPlaces(),
 
                       // Extra space at bottom
                       SizedBox(height: 12),

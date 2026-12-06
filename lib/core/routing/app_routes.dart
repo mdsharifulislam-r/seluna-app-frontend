@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/core/routing/auth_middleware.dart';
 import 'package:travel_seluna_app/features/auth/presentation/screen/auth_welcome_screen.dart';
 import 'package:travel_seluna_app/features/auth/presentation/screen/change_password_screen.dart';
 import 'package:travel_seluna_app/features/auth/presentation/screen/forgot_password_screen.dart';
@@ -99,7 +100,38 @@ class AppRoutes {
   static const String createEvent = '/events/create';
   static const String whosComing = '/events/whos-coming';
 
-  final List<GetPage<dynamic>> routes = [
+  /// Routes that may be opened without a session.
+  static const Set<String> _publicRoutes = {
+    splash,
+    onboarding,
+    authWelcome,
+    login,
+    register,
+    forgotPassword,
+    otpVerification,
+    resetPassword,
+    onboardingName,
+    onboardingPhotos,
+    onboardingInterests,
+    noInternet,
+    updateRequired,
+    maintenance,
+    error,
+    communityGuidelines,
+    termsConditions,
+    privacyPolicy,
+  };
+
+  /// All pages; everything not in [_publicRoutes] is behind [AuthMiddleware].
+  List<GetPage<dynamic>> get routes => _pages
+      .map(
+        (p) => _publicRoutes.contains(p.name)
+            ? p
+            : p.copy(middlewares: [AuthMiddleware()]),
+      )
+      .toList();
+
+  final List<GetPage<dynamic>> _pages = [
     GetPage(name: splash, page: () => const SplashScreen()),
     GetPage(name: onboarding, page: () => const OnboardingScreen()),
     GetPage(name: authWelcome, page: () => const AuthWelcomeScreen()),

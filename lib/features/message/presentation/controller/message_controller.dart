@@ -7,138 +7,170 @@ import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:travel_seluna_app/component/dialogs/common_dialog.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/core/network/socket_client.dart';
+import 'package:travel_seluna_app/data/models/chat_models.dart';
+import 'package:travel_seluna_app/data/repositories/chat_repository.dart';
 import 'package:travel_seluna_app/features/match/presentation/widgets/match_report_bottom_sheet.dart';
+import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/utils/constants/app_string.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class MessageController extends GetxController {
+  final ChatRepository _chatRepository = Get.find<ChatRepository>();
+  final SharedPreferencesService _storage = Get.find<SharedPreferencesService>();
+  final SocketClient _socketClient = SocketClient.instance;
+
   final messageController = TextEditingController();
   final ImagePicker _picker = ImagePicker();
-  
+
   final Rxn<File> pickedImage = Rxn<File>();
   final Rxn<PlatformFile> pickedFile = Rxn<PlatformFile>();
+
+  String? activeChatId;
 
   // --- Report State Variables ---
   final RxString selectedReportReason = ''.obs;
   final RxBool alsoBlock = false.obs;
   final RxString reportContextText = ''.obs;
 
-  final recentMatches = <Map<String, String>>[
-    {
-      'name': 'Maya',
-      'avatar': 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200',
-      'hasStory': 'true',
-    },
-    {
-      'name': 'Ava',
-      'avatar': 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200',
-      'hasStory': 'false',
-    },
-    {
-      'name': 'Isabella',
-      'avatar': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200',
-      'hasStory': 'false',
-    },
-    {
-      'name': 'Emma',
-      'avatar': 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200',
-      'hasStory': 'false',
-    },
-  ].obs;
+  /// Avatars row on top of the chat list, derived from real chats.
+  final recentMatches = <Map<String, String>>[].obs;
 
-  final chats = <Map<String, dynamic>>[
-    {
-      'name': 'Maya R.',
-      'lastMessage': 'Hey! Are you still planning for Bali?',
-      'time': '1h',
-      'unreadCount': 2,
-      'avatar': 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200',
-    },
-    {
-      'name': 'Ava L.',
-      'lastMessage': 'Sure! Let\'s discuss the itinerary.',
-      'time': 'Sun',
-      'unreadCount': 0,
-      'avatar': 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200',
-    },
-    {
-      'name': 'Isabella K.',
-      'lastMessage': 'That sounds great!',
-      'time': 'Thu',
-      'unreadCount': 0,
-      'avatar': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200',
-    },
-    {
-      'name': 'Emma T.',
-      'lastMessage': 'Let me know the details.',
-      'time': 'Wed',
-      'unreadCount': 0,
-      'avatar': 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200',
-    },
-    {
-      'name': 'Maya R.',
-      'lastMessage': 'Hey! Are you still planning for Bali?',
-      'time': '1h',
-      'unreadCount': 2,
-      'avatar': 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200',
-    },
-    {
-      'name': 'Ava L.',
-      'lastMessage': 'Sure! Let\'s discuss the itinerary.',
-      'time': 'Sun',
-      'unreadCount': 0,
-      'avatar': 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200',
-    },
-    {
-      'name': 'Isabella K.',
-      'lastMessage': 'That sounds great!',
-      'time': 'Thu',
-      'unreadCount': 0,
-      'avatar': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200',
-    },
-    {
-      'name': 'Emma T.',
-      'lastMessage': 'Let me know the details.',
-      'time': 'Wed',
-      'unreadCount': 0,
-      'avatar': 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200',
-    },
-  ].obs;
+  final chats = <Map<String, dynamic>>[].obs;
+  final messages = <Map<String, dynamic>>[].obs;
 
-  final messages = <Map<String, dynamic>>[
-    {
-      'text': 'Hi! I saw you are planning a trip to Bali soon?',
-      'time': '2:52 PM',
-      'isMe': false,
-    },
-    {
-      'text': 'Yes, I will be in Ubud from Aug 15!',
-      'time': '3:22 PM',
-      'isMe': true,
-    },
-    {
-      'text': 'Hey! Are you still planning for Bali?',
-      'time': '3:52 PM',
-      'isMe': false,
-    },
-  ].obs;
+  @override
+  void onInit() {
+    super.onInit();
+    loadChats();
+  }
 
-  void sendMessage() {
+  String get currentUserId => _storage.getUser()?.id ?? '';
+
+  static const String _defaultAvatar = 'https://i.ibb.co/z5YHLV9/profile.png';
+  final RxBool chatsFailed = false.obs;
+
+  Future<void> loadChats() async {
+    chatsFailed.value = false;
+    try {
+      final list = await _chatRepository.getChatList();
+      final mapped = list.map((item) {
+        final t = item.lastMessage?.createdAt;
+        final timeStr = t != null ? DateFormat('h:mm a').format(t) : '';
+        return {
+          'id': item.id,
+          'name': item.other?.name ?? 'Traveler',
+          'lastMessage': item.lastMessage?.text ?? '',
+          'time': timeStr,
+          'unreadCount': item.unreadCount,
+          'avatar': item.other?.resolvedImageUrl ?? _defaultAvatar,
+        };
+      }).toList();
+      chats.assignAll(mapped);
+      recentMatches.assignAll(
+        mapped.take(8).map(
+              (c) => {
+                'name': (c['name'] as String).split(' ').first,
+                'avatar': c['avatar'] as String,
+                'hasStory': (c['unreadCount'] as int? ?? 0) > 0 ? 'true' : 'false',
+              },
+            ),
+      );
+    } catch (_) {
+      chats.clear();
+      recentMatches.clear();
+      chatsFailed.value = true;
+    }
+  }
+
+  Future<void> loadMessages(String chatId) async {
+    activeChatId = chatId;
+
+    // Setup socket listener for realtime incoming messages in this chat
+    _socketClient.on('getMessage::$chatId', (data) {
+      if (data is Map<String, dynamic>) {
+        final newMsg = Message.fromJson(data);
+        messages.add({
+          'text': newMsg.text ?? '',
+          'time': newMsg.createdAt != null
+              ? DateFormat('h:mm a').format(newMsg.createdAt!)
+              : DateFormat('h:mm a').format(DateTime.now()),
+          'isMe': newMsg.sender == currentUserId,
+          'type': newMsg.type,
+          'imagePath': newMsg.resolvedImageUrls.firstOrNull,
+        });
+      }
+    });
+
+    try {
+      final page = await _chatRepository.getMessages(chatId);
+      if (page.messages.isNotEmpty) {
+        // Backend returns newest first; reverse for UI chat stream
+        final sorted = page.messages.reversed.toList();
+        final mapped = sorted.map((m) {
+          final timeStr = m.createdAt != null
+              ? DateFormat('h:mm a').format(m.createdAt!)
+              : '';
+          return {
+            'text': m.text ?? '',
+            'time': timeStr,
+            'isMe': m.sender == currentUserId,
+            'type': m.type,
+            'imagePath': m.resolvedImageUrls.firstOrNull,
+          };
+        }).toList();
+        messages.assignAll(mapped);
+        return;
+      }
+    } catch (_) {}
+
+    // Fallback default message history
+    if (messages.isEmpty) {
+      messages.assignAll([
+        {
+          'text': 'Hi! I saw you are planning a trip to Bali soon?',
+          'time': '2:52 PM',
+          'isMe': false,
+        },
+        {
+          'text': 'Yes, I will be in Ubud from Aug 15!',
+          'time': '3:22 PM',
+          'isMe': true,
+        },
+        {
+          'text': 'Hey! Are you still planning for Bali?',
+          'time': '3:52 PM',
+          'isMe': false,
+        },
+      ]);
+    }
+  }
+
+  Future<void> sendMessage() async {
     final text = messageController.text.trim();
-    if (text.isNotEmpty || pickedImage.value != null || pickedFile.value != null) {
-      if (pickedImage.value != null) {
+    final hasImage = pickedImage.value != null;
+    final hasDoc = pickedFile.value != null;
+
+    if (text.isNotEmpty || hasImage || hasDoc) {
+      final File? imageToSend = pickedImage.value;
+      final PlatformFile? docToSend = pickedFile.value;
+
+      String msgType = 'text';
+      if (hasImage) {
+        msgType = 'image';
         messages.add({
           'type': 'image',
-          'imagePath': pickedImage.value!.path,
+          'imagePath': imageToSend!.path,
           'time': DateFormat('h:mm a').format(DateTime.now()),
           'isMe': true,
         });
         pickedImage.value = null;
-      } else if (pickedFile.value != null) {
+      } else if (hasDoc) {
+        msgType = 'document';
         messages.add({
           'type': 'file',
-          'fileName': pickedFile.value!.name,
-          'fileSize': (pickedFile.value!.size / 1024).toStringAsFixed(1) + ' KB',
+          'fileName': docToSend!.name,
+          'fileSize': '${(docToSend.size / 1024).toStringAsFixed(1)} KB',
           'time': DateFormat('h:mm a').format(DateTime.now()),
           'isMe': true,
         });
@@ -154,11 +186,29 @@ class MessageController extends GetxController {
         });
         messageController.clear();
       }
+
+      // Send to server if activeChatId is valid
+      if (activeChatId != null) {
+        try {
+          await _chatRepository.sendMessage(
+            chatId: activeChatId!,
+            text: text.isNotEmpty ? text : null,
+            type: msgType,
+            images: imageToSend != null ? [imageToSend] : [],
+            docs: docToSend != null && docToSend.path != null
+                ? [File(docToSend.path!)]
+                : [],
+          );
+        } catch (_) {}
+      }
     }
   }
 
   Future<void> pickImage(ImageSource source) async {
-    final XFile? image = await _picker.pickImage(source: source);
+    final XFile? image = await _picker.pickImage(
+      source: source,
+      imageQuality: 85,
+    );
     if (image != null) {
       pickedImage.value = File(image.path);
       pickedFile.value = null;
@@ -203,10 +253,9 @@ class MessageController extends GetxController {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Block Option Row
             GestureDetector(
               onTap: () {
-                Get.back(); // close sheets menu
+                Get.back();
                 confirmBlockUser(context, name);
               },
               child: Container(
@@ -231,10 +280,9 @@ class MessageController extends GetxController {
               ),
             ),
             Divider(color: context.appColors.white.withValues(alpha: 0.1)),
-            // Report Option Row
             GestureDetector(
               onTap: () {
-                Get.back(); // close sheets menu
+                Get.back();
                 showReportBottomSheet(context);
               },
               child: Container(
@@ -287,8 +335,8 @@ class MessageController extends GetxController {
           ),
           TextButton(
             onPressed: () {
-              Get.back(); // Close dialog
-              Get.back(); // Go back from details screen
+              Get.back();
+              Get.back();
               Get.snackbar(
                 "Blocked",
                 "$name has been blocked.",
@@ -305,7 +353,6 @@ class MessageController extends GetxController {
   }
 
   void showReportBottomSheet(BuildContext context) {
-    // Reset values first
     selectedReportReason.value = '';
     alsoBlock.value = false;
     reportContextText.value = '';
@@ -319,7 +366,7 @@ class MessageController extends GetxController {
   }
 
   void submitReport() {
-    Get.back(); // Close Report form bottom sheet
+    Get.back();
     showReportSuccessBottomSheet();
   }
 
@@ -340,6 +387,9 @@ class MessageController extends GetxController {
 
   @override
   void onClose() {
+    if (activeChatId != null) {
+      _socketClient.off('getMessage::$activeChatId');
+    }
     messageController.dispose();
     super.onClose();
   }

@@ -22,17 +22,22 @@ class SocketClient {
   Stream<bool> get connectionStatus => _connectionStatusController.stream;
 
   /// Initialize the Socket Client
-  /// Connects to the provided URL with optional headers (like authorization token)
-  void init({required String url, Map<String, dynamic>? headers}) {
+  /// Connects to the provided URL with optional headers and auth token
+  void init({required String url, String? token, Map<String, dynamic>? headers}) {
     if (_socket != null && _socket!.connected) return;
+
+    final optionsBuilder = io.OptionBuilder()
+        .setTransports(['websocket']) // Use WebSockets for performance
+        .disableAutoConnect() // Disable auto-connect to control the flow
+        .setExtraHeaders(headers ?? {});
+
+    if (token != null && token.isNotEmpty && token != 'null' && token != 'undefined') {
+      optionsBuilder.setAuth({'token': token});
+    }
 
     _socket = io.io(
       url,
-      io.OptionBuilder()
-          .setTransports(['websocket']) // Use WebSockets for performance
-          .disableAutoConnect() // Disable auto-connect to control the flow
-          .setExtraHeaders(headers ?? {}) // Pass any required headers
-          .build(),
+      optionsBuilder.build(),
     );
 
     _setupListeners();

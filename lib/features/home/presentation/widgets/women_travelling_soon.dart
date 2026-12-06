@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
@@ -20,26 +21,19 @@ class _WomanItem {
 class WomenTravellingSoon extends StatelessWidget {
   const WomenTravellingSoon({super.key});
 
-  static const List<_WomanItem> _women = [
-    _WomanItem(
-      image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300',
-      name: 'Isabella',
-      route: 'Berlin \u2192 Paris', // Renders "Berlin → Paris"
-    ),
-    _WomanItem(
-      image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300',
-      name: 'Maya',
-      route: 'London \u2192 Bali', // Renders "London → Bali"
-    ),
-    _WomanItem(
-      image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300',
-      name: 'Hana',
-      route: 'Seoul \u2192 Tokyo', // Renders "Seoul → Tokyo"
-    ),
-  ];
+  List<_WomanItem> get _women =>
+      Get.find<HomeController>().womenData.map((m) => _WomanItem(image: '${m['image']}', name: '${m['name']}', route: '${m['route']}')).toList();
 
   @override
   Widget build(BuildContext context) {
+    return Obx(
+      () => _women.isEmpty
+          ? const SizedBox.shrink()
+          : _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(

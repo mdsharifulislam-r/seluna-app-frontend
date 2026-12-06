@@ -28,6 +28,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _isAgeConfirmed = false;
   bool _isTermsAgreed = false;
 
+  @override
+  void initState() {
+    super.initState();
+    // Do not carry over credentials typed on the login screen.
+    Get.find<AuthController>().clearCredentialFields();
+  }
+
   void _submit() {
     final controller = Get.find<AuthController>();
     final isValid = controller.registerFormKey.currentState?.validate() ?? false;
@@ -41,8 +48,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    // Go to OTP Verification passing register flow argument
-    Get.toNamed(AppRoutes.otpVerification, arguments: {'from': 'register'});
+    // Call controller to register via API
+    controller.submitRegister();
   }
 
   Widget _buildCircularCheckbox({
@@ -51,6 +58,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     required VoidCallback onTap,
   }) {
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,10 +1,17 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
 import 'package:travel_seluna_app/data/models/event_model.dart';
+import 'package:travel_seluna_app/data/repositories/event_repository.dart';
+import 'package:travel_seluna_app/features/events/presentation/controller/events_controller.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
-import 'package:travel_seluna_app/utils/constants/app_string.dart';
 
 class CreateEventController extends BaseController {
+  final EventRepository _eventRepository = Get.find<EventRepository>();
+  final ImagePicker _picker = ImagePicker();
+
   final RxInt currentStep = 1.obs;
   final RxBool isEditMode = false.obs;
   String? eventId;
@@ -39,11 +46,27 @@ class CreateEventController extends BaseController {
 
   // Step 3
   final RxString coverPhoto = ''.obs;
+  final Rxn<File> coverImageFile = Rxn<File>();
   final RxList<String> selectedLanguages = <String>['English'].obs;
   final RxString minAge = '18'.obs;
   final RxString maxAge = 'Any'.obs;
   final RxBool isPaid = false.obs;
   final RxBool isOpenToJoin = true.obs;
+
+  Future<void> pickCoverImage() async {
+    try {
+      final XFile? file = await _picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 85,
+      );
+      if (file != null) {
+        coverImageFile.value = File(file.path);
+        coverPhoto.value = file.path;
+      }
+    } catch (e) {
+      debugPrint("Error picking cover photo: $e");
+    }
+  }
 
   void nextStep() {
     if (currentStep.value < 3) {
@@ -68,8 +91,7 @@ class CreateEventController extends BaseController {
       selectedCategory.value = event.category.toUpperCase();
       about.value = event.description;
       date.value = event.date;
-      
-      // Parse location into city and country if comma-separated
+
       if (event.location.contains(',')) {
         final parts = event.location.split(',');
         city.value = parts[0].trim();
@@ -79,26 +101,14 @@ class CreateEventController extends BaseController {
         country.value = 'Denmark';
       }
 
-      meetingPoint.value = event.fullAddress ?? '';
+      meetingPoint.value = event.meetingPoint ?? event.fullAddress ?? '';
       maxJoin.value = event.maxAttendees?.toString() ?? '8';
-      selectedLanguages.assignAll(event.languages);
+      selectedLanguages.assignAll(event.languages.isNotEmpty ? event.languages : ['English']);
 
-      // Parse time range if needed
-      if (event.timeRange != null && event.timeRange!.isNotEmpty) {
-        final times = event.timeRange!.split(RegExp(r'\s*[\u2013-]\s*'));
-        if (times.length == 2) {
-          startTime.value = times[0].trim();
-          endTime.value = times[1].trim();
-        } else {
-          startTime.value = event.timeRange!;
-          endTime.value = '';
-        }
-      } else {
-        startTime.value = '';
-        endTime.value = '';
-      }
+      startTime.value = event.startTime ?? '';
+      endTime.value = event.endTime ?? '';
+      coverPhoto.value = event.imageUrl;
 
-      // Populate text controllers
       titleController.text = title.value;
       aboutController.text = about.value;
       dateController.text = date.value;
@@ -132,6 +142,8 @@ class CreateEventController extends BaseController {
     maxAge.value = 'Any';
     isPaid.value = false;
     isOpenToJoin.value = true;
+    coverPhoto.value = '';
+    coverImageFile.value = null;
 
     titleController.clear();
     aboutController.clear();
@@ -157,10 +169,85 @@ class CreateEventController extends BaseController {
       selectedLanguages.add(lang);
     }
   }
-  
-  void publish() {
-     // Logic to create or update event
-     Get.back<void>();
+
+  Future<void> publish() async {
+    if (titleController.text.trim().isEmpty) {
+      CommonSnackbar.showError(title: "Required", message: "Title is required");
+      return;
+    }
+
+    final cat = selectedCategory.value.isNotEmpty
+        ? selectedCategory.value.toUpperCase()
+        : 'COFFEE';
+
+    try {
+      await runWithLoading(() async {
+        if (isEditMode.value && eventId != null) {
+          await _eventRepository.updateEvent(
+            eventId!,
+            title: titleController.text.trim(),
+            category: cat,
+            about: aboutController.text.trim(),
+            date: dateController.text.trim().isNotEmpty
+                ? dateController.text.trim()
+                : DateTime.now().toIso8601String().split('T').first,
+            startTime: startTimeController.text.trim().isNotEmpty
+                ? startTimeController.text.trim()
+                : '10:00 AM',
+            endTime: endTimeController.text.trim().isNotEmpty
+                ? endTimeController.text.trim()
+                : '11:30 AM',
+            city: cityController.text.trim(),
+            country: countryController.text.trim(),
+            maxJoiners: int.tryParse(maxJoinController.text.trim()) ?? 8,
+            languages: selectedLanguages.toList(),
+            meetingPoint: meetingPointController.text.trim(),
+            coverImage: coverImageFile.value,
+          );
+          CommonSnackbar.showSuccess(
+            title: "Success",
+            message: "Event updated successfully",
+          );
+        } else {
+          await _eventRepository.createEvent(
+            title: titleController.text.trim(),
+            category: cat,
+            about: aboutController.text.trim(),
+            date: dateController.text.trim().isNotEmpty
+                ? dateController.text.trim()
+                : DateTime.now().toIso8601String().split('T').first,
+            startTime: startTimeController.text.trim().isNotEmpty
+                ? startTimeController.text.trim()
+                : '10:00 AM',
+            endTime: endTimeController.text.trim().isNotEmpty
+                ? endTimeController.text.trim()
+                : '11:30 AM',
+            city: cityController.text.trim(),
+            country: countryController.text.trim(),
+            maxJoiners: int.tryParse(maxJoinController.text.trim()) ?? 8,
+            languages: selectedLanguages.toList(),
+            isPaid: isPaid.value,
+            openToJoin: isOpenToJoin.value,
+            meetingPoint: meetingPointController.text.trim(),
+            coverImage: coverImageFile.value,
+          );
+          CommonSnackbar.showSuccess(
+            title: "Success",
+            message: "Event published successfully",
+          );
+        }
+
+        if (Get.isRegistered<EventsController>()) {
+          Get.find<EventsController>().loadEvents();
+        }
+        Get.back();
+      });
+    } catch (e) {
+      CommonSnackbar.showError(
+        title: "Submission Error",
+        message: e.toString(),
+      );
+    }
   }
 
   @override
@@ -179,4 +266,3 @@ class CreateEventController extends BaseController {
     super.onClose();
   }
 }
-

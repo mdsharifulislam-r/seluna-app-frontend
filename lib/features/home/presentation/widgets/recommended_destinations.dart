@@ -23,29 +23,19 @@ class _DestinationItem {
 class RecommendedDestinations extends StatelessWidget {
   const RecommendedDestinations({super.key});
 
-  static const List<_DestinationItem> _destinations = [
-    _DestinationItem(
-      image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500',
-      title: 'Paris',
-      country: 'France',
-      travellingSoon: 13,
-    ),
-    _DestinationItem(
-      image: 'https://images.unsplash.com/photo-1527668752968-14dc70a27c95?w=500',
-      title: 'Lucerne',
-      country: 'Switzerland',
-      travellingSoon: 13,
-    ),
-    _DestinationItem(
-      image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500',
-      title: 'Lisbon',
-      country: 'Portugal',
-      travellingSoon: 13,
-    ),
-  ];
+  List<_DestinationItem> get _destinations =>
+      Get.find<HomeController>().recommendedData.map((m) => _DestinationItem(image: '${m['image']}', title: '${m['title']}', country: '${m['country']}', travellingSoon: (m['count'] as num?)?.toInt() ?? 0)).toList();
 
   @override
   Widget build(BuildContext context) {
+    return Obx(
+      () => _destinations.isEmpty
+          ? const SizedBox.shrink()
+          : _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(

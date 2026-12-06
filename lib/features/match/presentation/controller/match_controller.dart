@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/dialogs/common_dialog.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
+import 'package:travel_seluna_app/data/models/user_models.dart';
+import 'package:travel_seluna_app/data/repositories/match_repository.dart';
 import 'package:travel_seluna_app/features/match/presentation/widgets/match_filter_bottom_sheet.dart';
 import 'package:travel_seluna_app/features/match/presentation/widgets/match_report_bottom_sheet.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
@@ -11,9 +13,12 @@ import 'package:travel_seluna_app/utils/constants/app_string.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class MatchController extends BaseController {
+  final MatchRepository _matchRepository = Get.find<MatchRepository>();
+
   final RxList<Map<String, dynamic>> profiles = <Map<String, dynamic>>[].obs;
   final RxList<Map<String, dynamic>> remainingProfiles = <Map<String, dynamic>>[].obs;
   final RxMap<String, dynamic> selectedProfile = <String, dynamic>{}.obs;
+  final RxBool loadFailed = false.obs;
 
   // --- Filter State Variables ---
   final RxString filterLivingIn = ''.obs;
@@ -36,84 +41,247 @@ class MatchController extends BaseController {
     _loadProfiles();
   }
 
-  void _loadProfiles() {
-    final list = [
-      {
-        'name': AppString.mayaName,
-        'age': 26,
-        'home_city': 'London, UK',
-        'dest_city': 'Bali, Indonesia',
-        'bio': AppString.mayaBio,
-        'image': 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800',
-        'interests': [AppString.interestHiking, AppString.interestPhotography, AppString.interestFood, 'Adventure'],
-        'photos': [
-          'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800',
-          'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800',
-          'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800',
-        ],
-        'languages': [AppString.langEnglish, AppString.langSpanish],
-        'upcoming_trips': [
-          {
-            'location': 'Bali, Indonesia',
-            'dates': '2026-08-15 – 2026-08-22',
-          }
-        ],
-      },
-      {
-        'name': AppString.memberIsabellaChen,
-        'age': 24,
-        'home_city': 'Berlin, Germany',
-        'dest_city': 'Paris, France',
-        'bio': AppString.isabellaBio,
-        'image': 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800',
-        'interests': [AppString.interestCulture, AppString.interestCafes, AppString.interestMuseums, 'Yoga'],
-        'photos': [
-          'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800',
-          'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800',
-        ],
-        'languages': [AppString.langGerman, AppString.langEnglish],
-        'upcoming_trips': [
-          {
-            'location': 'Paris, France',
-            'dates': '2026-09-02 – 2026-09-08',
-          }
-        ],
-      },
-      {
-        'name': 'Hana Lee',
-        'age': 28,
-        'home_city': 'Seoul, South Korea',
-        'dest_city': 'Tokyo, Japan',
-        'bio': AppString.hanaBio,
-        'image': 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800',
-        'interests': [AppString.interestSightseeing, AppString.interestFood, AppString.interestPhotography, 'Shopping'],
-        'photos': [
-          'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800',
-          'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=800',
-        ],
-        'languages': [AppString.langKorean, AppString.langJapanese, AppString.langEnglish],
-        'upcoming_trips': [
-          {
-            'location': 'Tokyo, Japan',
-            'dates': '2026-10-10 – 2026-10-15',
-          }
-        ],
-      },
-    ];
-    profiles.assignAll(list);
-    remainingProfiles.assignAll(list.reversed);
+  Map<String, dynamic> _cardToMap(MatchCard card) {
+    final cityStr = card.city ?? '';
+    final countryStr = card.country ?? '';
+    final homeLoc = cityStr.isNotEmpty && countryStr.isNotEmpty
+        ? '$cityStr, $countryStr'
+        : (cityStr.isNotEmpty ? cityStr : countryStr);
+
+    final tCity = card.travelingCity ?? '';
+    final tCountry = card.travelingCountry ?? '';
+    final destLoc = tCity.isNotEmpty && tCountry.isNotEmpty
+        ? '$tCity, $tCountry'
+        : (tCity.isNotEmpty ? tCity : tCountry);
+
+    final img = card.resolvedImageUrl ??
+        'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800';
+
+    return {
+      'id': card.id,
+      'name': card.name ?? 'Traveler',
+      'age': card.age ?? 25,
+      'home_city': homeLoc.isNotEmpty ? homeLoc : 'Worldwide',
+      'dest_city': destLoc.isNotEmpty ? destLoc : 'Exploring',
+      'bio': card.bio ?? 'Passionate solo traveler looking for adventure!',
+      'image': img,
+      'interests': card.interests,
+      'photos': [img],
+      'languages': card.languages.isNotEmpty ? card.languages : ['English'],
+      'upcoming_trips': [
+        {
+          'location': destLoc.isNotEmpty ? destLoc : 'Upcoming Journey',
+          'dates': 'Flexible travel dates',
+        }
+      ],
+    };
   }
 
-  void swipeLeft() {
+  Future<void> _loadProfiles() async {
+    loadFailed.value = false;
+    try {
+      await runWithLoading(() async {
+        final cards = await _matchRepository.getMatchDeck(
+          minAge: int.tryParse(filterMinAge.value),
+          maxAge: int.tryParse(filterMaxAge.value),
+          startDate: filterDateFrom.value.isNotEmpty ? filterDateFrom.value : null,
+          endDate: filterDateTo.value.isNotEmpty ? filterDateTo.value : null,
+          travelingAddress: filterTravellingTo.value.isNotEmpty ? filterTravellingTo.value : null,
+          livingAddress: filterLivingIn.value.isNotEmpty ? filterLivingIn.value : null,
+          interests: selectedInterests.isNotEmpty ? selectedInterests.toList() : null,
+          languages: selectedLanguages.isNotEmpty ? selectedLanguages.toList() : null,
+        );
+
+        if (cards.isNotEmpty) {
+          final mapped = cards.map(_cardToMap).toList();
+          profiles.assignAll(mapped);
+          remainingProfiles.assignAll(mapped.reversed);
+          return;
+        }
+      });
+    } catch (_) {
+      profiles.clear();
+      remainingProfiles.clear();
+      loadFailed.value = true;
+    }
+
+    // No fake fallback: an empty deck is shown as an empty state in the UI.
+  }
+
+  Future<void> swipeLeft() async {
     if (remainingProfiles.isNotEmpty) {
-      remainingProfiles.removeLast();
+      final card = remainingProfiles.removeLast();
+      final id = card['id']?.toString();
+      if (id != null) {
+        try {
+          await _matchRepository.act(id, connect: false);
+        } catch (_) {}
+      }
     }
   }
 
-  void swipeRight() {
+  Future<void> swipeRight() async {
     if (remainingProfiles.isNotEmpty) {
-      remainingProfiles.removeLast();
+      final card = remainingProfiles.removeLast();
+      final id = card['id']?.toString();
+      if (id != null) {
+        try {
+          final res = await _matchRepository.act(id, connect: true);
+          if (res.isMatch) {
+            _showMatchCelebration(res, card);
+          }
+        } catch (_) {}
+      }
     }
+  }
+
+  void _showMatchCelebration(
+    MatchActionResult res,
+    Map<String, dynamic> card,
+  ) {
+    final context = Get.context;
+    if (context == null) return;
+
+    final targetName =
+        (res.matchedUser?.name ?? card['name'] ?? 'Traveler').toString();
+    final targetImage =
+        (res.matchedUser?.resolvedImageUrl ?? card['image'] ?? '').toString();
+
+    Get.dialog(
+      Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 28.h),
+          decoration: BoxDecoration(
+            color: const Color(0xFF1E1A17),
+            borderRadius: BorderRadius.circular(28.r),
+            border: Border.all(
+              color: context.appColors.buttonGradientStart.withValues(alpha: 0.3),
+              width: 1.5.r,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: context.appColors.buttonGradientStart.withValues(alpha: 0.15),
+                blurRadius: 30,
+                spreadRadius: 2,
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Heart badge
+              Container(
+                width: 64.r,
+                height: 64.r,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      context.appColors.buttonGradientStart,
+                      context.appColors.buttonGradientEnd,
+                    ],
+                  ),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.favorite_rounded,
+                  color: Colors.white,
+                  size: 34.r,
+                ),
+              ),
+              SizedBox(height: 18.h),
+              CommonText(
+                "It's a Match!",
+                color: Colors.white,
+                fontSize: 24.sp,
+                fontWeight: FontWeight.bold,
+              ),
+              SizedBox(height: 8.h),
+              CommonText(
+                "You and $targetName have connected with each other.",
+                color: context.appColors.textSecondary,
+                fontSize: 14.sp,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 20.h),
+              // Matched user avatar
+              ClipRRect(
+                borderRadius: BorderRadius.circular(50.r),
+                child: Image.network(
+                  targetImage,
+                  width: 90.r,
+                  height: 90.r,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(
+                    width: 90.r,
+                    height: 90.r,
+                    color: Colors.white.withValues(alpha: 0.1),
+                    child: Icon(Icons.person, color: Colors.white, size: 40.r),
+                  ),
+                ),
+              ),
+              SizedBox(height: 28.h),
+              // Chat Now Button
+              GestureDetector(
+                onTap: () {
+                  Get.back();
+                  Get.toNamed(
+                    AppRoutes.chat,
+                    arguments: <String, dynamic>{
+                      'id': res.chatId ?? '',
+                      'name': targetName,
+                      'avatar': targetImage,
+                    },
+                  );
+                },
+                child: Container(
+                  width: double.infinity,
+                  height: 48.h,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        context.appColors.buttonGradientStart,
+                        context.appColors.buttonGradientEnd,
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(24.r),
+                  ),
+                  alignment: Alignment.center,
+                  child: CommonText(
+                    "Send Message",
+                    color: Colors.white,
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              SizedBox(height: 12.h),
+              // Keep Swiping Button
+              GestureDetector(
+                onTap: () => Get.back(),
+                child: Container(
+                  width: double.infinity,
+                  height: 44.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24.r),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.2),
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: CommonText(
+                    "Keep Swiping",
+                    color: Colors.white.withValues(alpha: 0.8),
+                    fontSize: 14.sp,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void viewProfileDetails(Map<String, dynamic> profile) {
@@ -146,10 +314,12 @@ class MatchController extends BaseController {
     filterDateTo.value = '';
     selectedInterests.clear();
     selectedLanguages.clear();
+    _loadProfiles();
   }
 
   void applyFilters() {
     Get.back();
+    _loadProfiles();
   }
 
   void showFilterBottomSheet(BuildContext context) {
@@ -186,10 +356,9 @@ class MatchController extends BaseController {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Block Option Row
             GestureDetector(
               onTap: () {
-                Get.back(); // close sheets menu
+                Get.back();
                 confirmBlockUser(context);
               },
               child: Container(
@@ -214,10 +383,9 @@ class MatchController extends BaseController {
               ),
             ),
             Divider(color: context.appColors.white.withValues(alpha: 0.1)),
-            // Report Option Row
             GestureDetector(
               onTap: () {
-                Get.back(); // close sheets menu
+                Get.back();
                 showReportBottomSheet(context);
               },
               child: Container(
@@ -271,11 +439,10 @@ class MatchController extends BaseController {
           ),
           TextButton(
             onPressed: () {
-              Get.back(); // Close dialog
-              // Perform block profile updates
+              Get.back();
               final targetName = selectedProfile['name'];
               remainingProfiles.removeWhere((item) => item['name'] == targetName);
-              Get.back(); // Go back from details screen
+              Get.back();
               Get.snackbar(
                 "Blocked",
                 "$name has been blocked.",
@@ -292,7 +459,6 @@ class MatchController extends BaseController {
   }
 
   void showReportBottomSheet(BuildContext context) {
-    // Reset values first
     selectedReportReason.value = '';
     alsoBlock.value = false;
     reportContextText.value = '';
@@ -306,7 +472,7 @@ class MatchController extends BaseController {
   }
 
   void submitReport() {
-    Get.back(); // Close Report form bottom sheet
+    Get.back();
     showReportSuccessBottomSheet();
   }
 

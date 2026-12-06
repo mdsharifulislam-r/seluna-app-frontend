@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
 import 'package:travel_seluna_app/component/pickers/common_date_picker.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
+import 'package:travel_seluna_app/data/repositories/trip_repository.dart';
 import 'package:travel_seluna_app/features/trips/presentation/controller/trips_controller.dart';
 import 'package:travel_seluna_app/utils/constants/app_string.dart';
 
@@ -138,32 +140,55 @@ class CreateTripController extends GetxController {
     }
   }
 
-  void completeCreation() {
-    // 1. Create trip object
-    final newTrip = {
-      'title': tripNameController.text.isNotEmpty ? tripNameController.text : 'Trip to ${cityController.text}',
-      'location': '${cityController.text}, ${countryController.text}',
-      'dates': '${startDateController.text} – ${endDateController.text}',
-      'overlap': '0 overlapping',
-      'image': coverPhoto.value?.path ?? 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800',
-      'status': 'Upcoming',
-      'description': descriptionController.text,
-      'travelStyle': selectedTravelStyles.first,
-      'privacy': isPublic.value ? 'Public trip' : 'Private trip',
-      'lookingFor': selectedLookingFor.toList(),
-      'durationDays': endDate.value?.difference(startDate.value!).inDays ?? 1,
-      'latitude': 38.7223, // Default lat
-      'longitude': -9.1393, // Default lng
-      'isMyTrip': true,
-    };
+  Future<void> completeCreation() async {
+    if (coverPhoto.value == null) {
+      CommonSnackbar.showError(
+        title: "Cover Photo Required",
+        message: "Please select a cover photo for your trip.",
+      );
+      return;
+    }
 
-    // 2. Add to TripsController
-    final tripsController = Get.find<TripsController>();
-    tripsController.myTrips.insert(0, newTrip);
-    tripsController.selectedTrip.assignAll(newTrip);
+    final name = tripNameController.text.trim().isNotEmpty
+        ? tripNameController.text.trim()
+        : 'Trip to ${cityController.text.trim()}';
+    final desc = descriptionController.text.trim().isNotEmpty
+        ? descriptionController.text.trim()
+        : 'Exploring ${cityController.text.trim()}';
+    final sDate = startDateController.text.trim();
+    final eDate = endDateController.text.trim();
+    final styles = selectedTravelStyles.isNotEmpty
+        ? selectedTravelStyles.toList()
+        : ['City Break'];
+    final looking = selectedLookingFor.isNotEmpty
+        ? selectedLookingFor.toList()
+        : ['Culture'];
 
-    // 3. Navigate to success screen
-    Get.toNamed(AppRoutes.tripCreatedSuccess, arguments: cityController.text);
+    try {
+      final tripRepo = Get.find<TripRepository>();
+      final createdTrip = await tripRepo.createTrip(
+        name: name,
+        description: desc,
+        city: cityController.text.trim(),
+        country: countryController.text.trim(),
+        startDate: sDate,
+        endDate: eDate,
+        travelType: styles,
+        lookingFor: looking,
+        isPublic: isPublic.value,
+        coverImage: coverPhoto.value!,
+      );
+
+      final tripsController = Get.find<TripsController>();
+      tripsController.loadTripsData();
+
+      Get.toNamed(AppRoutes.tripCreatedSuccess, arguments: cityController.text);
+    } catch (e) {
+      CommonSnackbar.showError(
+        title: "Trip Creation Failed",
+        message: e.toString(),
+      );
+    }
   }
 
   Future<void> selectDate(BuildContext context, bool isStartDate) async {

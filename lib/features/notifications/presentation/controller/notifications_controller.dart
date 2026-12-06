@@ -1,55 +1,61 @@
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/data/models/notification_model.dart';
+import 'package:travel_seluna_app/data/repositories/notification_repository.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
+import 'package:travel_seluna_app/utils/app_log/app_log.dart';
 
 class NotificationsController extends BaseController {
+  final NotificationRepository _repository = Get.find<NotificationRepository>();
+
   final RxList<NotificationModel> notifications = <NotificationModel>[].obs;
+  final RxInt unreadCount = 0.obs;
 
   @override
   void onInit() {
     super.onInit();
-    _loadMockNotifications();
+    loadNotifications();
   }
 
-  void _loadMockNotifications() {
-    notifications.assignAll([
-      NotificationModel(
-        id: '1',
-        title: 'New match with Maya Rivera! \u{1F389}',
-        message: 'Maya is also travelling to Bali in August. Send a message to plan your trip together.',
-        timestamp: DateTime.now().subtract(const Duration(minutes: 30)),
-        type: 'match',
-        isRead: false,
-      ),
-      NotificationModel(
-        id: '2',
-        title: 'Upcoming event: Sunset Yoga',
-        message: 'Santorini Sunset Yoga is happening this Thursday at 8:00 AM.',
-        timestamp: DateTime.now().subtract(const Duration(hours: 3)),
-        type: 'event',
-        isRead: false,
-      ),
-      NotificationModel(
-        id: '3',
-        title: 'Isabella sent you a message',
-        message: '"That sounds great! Let\'s meet at Café Norden."',
-        timestamp: DateTime.now().subtract(const Duration(days: 1)),
-        type: 'message',
-        isRead: true,
-      ),
-    ]);
+  Future<void> loadNotifications() async {
+    try {
+      isLoading.value = true;
+      errorMessage.value = '';
+      final page = await _repository.getNotifications();
+      notifications.assignAll(page.items);
+      unreadCount.value = page.unreadCount;
+    } catch (e) {
+      errorMessage.value = 'Could not load notifications.';
+      AppLog.info('Notifications load failed: $e', source: 'Notifications');
+    } finally {
+      isLoading.value = false;
+    }
   }
 
-  void markAllAsRead() {
+  Future<void> markAllAsRead() async {
+    final previous = List<NotificationModel>.from(notifications);
     notifications.assignAll(
       notifications.map((n) => n.copyWith(isRead: true)).toList(),
     );
+    unreadCount.value = 0;
+    try {
+      await _repository.markAllRead();
+    } catch (_) {
+      notifications.assignAll(previous);
+      unreadCount.value = previous.where((n) => !n.isRead).length;
+    }
   }
 
-  void markAsRead(String id) {
+  Future<void> markAsRead(String id) async {
     final index = notifications.indexWhere((n) => n.id == id);
-    if (index != -1) {
-      notifications[index] = notifications[index].copyWith(isRead: true);
+    if (index == -1 || notifications[index].isRead) return;
+    final previous = notifications[index];
+    notifications[index] = previous.copyWith(isRead: true);
+    if (unreadCount.value > 0) unreadCount.value--;
+    try {
+      await _repository.markRead(id);
+    } catch (_) {
+      notifications[index] = previous;
+      unreadCount.value++;
     }
   }
 }

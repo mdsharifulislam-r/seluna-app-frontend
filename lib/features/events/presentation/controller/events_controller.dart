@@ -1,9 +1,15 @@
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
 import 'package:travel_seluna_app/data/models/event_model.dart';
+import 'package:travel_seluna_app/data/repositories/event_repository.dart';
+import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
 import 'package:travel_seluna_app/utils/constants/app_string.dart';
 
 class EventsController extends BaseController {
+  final EventRepository _eventRepository = Get.find<EventRepository>();
+  final SharedPreferencesService _storage = Get.find<SharedPreferencesService>();
+
   final RxInt selectedMainTab = 0.obs; // 0: Discover, 1: Going, 2: My events
   final RxString selectedCategory = AppString.allLabel.obs;
 
@@ -12,84 +18,49 @@ class EventsController extends BaseController {
   @override
   void onInit() {
     super.onInit();
-    _loadMockEvents();
+    loadEvents();
   }
 
-  void _loadMockEvents() {
-    events.assignAll([
-      EventModel(
-        id: '1',
-        title: 'Ubud coworking hour',
-        location: 'Ubud',
-        date: 'Aug 24, 2026',
-        timeRange: '9:30 AM \u2013 12:00 PM',
-        fullAddress: 'Hubud, Campuhan \u00B7 Ubud \u00B7 Indonesia',
-        description: 'Quiet laptops, then a walk to lunch. Come if you\'re working remotely in Ubud this week.',
-        imageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7ed9d42c77?w=800',
-        attendees: [
-          AttendeeModel(id: 'a1', name: 'Ava Laurent', location: 'New York', imageUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100'),
-          AttendeeModel(id: 'a2', name: 'Freja Olsen', location: 'Aarhus', imageUrl: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100'),
-          AttendeeModel(id: 'a3', name: 'Isabella Chen', location: 'Berlin', imageUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100'),
-        ],
-        attendeeCount: 5,
-        maxAttendees: 8,
-        languages: ['English'],
-        category: 'COWORKING',
-        hostName: 'Nina Costa',
-        hostImageUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100',
-        isMyEvent: false,
-      ),
-      EventModel(
-        id: '2',
-        title: 'Nyhavn morning coffee',
-        location: 'Copenhagen',
-        date: 'Aug 23, 2026',
-        timeRange: '10:00 AM \u2013 11:30 AM',
-        fullAddress: 'Nyhavn harbour, by the yellow houses \u00B7 Copenhagen \u00B7 Denmark',
-        description: 'Slow Saturday coffee on the canal with other women in town \u2014 then a walk toward the harbour baths if the sun stays out.',
-        imageUrl: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800',
-        attendees: [
-          AttendeeModel(id: 'a1', name: 'Ava Laurent', location: 'New York', imageUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100'),
-          AttendeeModel(id: 'a2', name: 'Freja Olsen', location: 'Aarhus', imageUrl: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100'),
-          AttendeeModel(id: 'a3', name: 'Isabella Chen', location: 'Berlin', imageUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100'),
-          AttendeeModel(id: 'a4', name: 'Maya Rivera', location: 'London', imageUrl: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100'),
-          AttendeeModel(id: 'a5', name: 'Sophie Martin', location: 'Paris', imageUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100'),
-        ],
-        attendeeCount: 5,
-        maxAttendees: 8,
-        languages: ['English', 'Danish'],
-        category: 'COFFEE',
-        isMyEvent: true,
-      ),
-      EventModel(
-        id: '3',
-        title: 'Seminyak dinner table',
-        location: 'Seminyak',
-        date: 'Aug 26, 2026',
-        timeRange: '7:00 PM \u2013 9:00 PM',
-        fullAddress: 'Motel Mexicola \u00B7 Seminyak \u00B7 Indonesia',
-        description: 'Tacos, margaritas and good company. Let\'s grab dinner together!',
-        imageUrl: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800',
-        attendees: [
-          AttendeeModel(id: 'a1', name: 'Ava Laurent', location: 'New York', imageUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100'),
-        ],
-        attendeeCount: 9,
-        maxAttendees: 10,
-        languages: ['English'],
-        category: 'DINNER',
-        hostName: 'Ava Laurent',
-        hostImageUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100',
-        isMyEvent: false,
-      ),
-    ]);
+  String? get currentUserId => _storage.getUser()?.id;
+
+  Future<void> loadEvents() async {
+    try {
+      await runWithLoading(() async {
+        List<EventModel> loaded = [];
+        final cat = selectedCategory.value == AppString.allLabel
+            ? null
+            : selectedCategory.value;
+
+        if (selectedMainTab.value == 0) {
+          loaded = await _eventRepository.getDiscoverEvents(
+            category: cat,
+            currentUserId: currentUserId,
+          );
+        } else if (selectedMainTab.value == 1) {
+          loaded = await _eventRepository.getGoingEvents(
+            currentUserId: currentUserId,
+          );
+        } else {
+          loaded = await _eventRepository.getMyEvents(
+            currentUserId: currentUserId,
+          );
+        }
+
+        events.assignAll(loaded);
+      });
+    } catch (e) {
+      // Fallback: don't crash UI on network error
+    }
   }
 
   void changeMainTab(int index) {
     selectedMainTab.value = index;
+    loadEvents();
   }
 
   void changeCategory(String category) {
     selectedCategory.value = category;
+    loadEvents();
   }
 
   void toggleBookmark(String id) {
@@ -100,22 +71,54 @@ class EventsController extends BaseController {
   }
 
   List<EventModel> get filteredEvents {
-    List<EventModel> baseList;
-    if (selectedMainTab.value == 0) {
-      baseList = events;
-    } else if (selectedMainTab.value == 1) {
-      baseList = events.where((e) => !e.isMyEvent).toList(); // Simulating "Going"
-    } else {
-      baseList = events.where((e) => e.isMyEvent).toList();
-    }
-
-    if (selectedCategory.value == AppString.allLabel) return baseList;
-    return baseList
+    if (selectedCategory.value == AppString.allLabel) return events;
+    return events
         .where((e) => e.category.toLowerCase() == selectedCategory.value.toLowerCase())
         .toList();
   }
 
-  void deleteEvent(String id) {
-    events.removeWhere((e) => e.id == id);
+  Future<void> deleteEvent(String id) async {
+    try {
+      await runWithLoading(() async {
+        await _eventRepository.deleteEvent(id);
+        events.removeWhere((e) => e.id == id);
+        CommonSnackbar.showSuccess(
+          title: "Event Deleted",
+          message: "The event has been successfully removed.",
+        );
+      });
+    } catch (e) {
+      CommonSnackbar.showError(title: "Delete Failed", message: e.toString());
+    }
+  }
+
+  Future<void> joinEvent(String id) async {
+    try {
+      await runWithLoading(() async {
+        await _eventRepository.joinEvent(id);
+        CommonSnackbar.showSuccess(
+          title: "Joined!",
+          message: "You have successfully RSVP'd to this event.",
+        );
+        loadEvents();
+      });
+    } catch (e) {
+      CommonSnackbar.showError(title: "Join Failed", message: e.toString());
+    }
+  }
+
+  Future<void> leaveEvent(String id) async {
+    try {
+      await runWithLoading(() async {
+        await _eventRepository.leaveEvent(id);
+        CommonSnackbar.showSuccess(
+          title: "Left Event",
+          message: "You have left this event.",
+        );
+        loadEvents();
+      });
+    } catch (e) {
+      CommonSnackbar.showError(title: "Leave Failed", message: e.toString());
+    }
   }
 }

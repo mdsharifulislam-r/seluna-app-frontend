@@ -32,14 +32,32 @@ class ExploreListScreen extends GetView<ExploreListController> {
         children: [
           _buildHeader(context, categoryName),
           Expanded(
-            child: Obx(() => ListView.builder(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                  itemCount: controller.places.length,
-                  itemBuilder: (context, index) {
-                    return _PlaceCard(place: controller.places[index]);
-                  },
-                )),
+            child: Obx(() {
+              if (controller.isLoading.value && controller.places.isEmpty) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (controller.places.isEmpty) {
+                return Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(24.w),
+                    child: Text(
+                      controller.loadFailed.value
+                          ? 'Could not load places. Pull back and try again.'
+                          : 'No places found for this category yet.',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white70),
+                    ),
+                  ),
+                );
+              }
+              return ListView.builder(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                itemCount: controller.places.length,
+                itemBuilder: (context, index) {
+                  return _PlaceCard(place: controller.places[index]);
+                },
+              );
+            }),
           ),
         ],
       ),

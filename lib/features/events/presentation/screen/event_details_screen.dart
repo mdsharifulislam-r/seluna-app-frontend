@@ -402,83 +402,138 @@ class EventDetailsScreen extends StatelessWidget {
   }
 
   Widget _buildBottomActions(BuildContext context, EventModel event) {
+    final controller = Get.find<EventsController>();
+
     if (event.isMyEvent) {
-      return _buildGradientButton(context,
-          icon: Icons.near_me_outlined, text: AppString.directions);
+      return _buildGradientButton(
+        context,
+        icon: Icons.near_me_outlined,
+        text: AppString.directions,
+      );
+    }
+
+    if (event.isJoined == true) {
+      return Row(
+        children: [
+          Expanded(
+            child: _buildBorderedButton(
+              context,
+              icon: Icons.near_me_outlined,
+              text: AppString.directions,
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: _buildBorderedButton(
+              context,
+              icon: Icons.exit_to_app,
+              text: "Leave Event",
+              onTap: () {
+                controller.leaveEvent(event.id);
+                Get.back();
+              },
+            ),
+          ),
+        ],
+      );
     }
 
     return Row(
       children: [
         Expanded(
-          child: _buildBorderedButton(context,
-              icon: Icons.near_me_outlined, text: AppString.directions),
+          child: _buildBorderedButton(
+            context,
+            icon: Icons.near_me_outlined,
+            text: AppString.directions,
+          ),
         ),
         SizedBox(width: 12.w),
         Expanded(
-          child: _buildGradientButton(context, text: AppString.joinEvent),
+          child: _buildGradientButton(
+            context,
+            text: AppString.joinEvent,
+            onTap: () {
+              controller.joinEvent(event.id);
+              Get.back();
+            },
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildGradientButton(BuildContext context,
-      {IconData? icon, required String text}) {
-    return Container(
-      height: 48.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28.r),
-        gradient: LinearGradient(
-          colors: [
-            context.appColors.buttonGradientStart,
-            context.appColors.buttonGradientEnd,
-          ],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
-      alignment: Alignment.center,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          if (icon != null) ...[
-            Icon(icon, color: context.appColors.white, size: 20.r),
-            SizedBox(width: 8.w),
-          ],
-          CommonText(
-            text,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: context.appColors.white,
+  Widget _buildGradientButton(
+    BuildContext context, {
+    IconData? icon,
+    required String text,
+    VoidCallback? onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 48.h,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28.r),
+          gradient: LinearGradient(
+            colors: [
+              context.appColors.buttonGradientStart,
+              context.appColors.buttonGradientEnd,
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
           ),
-        ],
+        ),
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, color: context.appColors.white, size: 20.r),
+              SizedBox(width: 8.w),
+            ],
+            CommonText(
+              text,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: context.appColors.white,
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildBorderedButton(BuildContext context,
-      {required IconData icon, required String text}) {
-    return Container(
-      height: 56.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28.r),
-        border: Border.all(
-          color: context.appColors.white.withValues(alpha: 0.1),
-          width: 1.r,
-        ),
-      ),
-      alignment: Alignment.center,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: context.appColors.white, size: 20.r),
-          SizedBox(width: 8.w),
-          CommonText(
-            text,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: context.appColors.white,
+  Widget _buildBorderedButton(
+    BuildContext context, {
+    required IconData icon,
+    required String text,
+    VoidCallback? onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 56.h,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28.r),
+          border: Border.all(
+            color: context.appColors.white.withValues(alpha: 0.1),
+            width: 1.r,
           ),
-        ],
+        ),
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: context.appColors.white, size: 20.r),
+            SizedBox(width: 8.w),
+            CommonText(
+              text,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: context.appColors.white,
+            ),
+          ],
+        ),
       ),
     );
   }

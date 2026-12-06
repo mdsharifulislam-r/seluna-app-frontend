@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
@@ -11,6 +12,7 @@ class _EventItem {
   final String title;
   final String location;
   final int goingCount;
+  final List<String> avatars;
 
   const _EventItem({
     required this.image,
@@ -18,36 +20,18 @@ class _EventItem {
     required this.title,
     required this.location,
     required this.goingCount,
+    this.avatars = const [],
   });
 }
 
 class PopularEvents extends StatelessWidget {
   const PopularEvents({super.key});
 
-  static const List<_EventItem> _events = [
-    _EventItem(
-      image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500',
-      date: 'Aug 10',
-      title: 'Sunset Yoga',
-      location: 'Santorini',
-      goingCount: 8,
-    ),
-    _EventItem(
-      image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500',
-      date: 'Aug 10',
-      title: 'Wine & Paint',
-      location: 'Paris',
-      goingCount: 8,
-    ),
-  ];
+  List<_EventItem> get _events =>
+      Get.find<HomeController>().eventsData.map((m) => _EventItem(image: '${m['image']}', date: '${m['date']}', title: '${m['title']}', location: '${m['location']}', goingCount: (m['count'] as num?)?.toInt() ?? 0, avatars: List<String>.from(m['avatars'] as List? ?? const []))).toList();
 
-  Widget _buildAttendeeAvatars(int count) {
-    final avatarUrls = [
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100',
-      'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100',
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100',
-    ];
-    final shownCount = avatarUrls.length;
+  Widget _buildAttendeeAvatars(int count, List<String> avatarUrls) {
+    final shownCount = avatarUrls.length.clamp(0, 3);
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -95,6 +79,14 @@ class PopularEvents extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return Obx(
+      () => _events.isEmpty
+          ? const SizedBox.shrink()
+          : _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(
@@ -243,7 +235,7 @@ class PopularEvents extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  _buildAttendeeAvatars(item.goingCount),
+                                  _buildAttendeeAvatars(item.goingCount, item.avatars),
                                 ],
                               ),
                             ],

@@ -1,10 +1,15 @@
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/data/models/place_model.dart';
+import 'package:travel_seluna_app/data/models/place_models.dart';
+import 'package:travel_seluna_app/data/repositories/place_repository.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
 
 enum ExploreFilter { nearest, topRated }
 
 class ExploreListController extends BaseController {
+  final RxBool loadFailed = false.obs;
+  final PlaceRepository _placeRepository = Get.find<PlaceRepository>();
+
   final RxList<PlaceModel> places = <PlaceModel>[].obs;
   final Rx<ExploreFilter> currentFilter = ExploreFilter.nearest.obs;
   final RxString category = ''.obs;
@@ -16,7 +21,7 @@ class ExploreListController extends BaseController {
 
   void initCategory(String cat) {
     category.value = cat;
-    _loadMockData();
+    loadPlaces();
   }
 
   void toggleAmenity(String amenity) {
@@ -31,109 +36,64 @@ class ExploreListController extends BaseController {
     selectedAmenities.clear();
     selectedPrice.value = 'Any';
     selectedRating.value = 'Any';
+    loadPlaces();
   }
 
   void applyFilters() {
-    // In a real app, this would filter the data from API
-    // For mock, we can just close the bottom sheet
     Get.back();
+    loadPlaces();
   }
 
-  void _loadMockData() {
-    // Mock data for Cafes
-    if (category.value.toLowerCase() == 'cafes') {
-      places.assignAll([
-        PlaceModel(
-          id: '1',
-          name: 'Café Norden',
-          location: 'Copenhagen',
-          fullAddress: 'Copenhagen, Denmark',
-          distance: '0.4 km',
-          rating: 4.9,
-          reviewCount: 312,
-          price: '€€€',
-          imageUrl: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800',
-          gallery: [
-             'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500',
-             'https://images.unsplash.com/photo-1517248135467-4c7ed9d42c77?w=500',
-             'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500',
-          ],
-          description: 'A bright Scandinavian café on Strøget serving organic coffee, smørrebrød and seasonal cakes. A favourite for a relaxed morning or a working afternoon.',
-          openingHours: 'Mon–Sun 08:00–22:00',
-          phone: '+45 33 12 00 22',
-          website: 'cafenorden.dk',
-          facilities: ['Wi-Fi', 'Work-friendly', 'Outdoor seating', 'Vegan options', 'Solo-friendly', 'Wheelchair accessible'],
-          reviews: [
-            ReviewModel(
-              userName: 'Ava Laurent',
-              rating: 5.0,
-              date: DateTime(2026, 8, 14),
-              comment: 'Perfect morning latte spot',
-              photos: ['https://images.unsplash.com/photo-1559339352-11d035aa65de?w=200'],
-            ),
-          ],
-          category: 'cafes',
-        ),
-        PlaceModel(
-          id: '2',
-          name: 'Democratic Coffee',
-          location: 'Copenhagen',
-          rating: 4.7,
-          price: '€€',
-          imageUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500',
-          category: 'cafes',
-        ),
-        PlaceModel(
-          id: '3',
-          name: 'Hello, Kristof',
-          location: 'Copenhagen',
-          rating: 4.8,
-          price: '€€€',
-          imageUrl: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500',
-          category: 'cafes',
-        ),
-        PlaceModel(
-          id: '4',
-          name: 'Original Coffee',
-          location: 'Copenhagen',
-          rating: 4.6,
-          price: '€€',
-          imageUrl: 'https://images.unsplash.com/photo-1559925393-8be0ec41b5ec?w=500',
-          category: 'cafes',
-        ),
-      ]);
-    } else if (category.value.toLowerCase() == 'restaurants') {
-      places.assignAll([
-        PlaceModel(
-          id: '101',
-          name: 'Noma',
-          location: 'Copenhagen',
-          rating: 4.9,
-          price: '€€€€',
-          imageUrl: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500',
-          category: 'restaurants',
-        ),
-        PlaceModel(
-          id: '102',
-          name: 'Geranium',
-          location: 'Copenhagen',
-          rating: 4.8,
-          price: '€€€€',
-          imageUrl: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500',
-          category: 'restaurants',
-        ),
-      ]);
-    } else {
-       // Generic mock for others
-       places.assignAll(List.generate(5, (index) => PlaceModel(
-         id: 'gen_$index',
-         name: '${category.value} Item $index',
-         location: 'City $index',
-         rating: 4.0 + (index % 10) / 10,
-         price: '€€',
-         imageUrl: 'https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?w=500',
-         category: category.value,
-       )));
+  String _mapCategoryToType(String cat) {
+    final lower = cat.toLowerCase();
+    if (lower.contains('cafe') || lower.contains('coffee')) return 'cafe';
+    if (lower.contains('restaurant') || lower.contains('dinner') || lower.contains('food')) {
+      return 'restaurant';
+    }
+    if (lower.contains('hotel') || lower.contains('stay')) return 'hotel';
+    return 'cafe';
+  }
+
+  PlaceModel _placeItemToModel(PlaceItem item) {
+    return PlaceModel(
+      id: item.id,
+      name: item.name,
+      location: item.city ?? item.address ?? 'City',
+      fullAddress: item.address,
+      distance: item.distanceKm != null ? '${item.distanceKm!.toStringAsFixed(1)} km' : null,
+      rating: item.rating ?? 4.5,
+      reviewCount: item.reviewCount,
+      price: item.priceLabel ?? '€€',
+      imageUrl: item.resolvedImageUrl ??
+          (item.photos.isNotEmpty
+              ? item.photos.first.resolvedUrl
+              : ''),
+      gallery: item.photos.map((p) => p.resolvedUrl).toList(),
+      facilities: item.facilities,
+      category: category.value,
+    );
+  }
+
+  Future<void> loadPlaces() async {
+    loadFailed.value = false;
+    try {
+      await runWithLoading(() async {
+        final type = _mapCategoryToType(category.value);
+        final sortVal = currentFilter.value == ExploreFilter.topRated ? 'top_rated' : 'nearest';
+
+        final result = await _placeRepository.getPlaces(
+          type: type,
+          sort: sortVal,
+          amenities: selectedAmenities.isNotEmpty ? selectedAmenities.toList() : null,
+          price: selectedPrice.value != 'Any' ? selectedPrice.value : null,
+          rating: double.tryParse(selectedRating.value.replaceAll('+', '')),
+        );
+
+        places.assignAll(result.places.map(_placeItemToModel));
+      });
+    } catch (_) {
+      places.clear();
+      loadFailed.value = true;
     }
   }
 
@@ -142,7 +102,7 @@ class ExploreListController extends BaseController {
     if (filter == ExploreFilter.topRated) {
       places.sort((a, b) => b.rating.compareTo(a.rating));
     } else {
-      _loadMockData(); // Reset to "nearest" (default mock order)
+      loadPlaces();
     }
   }
 

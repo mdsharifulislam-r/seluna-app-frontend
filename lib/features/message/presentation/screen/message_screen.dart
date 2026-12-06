@@ -113,7 +113,18 @@ class MessageScreen extends StatelessWidget {
                   ),
                 ),
                 Obx(
-                  () => ListView.separated(
+                  () => controller.chats.isEmpty
+                      ? Padding(
+                          padding: EdgeInsets.all(24.w),
+                          child: CommonText(
+                            controller.chatsFailed.value
+                                ? 'Could not load chats. Please try again.'
+                                : 'No conversations yet. Match with a traveler to start chatting.',
+                            color: context.appColors.textSecondary,
+                            fontSize: 13,
+                          ),
+                        )
+                      : ListView.separated(
                     shrinkWrap: true,
                     padding: EdgeInsets.zero,
                     physics: const NeverScrollableScrollPhysics(),
