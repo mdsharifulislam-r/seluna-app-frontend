@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
+import 'package:travel_seluna_app/features/saved/presentation/controller/saved_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -76,15 +78,27 @@ class ExploreDetailsScreen extends StatelessWidget {
                     icon: Icons.arrow_back,
                     onTap: () => Get.back(),
                   ),
-                  _buildCircleIconButton(
-                    context,
-                    icon: place.isBookmarked
-                        ? Icons.bookmark
-                        : Icons.bookmark_border,
-                    onTap: () {
-                       // Toggle bookmark logic if needed
-                    },
-                  ),
+                  Obx(() => _buildCircleIconButton(
+                        context,
+                        icon: Get.find<SavedController>().isSaved('place', place.id)
+                            ? Icons.bookmark
+                            : Icons.bookmark_border,
+                        onTap: () {
+                          final now = Get.find<SavedController>().toggle(
+                            type: 'place',
+                            id: place.id,
+                            title: place.name,
+                            subtitle: place.location,
+                            image: place.imageUrl,
+                          );
+                          CommonSnackbar.showSuccess(
+                            title: now ? 'Saved' : 'Removed',
+                            message: now
+                                ? '${place.name} added to Saved'
+                                : '${place.name} removed from Saved',
+                          );
+                        },
+                      )),
                 ],
               ),
             ),

@@ -172,6 +172,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                   label: 'Saved',
                   onTap: () {
                     Get.back();
+                    Get.toNamed(AppRoutes.saved);
                   },
                 ),
                 SizedBox(height: 16.h),
