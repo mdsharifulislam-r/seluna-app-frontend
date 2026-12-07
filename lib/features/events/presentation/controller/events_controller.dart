@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/features/saved/presentation/controller/saved_controller.dart';
 import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
 import 'package:travel_seluna_app/data/models/event_model.dart';
 import 'package:travel_seluna_app/data/repositories/event_repository.dart';
@@ -66,7 +67,19 @@ class EventsController extends BaseController {
   void toggleBookmark(String id) {
     final index = events.indexWhere((e) => e.id == id);
     if (index != -1) {
-      events[index] = events[index].copyWith(isBookmarked: !events[index].isBookmarked);
+      final e = events[index];
+      final now = Get.find<SavedController>().toggle(
+        type: 'event',
+        id: e.id,
+        title: e.title,
+        subtitle: e.location,
+        image: e.imageUrl,
+      );
+      events[index] = e.copyWith(isBookmarked: now);
+      CommonSnackbar.showSuccess(
+        title: now ? 'Saved' : 'Removed',
+        message: now ? '${e.title} added to Saved' : '${e.title} removed from Saved',
+      );
     }
   }
 

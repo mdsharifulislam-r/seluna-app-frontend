@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/features/saved/presentation/controller/saved_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/image/common_image.dart';
@@ -37,15 +38,42 @@ class ExploreListScreen extends GetView<ExploreListController> {
                 return const Center(child: CircularProgressIndicator());
               }
               if (controller.places.isEmpty) {
+                final noun = _singular(categoryName);
                 return Center(
                   child: Padding(
                     padding: EdgeInsets.all(24.w),
-                    child: Text(
-                      controller.loadFailed.value
-                          ? 'Could not load places. Pull back and try again.'
-                          : 'No places found for this category yet.',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white70),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.search_off_rounded,
+                          size: 48.r,
+                          color: Colors.white38,
+                        ),
+                        SizedBox(height: 12.h),
+                        CommonText(
+                          'No $noun available',
+                          color: context.appColors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: 6.h),
+                        CommonText(
+                          controller.loadFailed.value
+                              ? 'We could not load places right now. Please try again.'
+                              : 'Try changing the filters or check again later.',
+                          color: context.appColors.textSecondary,
+                          fontSize: 13,
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: 16.h),
+                        TextButton.icon(
+                          onPressed: controller.loadPlaces,
+                          icon: const Icon(Icons.refresh_rounded),
+                          label: const Text('Retry'),
+                        ),
+                      ],
                     ),
                   ),
                 );
@@ -62,6 +90,14 @@ class ExploreListScreen extends GetView<ExploreListController> {
         ],
       ),
     );
+  }
+
+  /// "Cafes" -> "cafe", "Restaurants" -> "restaurant", "Hotels" -> "hotel".
+  static String _singular(String category) {
+    final c = category.trim().toLowerCase();
+    if (c.endsWith('ies')) return '${c.substring(0, c.length - 3)}y';
+    if (c.endsWith('s')) return c.substring(0, c.length - 1);
+    return c.isEmpty ? 'place' : c;
   }
 
   Widget _buildHeader(BuildContext context, String categoryName) {
@@ -254,13 +290,13 @@ class _PlaceCard extends StatelessWidget {
                           color: context.appColors.black.withValues(alpha: 0.3),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
-                          place.isBookmarked
-                              ? Icons.bookmark
-                              : Icons.bookmark_border,
-                          color: context.appColors.white,
-                          size: 20,
-                        ),
+                        child: Obx(() => Icon(
+                              Get.find<SavedController>().isSaved('place', place.id)
+                                  ? Icons.bookmark
+                                  : Icons.bookmark_border,
+                              color: context.appColors.white,
+                              size: 20,
+                            )),
                       ),
                     ),
                   ],

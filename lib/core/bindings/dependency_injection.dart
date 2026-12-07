@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/features/saved/presentation/controller/saved_controller.dart';
 import 'package:travel_seluna_app/core/config/app_lifecycle_observer.dart';
 import 'package:travel_seluna_app/data/repositories/auth_repository.dart';
 import 'package:travel_seluna_app/data/repositories/profile_repository.dart';
@@ -80,6 +81,7 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => MatchController(), fenix: true);
     Get.lazyPut(() => TripsController(), fenix: true);
     Get.lazyPut(() => FriendsController(), fenix: true);
+    Get.put(SavedController(), permanent: true);
     Get.lazyPut(() => ExploreListController(), fenix: true);
     Get.lazyPut(() => EventsController(), fenix: true);
     Get.lazyPut(() => CreateEventController(), fenix: true);

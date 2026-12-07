@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/features/saved/presentation/widgets/save_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
@@ -182,24 +183,7 @@ class PopularEvents extends StatelessWidget {
                         Positioned(
                           top: 0,
                           right: 0,
-                          child: Container(
-                            width: 32.r,
-                            height: 32.r,
-                            decoration: BoxDecoration(
-                              color: Colors.black.withValues(alpha: 0.4),
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.1),
-                                width: 1.r,
-                              ),
-                            ),
-                            alignment: Alignment.center,
-                            child: Icon(
-                              Icons.bookmark_border_rounded,
-                              color: Colors.white,
-                              size: 16.r,
-                            ),
-                          ),
+                          child: SaveButton(type: 'event', id: item.title, title: item.title, subtitle: item.location, image: item.image),
                         ),
 
                         // Event info and avatars row (Bottom)

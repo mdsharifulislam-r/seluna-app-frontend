@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/features/saved/presentation/controller/saved_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/image/common_image.dart';
@@ -127,11 +128,13 @@ class EventCard extends StatelessWidget {
           color: context.appColors.black.withValues(alpha: 0.3),
           shape: BoxShape.circle,
         ),
-        child: Icon(
-          event.isBookmarked ? Icons.bookmark : Icons.bookmark_border,
-          color: context.appColors.white,
-          size: 20.r,
-        ),
+        child: Obx(() => Icon(
+              Get.find<SavedController>().isSaved('event', event.id)
+                  ? Icons.bookmark
+                  : Icons.bookmark_border,
+              color: context.appColors.white,
+              size: 20.r,
+            )),
       ),
     );
   }

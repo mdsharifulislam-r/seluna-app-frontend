@@ -1,0 +1,560 @@
+{
+ "base": "https://shariful5003.binarybards.online/api/v1",
+ "ran": "2026-12-06T04:56:13.958Z",
+ "rows": [
+  {
+   "group": "Public",
+   "method": "GET",
+   "path": "/plan",
+   "status": 200,
+   "ms": 756,
+   "pass": true,
+   "note": "3 item(s)"
+  },
+  {
+   "group": "Public",
+   "method": "GET",
+   "path": "/disclaimer",
+   "status": 200,
+   "ms": 303,
+   "pass": true,
+   "note": "970 chars"
+  },
+  {
+   "group": "Auth",
+   "method": "POST",
+   "path": "/user",
+   "status": 400,
+   "ms": 231,
+   "pass": true,
+   "note": "Email is required"
+  },
+  {
+   "group": "Auth",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 400,
+   "ms": 598,
+   "pass": true,
+   "note": "Email is required"
+  },
+  {
+   "group": "Auth",
+   "method": "POST",
+   "path": "/auth/verify-email",
+   "status": 400,
+   "ms": 176,
+   "pass": true,
+   "note": "Email is required"
+  },
+  {
+   "group": "Auth",
+   "method": "POST",
+   "path": "/auth/resend-otp",
+   "status": 400,
+   "ms": 162,
+   "pass": true,
+   "note": "Email is required"
+  },
+  {
+   "group": "Auth",
+   "method": "POST",
+   "path": "/auth/forget-password",
+   "status": 400,
+   "ms": 267,
+   "pass": true,
+   "note": "Email is required"
+  },
+  {
+   "group": "Auth",
+   "method": "POST",
+   "path": "/auth/reset-password",
+   "status": 400,
+   "ms": 216,
+   "pass": true,
+   "note": "New password is required"
+  },
+  {
+   "group": "Auth",
+   "method": "POST",
+   "path": "/auth/change-password",
+   "status": 401,
+   "ms": 179,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Profile",
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 401,
+   "ms": 278,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Profile",
+   "method": "DELETE",
+   "path": "/user/profile",
+   "status": 401,
+   "ms": 201,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Profile",
+   "method": "GET",
+   "path": "/user/notification-settings",
+   "status": 401,
+   "ms": 201,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Profile",
+   "method": "GET",
+   "path": "/user/friends",
+   "status": 401,
+   "ms": 158,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Profile",
+   "method": "GET",
+   "path": "/user/blocked-members",
+   "status": 401,
+   "ms": 173,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Profile",
+   "method": "POST",
+   "path": "/user/block/:id",
+   "status": 401,
+   "ms": 197,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Profile",
+   "method": "GET",
+   "path": "/user/details/:id",
+   "status": 401,
+   "ms": 181,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Match",
+   "method": "GET",
+   "path": "/user/match-users",
+   "status": 401,
+   "ms": 175,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Match",
+   "method": "POST",
+   "path": "/user/match-action/:id",
+   "status": 401,
+   "ms": 194,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Match",
+   "method": "GET",
+   "path": "/user/connection-requests",
+   "status": 401,
+   "ms": 176,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Home feed",
+   "method": "GET",
+   "path": "/user/recommended-places",
+   "status": 401,
+   "ms": 161,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Home feed",
+   "method": "GET",
+   "path": "/user/trending-destinations",
+   "status": 401,
+   "ms": 162,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Home feed",
+   "method": "GET",
+   "path": "/user/popular-events",
+   "status": 401,
+   "ms": 189,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Home feed",
+   "method": "GET",
+   "path": "/user/recent-travelers",
+   "status": 401,
+   "ms": 171,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Home feed",
+   "method": "GET",
+   "path": "/deal",
+   "status": 401,
+   "ms": 185,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Home feed",
+   "method": "GET",
+   "path": "/deal/:id",
+   "status": 401,
+   "ms": 176,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Trips",
+   "method": "GET",
+   "path": "/trip",
+   "status": 401,
+   "ms": 184,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Trips",
+   "method": "GET",
+   "path": "/trip/discover",
+   "status": 401,
+   "ms": 186,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Trips",
+   "method": "GET",
+   "path": "/trip/:id",
+   "status": 401,
+   "ms": 195,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Trips",
+   "method": "POST",
+   "path": "/trip",
+   "status": 401,
+   "ms": 512,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Events",
+   "method": "GET",
+   "path": "/event/discover",
+   "status": 401,
+   "ms": 207,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Events",
+   "method": "GET",
+   "path": "/event/going",
+   "status": 401,
+   "ms": 267,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Events",
+   "method": "GET",
+   "path": "/event",
+   "status": 401,
+   "ms": 555,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Events",
+   "method": "GET",
+   "path": "/event/:id",
+   "status": 401,
+   "ms": 177,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Events",
+   "method": "POST",
+   "path": "/event",
+   "status": 401,
+   "ms": 169,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Events",
+   "method": "POST",
+   "path": "/event/join/:id",
+   "status": 401,
+   "ms": 166,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Events",
+   "method": "POST",
+   "path": "/event/leave/:id",
+   "status": 401,
+   "ms": 198,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Events",
+   "method": "GET",
+   "path": "/event/join-members/:id",
+   "status": 401,
+   "ms": 178,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Chat",
+   "method": "GET",
+   "path": "/chat",
+   "status": 401,
+   "ms": 163,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Chat",
+   "method": "GET",
+   "path": "/chat/unread-counts",
+   "status": 401,
+   "ms": 158,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Chat",
+   "method": "POST",
+   "path": "/chat/:id",
+   "status": 401,
+   "ms": 182,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Chat",
+   "method": "POST",
+   "path": "/message",
+   "status": 401,
+   "ms": 166,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Chat",
+   "method": "GET",
+   "path": "/message/:id",
+   "status": 401,
+   "ms": 172,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Places",
+   "method": "GET",
+   "path": "/place/filters",
+   "status": 401,
+   "ms": 159,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Places",
+   "method": "GET",
+   "path": "/place",
+   "status": 401,
+   "ms": 160,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Places",
+   "method": "GET",
+   "path": "/place/:id",
+   "status": 401,
+   "ms": 157,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Places",
+   "method": "GET",
+   "path": "/place/photo",
+   "status": 400,
+   "ms": 159,
+   "pass": false,
+   "note": "Photo name is required"
+  },
+  {
+   "group": "Notifications",
+   "method": "GET",
+   "path": "/notification",
+   "status": 401,
+   "ms": 170,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Notifications",
+   "method": "PATCH",
+   "path": "/notification",
+   "status": 401,
+   "ms": 177,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Subscription",
+   "method": "GET",
+   "path": "/subscription",
+   "status": 401,
+   "ms": 157,
+   "pass": true,
+   "note": "You are not authorized"
+  },
+  {
+   "group": "Subscription",
+   "method": "POST",
+   "path": "/subscription/stripe",
+   "status": 401,
+   "ms": 158,
+   "pass": true,
+   "note": "You are not authorized"
+  }
+ ],
+ "extra": [
+  [
+   "Invalid bearer token is rejected with JSON 401",
+   true,
+   "401 Invalid or expired token"
+  ],
+  [
+   "Unknown route returns JSON 404 (not HTML)",
+   true,
+   "404 application/json; charset=utf-8"
+  ],
+  [
+   "Malformed JSON body returns JSON 400",
+   true,
+   "400"
+  ],
+  [
+   "Login with unknown user returns clear error",
+   true,
+   "404 User doesn't exist!"
+  ],
+  [
+   "All responses under 3 s",
+   true,
+   "0 slow"
+  ]
+ ],
+ "plans": [
+  {
+   "_id": "6b13e019c05f0099969a22d1",
+   "name": "Free",
+   "__v": 0,
+   "category": "month",
+   "createdAt": "2026-12-05T09:57:43.299Z",
+   "duration": 1,
+   "features": [
+    "Create your profile and trips",
+    "Join up to 3 events per month",
+    "5 match suggestions per day",
+    "Chat with your connections"
+   ],
+   "paymentLink": "n/a",
+   "price": 0,
+   "priceId": "free",
+   "productId": "free",
+   "status": "active",
+   "subtitle": "Start exploring",
+   "updatedAt": "2026-12-05T10:05:39.527Z",
+   "interval": "month",
+   "stripePriceId": null,
+   "isFree": true
+  },
+  {
+   "_id": "6b13e01cc05f0099969a22d2",
+   "name": "Plus",
+   "__v": 0,
+   "category": "month",
+   "createdAt": "2026-12-05T09:57:43.299Z",
+   "duration": 1,
+   "features": [
+    "Everything in Free",
+    "Unlimited match suggestions",
+    "See who wants to connect",
+    "Join unlimited events",
+    "Exclusive partner deals"
+   ],
+   "paymentLink": "https://buy.stripe.com/test_14A3coci9bcNaIN6WyfYY2G",
+   "price": 9.99,
+   "priceId": "price_1UjFiy4JlVNL2GjKWPyBxRJQ",
+   "productId": "prod_VklFIf5mfaXzj7",
+   "status": "active",
+   "subtitle": "For frequent travellers",
+   "updatedAt": "2026-12-05T10:05:39.527Z",
+   "interval": "month",
+   "stripePriceId": "price_1UjFiy4JlVNL2GjKWPyBxRJQ",
+   "isFree": false
+  },
+  {
+   "_id": "6b13e01dc05f0099969a22d3",
+   "name": "Premium",
+   "__v": 0,
+   "category": "month",
+   "createdAt": "2026-12-05T09:57:43.299Z",
+   "duration": 1,
+   "features": [
+    "Everything in Plus",
+    "Verified traveller badge",
+    "Priority in match suggestions",
+    "Advanced filters (age, language, dates)",
+    "Priority support"
+   ],
+   "paymentLink": "https://buy.stripe.com/test_eVqbIU5TL2Gh049cgSfYY2H",
+   "price": 19.99,
+   "priceId": "price_1UjFj04JlVNL2GjKRVSttDtu",
+   "productId": "prod_VklF5ytt9Ipbpu",
+   "status": "active",
+   "subtitle": "The full Seluna experience",
+   "updatedAt": "2026-12-05T10:05:39.527Z",
+   "interval": "month",
+   "stripePriceId": "price_1UjFj04JlVNL2GjKRVSttDtu",
+   "isFree": false
+  }
+ ],
+ "disclaimerLen": 970
+}

@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
+import 'package:travel_seluna_app/features/saved/presentation/controller/saved_controller.dart';
 import 'package:travel_seluna_app/data/models/place_model.dart';
 import 'package:travel_seluna_app/data/models/place_models.dart';
 import 'package:travel_seluna_app/data/repositories/place_repository.dart';
@@ -109,7 +111,19 @@ class ExploreListController extends BaseController {
   void toggleBookmark(String id) {
     final index = places.indexWhere((p) => p.id == id);
     if (index != -1) {
-      places[index] = places[index].copyWith(isBookmarked: !places[index].isBookmarked);
+      final p = places[index];
+      final now = Get.find<SavedController>().toggle(
+        type: 'place',
+        id: p.id,
+        title: p.name,
+        subtitle: p.location,
+        image: p.imageUrl,
+      );
+      places[index] = p.copyWith(isBookmarked: now);
+      CommonSnackbar.showSuccess(
+        title: now ? 'Saved' : 'Removed',
+        message: now ? '${p.name} added to Saved' : '${p.name} removed from Saved',
+      );
     }
   }
 }

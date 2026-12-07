@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/features/saved/presentation/controller/saved_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/image/common_image.dart';
@@ -171,13 +172,15 @@ class EventDetailsScreen extends StatelessWidget {
           if (event.isMyEvent)
             _buildMoreMenu(context, event)
           else
-            _buildCircleButton(
-              context,
-              icon: event.isBookmarked ? Icons.bookmark : Icons.bookmark_border,
-              onTap: () {
-                Get.find<EventsController>().toggleBookmark(event.id);
-              },
-            ),
+            Obx(() => _buildCircleButton(
+                  context,
+                  icon: Get.find<SavedController>().isSaved('event', event.id)
+                      ? Icons.bookmark
+                      : Icons.bookmark_border,
+                  onTap: () {
+                    Get.find<EventsController>().toggleBookmark(event.id);
+                  },
+                )),
         ],
       ),
     );

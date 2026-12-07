@@ -38,6 +38,7 @@ import 'package:travel_seluna_app/features/trips/presentation/screen/create_trip
 import 'package:travel_seluna_app/features/trips/presentation/screen/trip_created_screen.dart';
 import 'package:travel_seluna_app/features/trips/presentation/screen/edit_trip_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/friends_screen.dart';
+import 'package:travel_seluna_app/features/saved/presentation/screen/saved_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/friend_details_screen.dart';
 import 'package:travel_seluna_app/features/explore/presentation/screen/explore_list_screen.dart';
 import 'package:travel_seluna_app/features/explore/presentation/screen/explore_details_screen.dart';
@@ -89,6 +90,7 @@ class AppRoutes {
   static const String tripCreatedSuccess = '/trip/created-success';
   static const String editTrip = '/trip/edit';
   static const String friends = '/friends';
+  static const String saved = '/saved';
   static const String friendDetails = '/friends/details';
   static const String connectionRequests = '/friends/connection-requests';
   static const String communityGuidelines = '/legal/community-guidelines';
@@ -169,6 +171,7 @@ class AppRoutes {
     GetPage(name: tripCreatedSuccess, page: () => const TripCreatedScreen()),
     GetPage(name: editTrip, page: () => const EditTripScreen()),
     GetPage(name: friends, page: () => const FriendsScreen()),
+    GetPage(name: saved, page: () => const SavedScreen()),
     GetPage(name: friendDetails, page: () => const FriendDetailsScreen()),
     GetPage(name: connectionRequests, page: () => const ConnectionRequestsScreen()),
     GetPage(name: communityGuidelines, page: () => const CommunityGuidelinesScreen()),
