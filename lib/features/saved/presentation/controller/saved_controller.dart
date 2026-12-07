@@ -1,5 +1,10 @@
 import 'dart:convert';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
+import 'package:travel_seluna_app/core/routing/app_routes.dart';
+import 'package:travel_seluna_app/data/models/place_model.dart';
+import 'package:travel_seluna_app/data/repositories/event_repository.dart';
+import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 
 /// Saved items (places, destinations, events, deals).
@@ -56,6 +61,48 @@ class SavedController extends GetxController {
     }
     _persist();
     return nowSaved;
+  }
+
+  /// Opens the details page for a saved item.
+  Future<void> open(Map<String, dynamic> item) async {
+    final type = '${item['type']}';
+    final id = '${item['id']}';
+    final title = '${item['title']}';
+    switch (type) {
+      case 'destination':
+        Get.find<HomeController>().loadDestinationDetails(title);
+        break;
+      case 'place':
+        Get.toNamed<void>(
+          AppRoutes.exploreDetails,
+          arguments: PlaceModel(
+            id: id,
+            name: title,
+            location: '${item['subtitle'] ?? ''}',
+            rating: 0,
+            price: '',
+            imageUrl: '${item['image'] ?? ''}',
+            category: 'Place',
+          ),
+        );
+        break;
+      case 'event':
+        try {
+          final event = await Get.find<EventRepository>().getEventDetails(id);
+          Get.toNamed<void>(AppRoutes.eventDetails, arguments: event);
+        } catch (_) {
+          CommonSnackbar.showError(
+            title: 'Could not open event',
+            message: 'This event is no longer available or could not be loaded.',
+          );
+        }
+        break;
+      default:
+        CommonSnackbar.showError(
+          title: 'Not available',
+          message: 'Details for deals are not available yet.',
+        );
+    }
   }
 
   void remove(String key) {
