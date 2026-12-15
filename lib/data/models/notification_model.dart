@@ -11,6 +11,11 @@ class NotificationModel {
   /// Id of the related object (trip, event, chat, user), when provided.
   final String? referenceId;
 
+  /// Optional structured payload (e.g. `{"kind": "identity_verification"}`).
+  final Map<String, dynamic>? data;
+
+  String? get kind => data?['kind']?.toString();
+
   NotificationModel({
     required this.id,
     required this.title,
@@ -19,6 +24,7 @@ class NotificationModel {
     this.isRead = false,
     required this.type,
     this.referenceId,
+    this.data,
   });
 
   /// Backend `filePath` enum: booking|payment|general|review|referral|
@@ -50,6 +56,9 @@ class NotificationModel {
       isRead: json['isRead'] == true,
       type: _typeFromFilePath(json['filePath']?.toString()),
       referenceId: json['referenceId']?.toString(),
+      data: json['data'] is Map
+          ? Map<String, dynamic>.from(json['data'] as Map)
+          : null,
     );
   }
 
@@ -61,6 +70,7 @@ class NotificationModel {
     bool? isRead,
     String? type,
     String? referenceId,
+    Map<String, dynamic>? data,
   }) {
     return NotificationModel(
       id: id ?? this.id,
@@ -70,6 +80,7 @@ class NotificationModel {
       isRead: isRead ?? this.isRead,
       type: type ?? this.type,
       referenceId: referenceId ?? this.referenceId,
+      data: data ?? this.data,
     );
   }
 }

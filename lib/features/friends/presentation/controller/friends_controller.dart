@@ -36,6 +36,7 @@ class FriendsController extends GetxController {
           'name': f.name,
           'location': f.location,
           'avatar': f.avatar,
+          'identity_verified': f.identityVerified.toString(),
         }).toList();
         friends.assignAll(mapped);
       }
@@ -81,6 +82,7 @@ class FriendsController extends GetxController {
             'location': locStr.isNotEmpty ? locStr : 'Exploring',
             'avatar': ApiConstants.resolveMediaUrl(rawImg) ??
                 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200',
+            'identity_verified': (t['identity_verified'] == true).toString(),
           };
         }).toList();
         suggestedFriends.assignAll(mapped);

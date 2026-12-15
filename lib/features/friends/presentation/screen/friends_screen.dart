@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/badge/verified_badge.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
@@ -40,6 +41,7 @@ class FriendsScreen extends StatelessWidget {
                     name: friend['name'] ?? '',
                     location: friend['location'] ?? '',
                     avatar: friend['avatar'] ?? '',
+                    isVerified: friend['identity_verified'] == 'true',
                     onTap: () {
                       Get.toNamed(
                         AppRoutes.friendDetails,
@@ -80,6 +82,7 @@ class FriendsScreen extends StatelessWidget {
                     name: suggested['name'] ?? '',
                     location: suggested['location'] ?? '',
                     avatar: suggested['avatar'] ?? '',
+                    isVerified: suggested['identity_verified'] == 'true',
                     onConnect: () => controller.connectSuggested(index),
                     onTap: () {
                       Get.toNamed(
@@ -168,6 +171,7 @@ class FriendsScreen extends StatelessWidget {
     required String name,
     required String location,
     required String avatar,
+    bool isVerified = false,
     required VoidCallback onTap,
   }) {
     return GestureDetector(
@@ -207,11 +211,23 @@ class FriendsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CommonText(
-                    name,
-                    color: context.appColors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                  Row(
+                    children: [
+                      Flexible(
+                        child: CommonText(
+                          name,
+                          color: context.appColors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (isVerified) ...[
+                        SizedBox(width: 5.w),
+                        const VerifiedBadge(size: 16),
+                      ],
+                    ],
                   ),
                   SizedBox(height: 2.h),
                   CommonText(
@@ -238,6 +254,7 @@ class FriendsScreen extends StatelessWidget {
     required String name,
     required String location,
     required String avatar,
+    bool isVerified = false,
     required VoidCallback onConnect,
     required VoidCallback onTap,
   }) {
@@ -278,11 +295,23 @@ class FriendsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CommonText(
-                    name,
-                    color: context.appColors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                  Row(
+                    children: [
+                      Flexible(
+                        child: CommonText(
+                          name,
+                          color: context.appColors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (isVerified) ...[
+                        SizedBox(width: 5.w),
+                        const VerifiedBadge(size: 16),
+                      ],
+                    ],
                   ),
                   SizedBox(height: 2.h),
                   CommonText(

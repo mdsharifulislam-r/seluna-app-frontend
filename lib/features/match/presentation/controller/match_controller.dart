@@ -68,6 +68,7 @@ class MatchController extends BaseController {
       'interests': card.interests,
       'photos': [img],
       'languages': card.languages.isNotEmpty ? card.languages : ['English'],
+      'identity_verified': card.identityVerified,
       'upcoming_trips': [
         {
           'location': destLoc.isNotEmpty ? destLoc : 'Upcoming Journey',

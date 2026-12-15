@@ -13,6 +13,11 @@ abstract final class ApiEndpoint {
   static const String changePassword = '/auth/change-password';
   static const String disclaimer = '/disclaimer';
 
+  // ─── IDENTITY VERIFICATION (VERIFF) ───────────
+  static const String verificationStatus = '/verification/status';
+  static const String verificationSession = '/verification/session';
+  static const String verificationManualReview = '/verification/manual-review';
+
   // ─── USER & PROFILE ───────────────────────────
   static const String profile = '/user/profile';
   static const String deleteAccount = '/user/profile';

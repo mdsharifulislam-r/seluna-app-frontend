@@ -5,12 +5,22 @@ class UserMini {
   final String? name;
   final String? image;
   final String? email;
+  final bool verified;
+  final bool onboardingComplete;
+  final bool identityVerified;
+  final String verificationStatus;
+  final bool verificationRequired;
 
   UserMini({
     required this.id,
     this.name,
     this.image,
     this.email,
+    this.verified = false,
+    this.onboardingComplete = false,
+    this.identityVerified = false,
+    this.verificationStatus = 'none',
+    this.verificationRequired = false,
   });
 
   String? get resolvedImageUrl => ApiConstants.resolveMediaUrl(image);
@@ -18,8 +28,18 @@ class UserMini {
   factory UserMini.fromJson(Map<String, dynamic> j) => UserMini(
         id: (j['_id'] ?? j['id'] ?? '') as String,
         name: j['name'] as String?,
-        image: j['image'] as String?,
+        image: (j['image'] ?? j['profileImage']) as String?,
         email: j['email'] as String?,
+        verified: j['verified'] == true,
+        onboardingComplete:
+            j['onboardingComplete'] == true || j['is_onboarding_completed'] == true,
+        identityVerified:
+            j['identityVerified'] == true || j['identity_verified'] == true,
+        verificationStatus:
+            (j['verificationStatus'] ?? j['verification_status'] ?? 'none')
+                .toString(),
+        verificationRequired:
+            j['verificationRequired'] == true || j['verification_required'] == true,
       );
 
   Map<String, dynamic> toJson() => {
@@ -27,6 +47,11 @@ class UserMini {
         if (name != null) 'name': name,
         if (image != null) 'image': image,
         if (email != null) 'email': email,
+        'verified': verified,
+        'onboardingComplete': onboardingComplete,
+        'identityVerified': identityVerified,
+        'verificationStatus': verificationStatus,
+        'verificationRequired': verificationRequired,
       };
 }
 
@@ -89,6 +114,9 @@ class UserProfile {
   final List<String> languages;
   final List<String> travelStyles;
   final bool verified;
+  final bool identityVerified;
+  final bool ageVerified;
+  final String verificationStatus;
   final bool isOnboardingCompleted;
   final bool showMyAge;
   final bool showUpcomingTrips;
@@ -115,6 +143,9 @@ class UserProfile {
     required this.languages,
     required this.travelStyles,
     required this.verified,
+    this.identityVerified = false,
+    this.ageVerified = false,
+    this.verificationStatus = 'none',
     required this.isOnboardingCompleted,
     required this.showMyAge,
     required this.showUpcomingTrips,
@@ -152,6 +183,12 @@ class UserProfile {
         languages: _ls(j['languages']),
         travelStyles: _ls(j['travel_styles']),
         verified: j['verified'] == true,
+        identityVerified:
+            j['identity_verified'] == true || j['identityVerified'] == true,
+        ageVerified: j['age_verified'] == true || j['ageVerified'] == true,
+        verificationStatus:
+            (j['verification_status'] ?? j['verificationStatus'] ?? 'none')
+                .toString(),
         isOnboardingCompleted: j['is_onboarding_completed'] == true,
         showMyAge: (j['show_my_age'] as bool?) ?? true,
         showUpcomingTrips: (j['show_up_coming_trips'] as bool?) ?? true,
@@ -190,6 +227,7 @@ class MatchCard {
   final int? age;
   final List<String> interests;
   final List<String> languages;
+  final bool identityVerified;
 
   MatchCard({
     required this.id,
@@ -203,6 +241,7 @@ class MatchCard {
     this.age,
     required this.interests,
     required this.languages,
+    this.identityVerified = false,
   });
 
   String? get resolvedImageUrl => ApiConstants.resolveMediaUrl(image);
@@ -219,6 +258,8 @@ class MatchCard {
         age: (j['age'] as num?)?.toInt(),
         interests: UserProfile._ls(j['interests']),
         languages: UserProfile._ls(j['languages']),
+        identityVerified:
+            j['identity_verified'] == true || j['identityVerified'] == true,
       );
 }
 
@@ -260,6 +301,7 @@ class FriendItem {
   final String? city;
   final String? country;
   final DateTime? createdAt;
+  final bool identityVerified;
 
   FriendItem({
     required this.id,
@@ -270,6 +312,7 @@ class FriendItem {
     this.city,
     this.country,
     this.createdAt,
+    this.identityVerified = false,
   });
 
   String? get resolvedImageUrl => ApiConstants.resolveMediaUrl(image);
@@ -298,6 +341,8 @@ class FriendItem {
       city: f['city'] as String?,
       country: f['country'] as String?,
       createdAt: j['createdAt'] != null ? DateTime.tryParse(j['createdAt'].toString()) : null,
+      identityVerified:
+          f['identity_verified'] == true || f['identityVerified'] == true,
     );
   }
 }
@@ -312,6 +357,7 @@ class BlockedMemberItem {
   final String? country;
   final String? chatId;
   final DateTime? createdAt;
+  final bool identityVerified;
 
   BlockedMemberItem({
     required this.id,
@@ -323,6 +369,7 @@ class BlockedMemberItem {
     this.country,
     this.chatId,
     this.createdAt,
+    this.identityVerified = false,
   });
 
   String? get resolvedImageUrl => ApiConstants.resolveMediaUrl(image);
@@ -352,6 +399,8 @@ class BlockedMemberItem {
       country: b['country'] as String?,
       chatId: j['chatId'] as String?,
       createdAt: j['createdAt'] != null ? DateTime.tryParse(j['createdAt'].toString()) : null,
+      identityVerified:
+          b['identity_verified'] == true || b['identityVerified'] == true,
     );
   }
 }

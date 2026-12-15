@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/badge/verified_badge.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/features/match/presentation/controller/match_controller.dart';
@@ -339,12 +340,24 @@ class _MatchScreenState extends State<MatchScreen> with TickerProviderStateMixin
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Name, Age
-                  CommonText(
-                    "$name, $age",
-                    color: context.appColors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
+                  // Name, Age & Verified Badge
+                  Row(
+                    children: [
+                      Flexible(
+                        child: CommonText(
+                          "$name, $age",
+                          color: context.appColors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (item['identity_verified'] == true) ...[
+                        SizedBox(width: 6.w),
+                        const VerifiedBadge(size: 18),
+                      ],
+                    ],
                   ),
                   SizedBox(height: 10.h),
 

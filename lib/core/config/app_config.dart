@@ -3,15 +3,15 @@ class AppConfig {
     this.appName = 'Seluna',
     this.apiBaseUrl = const String.fromEnvironment(
       'API_BASE_URL',
-      defaultValue: 'https://shariful5003.binarybards.online/api/v1',
+      defaultValue: 'http://172.252.13.115:5003/api/v1',
     ),
     this.apiSocketUrl = const String.fromEnvironment(
       'API_SOCKET_URL',
-      defaultValue: 'https://shariful5003.binarybards.online',
+      defaultValue: 'http://172.252.13.115:5003',
     ),
     this.filesBaseUrl = const String.fromEnvironment(
       'FILES_BASE_URL',
-      defaultValue: 'https://shariful5003.binarybards.online/files',
+      defaultValue: 'http://172.252.13.115:5003/files',
     ),
     this.enableNetworkLogs = const bool.fromEnvironment(
       'ENABLE_NETWORK_LOGS',

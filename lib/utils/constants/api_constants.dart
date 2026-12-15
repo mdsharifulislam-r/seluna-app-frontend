@@ -9,7 +9,7 @@ abstract final class ApiConstants {
   static const googleMapApiKey = '';
 
   /// Base host URL for media / sockets
-  static const String defaultHost = 'https://shariful5003.binarybards.online';
+  static const String defaultHost = 'http://172.252.13.115:5003';
 
   /// Resolves relative media paths e.g. `/image/x.jpg` or `/api/v1/place/photo?...` to absolute URLs.
   static String? resolveMediaUrl(String? raw, {String host = defaultHost}) {

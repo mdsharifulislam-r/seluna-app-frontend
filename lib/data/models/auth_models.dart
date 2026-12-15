@@ -2,17 +2,20 @@ import 'package:travel_seluna_app/data/models/user_models.dart';
 
 class AuthTokenResponse {
   final String accessToken;
+  final String? refreshToken;
   final String role;
   final UserMini? user;
 
   AuthTokenResponse({
     required this.accessToken,
+    this.refreshToken,
     required this.role,
     this.user,
   });
 
   factory AuthTokenResponse.fromJson(Map<String, dynamic> j) => AuthTokenResponse(
         accessToken: j['accessToken'] as String? ?? '',
+        refreshToken: j['refreshToken'] as String?,
         role: j['role'] as String? ?? 'USER',
         user: j['user'] is Map<String, dynamic>
             ? UserMini.fromJson(j['user'] as Map<String, dynamic>)
@@ -21,6 +24,7 @@ class AuthTokenResponse {
 
   Map<String, dynamic> toJson() => {
         'accessToken': accessToken,
+        if (refreshToken != null) 'refreshToken': refreshToken,
         'role': role,
         if (user != null) 'user': user!.toJson(),
       };

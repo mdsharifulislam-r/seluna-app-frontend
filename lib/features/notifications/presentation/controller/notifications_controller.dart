@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/data/models/notification_model.dart';
 import 'package:travel_seluna_app/data/repositories/notification_repository.dart';
+import 'package:travel_seluna_app/features/verification/presentation/controller/verification_controller.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
 import 'package:travel_seluna_app/utils/app_log/app_log.dart';
 
@@ -23,6 +24,16 @@ class NotificationsController extends BaseController {
       final page = await _repository.getNotifications();
       notifications.assignAll(page.items);
       unreadCount.value = page.unreadCount;
+
+      final hasVerificationNotification = page.items.any(
+        (n) => n.kind == 'identity_verification',
+      );
+      if (hasVerificationNotification &&
+          Get.isRegistered<VerificationController>()) {
+        Get.find<VerificationController>().fetchStatus(
+          redirectIfApproved: true,
+        );
+      }
     } catch (e) {
       errorMessage.value = 'Could not load notifications.';
       AppLog.info('Notifications load failed: $e', source: 'Notifications');

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/badge/verified_badge.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/data/models/user_models.dart';
@@ -124,11 +125,23 @@ class BlockedMembersScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CommonText(
-                  member.name,
-                  color: context.appColors.white,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                Row(
+                  children: [
+                    Flexible(
+                      child: CommonText(
+                        member.name,
+                        color: context.appColors.white,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (member.identityVerified) ...[
+                      SizedBox(width: 5.w),
+                      const VerifiedBadge(size: 16),
+                    ],
+                  ],
                 ),
                 SizedBox(height: 3.h),
                 CommonText(
