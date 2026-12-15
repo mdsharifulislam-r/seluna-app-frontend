@@ -10,6 +10,8 @@ import 'package:travel_seluna_app/data/repositories/chat_repository.dart';
 import 'package:travel_seluna_app/data/repositories/place_repository.dart';
 import 'package:travel_seluna_app/data/repositories/notification_repository.dart';
 import 'package:travel_seluna_app/data/repositories/deal_repository.dart';
+import 'package:travel_seluna_app/data/repositories/verification_repository.dart';
+import 'package:travel_seluna_app/features/verification/presentation/controller/verification_controller.dart';
 import 'package:travel_seluna_app/features/auth/presentation/controller/auth_controller.dart';
 import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
 import 'package:travel_seluna_app/features/notifications/presentation/controller/notifications_controller.dart';
@@ -61,6 +63,7 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => PlaceRepository(), fenix: true);
     Get.lazyPut(() => NotificationRepository(), fenix: true);
     Get.lazyPut(() => DealRepository(), fenix: true);
+    Get.lazyPut(() => VerificationRepository(), fenix: true);
 
     // Controllers
     Get.lazyPut(() => MainBottomNavController(), fenix: true);
@@ -87,5 +90,6 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => CreateEventController(), fenix: true);
     Get.lazyPut(() => MessageController(), fenix: true);
     Get.lazyPut(() => CreateTripController(), fenix: true);
+    Get.lazyPut(() => VerificationController(), fenix: true);
   }
 }

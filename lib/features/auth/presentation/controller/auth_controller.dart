@@ -100,20 +100,40 @@ class AuthController extends BaseController {
         );
 
         if (authRes.accessToken.isNotEmpty) {
-          await _tokenManager.saveTokens(accessToken: authRes.accessToken);
+          await _tokenManager.saveTokens(
+            accessToken: authRes.accessToken,
+            refreshToken: authRes.refreshToken,
+          );
           // Baseline save immediately so app restart stays logged in even if getProfile fails
           final baseUser = UserModel(
-            email: emailController.text.trim(),
-            name: emailController.text.trim().split('@').first.capitalizeFirst,
+            id: authRes.user?.id,
+            email: authRes.user?.email ?? emailController.text.trim(),
+            name: authRes.user?.name ??
+                emailController.text.trim().split('@').first.capitalizeFirst,
             token: authRes.accessToken,
+            profileImage: authRes.user?.resolvedImageUrl,
+            identityVerified: authRes.user?.identityVerified ?? false,
+            verificationStatus: authRes.user?.verificationStatus ?? 'none',
+            verificationRequired: authRes.user?.verificationRequired ?? false,
           );
           await _storage.saveUser(baseUser);
         }
+
+        var needsIdentityVerification =
+            authRes.user?.verificationRequired ?? false;
 
         // Fetch full profile data
         try {
           final profile = await _profileRepository.getProfile();
           currentUserId = profile.id;
+          final isFullyVerified =
+              profile.identityVerified && profile.ageVerified;
+          if (!isFullyVerified && (authRes.user?.verificationRequired ?? true)) {
+            needsIdentityVerification = authRes.user?.verificationRequired ??
+                !isFullyVerified;
+          } else if (isFullyVerified) {
+            needsIdentityVerification = false;
+          }
 
           final user = UserModel(
             id: profile.id,
@@ -122,6 +142,10 @@ class AuthController extends BaseController {
             email: profile.email,
             token: authRes.accessToken,
             profileImage: profile.resolvedImageUrl,
+            identityVerified: profile.identityVerified,
+            ageVerified: profile.ageVerified,
+            verificationStatus: profile.verificationStatus,
+            verificationRequired: needsIdentityVerification,
           );
           await _storage.saveUser(user);
 
@@ -131,6 +155,15 @@ class AuthController extends BaseController {
           }
         } catch (e) {
           debugPrint("Profile fetch error after login: $e");
+          if (authRes.user != null && !authRes.user!.onboardingComplete) {
+            Get.offAllNamed(AppRoutes.onboardingName);
+            return;
+          }
+        }
+
+        if (needsIdentityVerification) {
+          Get.offAllNamed(AppRoutes.verifyIdentity);
+          return;
         }
 
         Get.offAllNamed(AppRoutes.mainBottomNavScreen);
@@ -333,28 +366,54 @@ class AuthController extends BaseController {
         );
 
         if (authRes.accessToken.isNotEmpty) {
-          await _tokenManager.saveTokens(accessToken: authRes.accessToken);
+          await _tokenManager.saveTokens(
+            accessToken: authRes.accessToken,
+            refreshToken: authRes.refreshToken,
+          );
           // Baseline save immediately so app restart stays logged in even if getProfile fails
           final baseUser = UserModel(
-            email: emailController.text.trim(),
-            name: emailController.text.trim().split('@').first.capitalizeFirst,
+            id: authRes.user?.id,
+            email: authRes.user?.email ?? emailController.text.trim(),
+            name: authRes.user?.name ??
+                emailController.text.trim().split('@').first.capitalizeFirst,
             token: authRes.accessToken,
+            profileImage: authRes.user?.resolvedImageUrl,
+            identityVerified: authRes.user?.identityVerified ?? false,
+            verificationStatus: authRes.user?.verificationStatus ?? 'none',
+            verificationRequired: authRes.user?.verificationRequired ?? true,
           );
           await _storage.saveUser(baseUser);
         }
 
+        var needsIdentityVerification =
+            authRes.user?.verificationRequired ?? true;
+
         // Fetch and cache updated profile
         try {
           final profile = await _profileRepository.getProfile();
+          final isFullyVerified =
+              profile.identityVerified && profile.ageVerified;
+          needsIdentityVerification =
+              authRes.user?.verificationRequired ?? !isFullyVerified;
+          if (isFullyVerified) needsIdentityVerification = false;
           final user = UserModel(
             id: profile.id,
             name: profile.name ?? nameController.text.trim(),
             email: profile.email,
             token: authRes.accessToken,
             profileImage: profile.resolvedImageUrl,
+            identityVerified: profile.identityVerified,
+            ageVerified: profile.ageVerified,
+            verificationStatus: profile.verificationStatus,
+            verificationRequired: needsIdentityVerification,
           );
           await _storage.saveUser(user);
         } catch (_) {}
+
+        if (needsIdentityVerification) {
+          Get.offAllNamed(AppRoutes.verifyIdentity);
+          return;
+        }
 
         Get.offAllNamed(AppRoutes.mainBottomNavScreen);
       });

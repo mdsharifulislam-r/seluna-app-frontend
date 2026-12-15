@@ -8,6 +8,7 @@ import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class _EventItem {
+  final String id;
   final String image;
   final String date;
   final String title;
@@ -16,6 +17,7 @@ class _EventItem {
   final List<String> avatars;
 
   const _EventItem({
+    required this.id,
     required this.image,
     required this.date,
     required this.title,
@@ -29,7 +31,7 @@ class PopularEvents extends StatelessWidget {
   const PopularEvents({super.key});
 
   List<_EventItem> get _events =>
-      Get.find<HomeController>().eventsData.map((m) => _EventItem(image: '${m['image']}', date: '${m['date']}', title: '${m['title']}', location: '${m['location']}', goingCount: (m['count'] as num?)?.toInt() ?? 0, avatars: List<String>.from(m['avatars'] as List? ?? const []))).toList();
+      Get.find<HomeController>().eventsData.map((m) => _EventItem(id: '${m['id']}', image: '${m['image']}', date: '${m['date']}', title: '${m['title']}', location: '${m['location']}', goingCount: (m['count'] as num?)?.toInt() ?? 0, avatars: List<String>.from(m['avatars'] as List? ?? const []))).toList();
 
   Widget _buildAttendeeAvatars(int count, List<String> avatarUrls) {
     final shownCount = avatarUrls.length.clamp(0, 3);
@@ -183,7 +185,7 @@ class PopularEvents extends StatelessWidget {
                         Positioned(
                           top: 0,
                           right: 0,
-                          child: SaveButton(type: 'event', id: item.title, title: item.title, subtitle: item.location, image: item.image),
+                          child: SaveButton(type: 'event', id: item.id.isNotEmpty ? item.id : item.title, title: item.title, subtitle: item.location, image: item.image),
                         ),
 
                         // Event info and avatars row (Bottom)

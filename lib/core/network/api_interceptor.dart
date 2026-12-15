@@ -6,9 +6,23 @@ import 'package:travel_seluna_app/utils/constants/api_constants.dart';
 import 'package:travel_seluna_app/core/network/token_manager.dart';
 
 class ApiInterceptor extends Interceptor {
-  ApiInterceptor(this._tokenManager);
+  ApiInterceptor(
+    this._tokenManager, {
+    void Function()? onIdentityNotVerified,
+  }) : _onIdentityNotVerified = onIdentityNotVerified;
 
   final TokenManager _tokenManager;
+  final void Function()? _onIdentityNotVerified;
+
+  void _handleIdentityNotVerified() {
+    if (_onIdentityNotVerified != null) {
+      _onIdentityNotVerified();
+      return;
+    }
+    if (Get.currentRoute != AppRoutes.verifyIdentity) {
+      Get.offAllNamed<dynamic>(AppRoutes.verifyIdentity);
+    }
+  }
 
   @override
   Future<void> onRequest(
@@ -40,6 +54,9 @@ class ApiInterceptor extends Interceptor {
       final suggestRoute = b['suggestRoute'];
       final code = b['code'];
       if (!isSuccess || suggestRoute != null || code == 'ACCOUNT_NOT_VERIFIED') {
+        if (code == 'IDENTITY_NOT_VERIFIED') {
+          _handleIdentityNotVerified();
+        }
         final apiException = ApiException.fromResponse(response.statusCode ?? 400, b);
         handler.reject(
           DioException(
@@ -77,7 +94,23 @@ class ApiInterceptor extends Interceptor {
       }
     }
 
-    // 2. Unverified account handling: HTTP 403 (or legacy 400) with code == 'ACCOUNT_NOT_VERIFIED' or suggestRoute
+    // 2. Identity verification gate: HTTP 403 with code == 'IDENTITY_NOT_VERIFIED'
+    //    Navigate once centrally without logging out or showing a generic toast.
+    if (status == 403 && b is Map && b['code'] == 'IDENTITY_NOT_VERIFIED') {
+      _handleIdentityNotVerified();
+      final apiException = ApiException.fromResponse(403, b);
+      handler.reject(
+        DioException(
+          requestOptions: err.requestOptions,
+          response: err.response,
+          error: apiException,
+          type: DioExceptionType.badResponse,
+        ),
+      );
+      return;
+    }
+
+    // 3. Unverified account handling: HTTP 403 (or legacy 400) with code == 'ACCOUNT_NOT_VERIFIED' or suggestRoute
     if (b is Map && (b['code'] == 'ACCOUNT_NOT_VERIFIED' || b['suggestRoute'] != null)) {
       final apiException = ApiException.fromResponse(status ?? 403, b);
       handler.reject(

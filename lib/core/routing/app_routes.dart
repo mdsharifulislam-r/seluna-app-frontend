@@ -46,6 +46,7 @@ import 'package:travel_seluna_app/features/events/presentation/screen/event_deta
 import 'package:travel_seluna_app/features/events/presentation/screen/create_event_screen.dart';
 import 'package:travel_seluna_app/features/events/presentation/screen/whos_coming_screen.dart';
 import 'package:travel_seluna_app/features/friends/presentation/screen/connection_requests_screen.dart';
+import 'package:travel_seluna_app/features/verification/presentation/screen/verify_identity_screen.dart';
 import 'package:travel_seluna_app/features/legal/presentation/screen/community_guidelines_screen.dart';
 import 'package:travel_seluna_app/features/legal/presentation/screen/terms_conditions_screen.dart';
 import 'package:travel_seluna_app/features/legal/presentation/screen/privacy_policy_screen.dart';
@@ -64,6 +65,7 @@ class AppRoutes {
   static const String onboardingName = '/auth/onboarding/name';
   static const String onboardingPhotos = '/auth/onboarding/photos';
   static const String onboardingInterests = '/auth/onboarding/interests';
+  static const String verifyIdentity = '/verify-identity';
   static const String mainBottomNavScreen = '/main-bottom-nav-screen';
   static const String notifications = '/notifications';
   static const String settings = '/settings';
@@ -145,6 +147,7 @@ class AppRoutes {
     GetPage(name: onboardingName, page: () => const ProfileSetupNameScreen()),
     GetPage(name: onboardingPhotos, page: () => const ProfileSetupPhotosScreen()),
     GetPage(name: onboardingInterests, page: () => const ProfileSetupInterestsScreen()),
+    GetPage(name: verifyIdentity, page: () => const VerifyIdentityScreen()),
     GetPage(name: mainBottomNavScreen, page: () => const MainBottomNavScreen()),
     GetPage(name: notifications, page: () => const NotificationScreen()),
     GetPage(name: settings, page: () => const SettingsScreen()),

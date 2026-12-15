@@ -46,6 +46,15 @@ class SplashController extends BaseController {
           await storage.saveUser(restoredUser);
         }
       }
+      if (user?.verificationRequired == true &&
+          !(user?.identityVerified ?? false)) {
+        AppLog.info(
+          "Identity verification required -> Navigating to Verify Identity",
+          source: "Splash Screen",
+        );
+        Get.offAllNamed(AppRoutes.verifyIdentity);
+        return;
+      }
       AppLog.info("Valid session active -> Navigating to Home", source: "Splash Screen");
       Get.offAllNamed(AppRoutes.mainBottomNavScreen);
     } else if (!seenOnboarding) {

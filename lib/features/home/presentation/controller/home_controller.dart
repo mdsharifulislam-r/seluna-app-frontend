@@ -122,6 +122,7 @@ class HomeController extends BaseController {
       'image': _img(m['image']),
       'name': '${m['name'] ?? ''}',
       'route': from.isNotEmpty && to.isNotEmpty ? '$from \u2192 $to' : '$from$to',
+      'identity_verified': m['identity_verified'] == true,
     };
   }
 

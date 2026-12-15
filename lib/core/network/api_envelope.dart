@@ -85,8 +85,10 @@ class ApiException implements Exception {
     this.email,
   });
 
+  bool get isIdentityNotVerified => code == 'IDENTITY_NOT_VERIFIED';
   bool get isUnverifiedAccount =>
-      code == 'ACCOUNT_NOT_VERIFIED' || suggestRoute != null;
+      code == 'ACCOUNT_NOT_VERIFIED' ||
+      (suggestRoute != null && !isIdentityNotVerified);
   bool get isUnauthorized => statusCode == 401;
 
   factory ApiException.fromResponse(int status, dynamic body) {

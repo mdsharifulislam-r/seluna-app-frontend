@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/badge/verified_badge.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/features/match/presentation/controller/match_controller.dart';
@@ -165,12 +166,10 @@ class MatchDetailsScreen extends GetView<MatchController> {
                                 fontSize: 28,
                                 fontWeight: FontWeight.w700,
                               ),
-                              SizedBox(width: 6.w),
-                              Icon(
-                                Icons.verified_rounded,
-                                color: context.appColors.buttonGradientStart,
-                                size: 20.r,
-                              ),
+                              if (profile['identity_verified'] == true) ...[
+                                SizedBox(width: 6.w),
+                                const VerifiedBadge(size: 18),
+                              ],
                             ],
                           ),
                           SizedBox(height: 10.h),

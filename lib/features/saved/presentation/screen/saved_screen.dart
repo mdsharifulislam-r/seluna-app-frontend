@@ -67,7 +67,10 @@ class SavedScreen extends StatelessWidget {
               final item = controller.items[i];
               final image = '${item['image'] ?? ''}';
               final subtitle = '${item['subtitle'] ?? ''}';
-              return Container(
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => controller.open(item),
+                child: Container(
                 padding: EdgeInsets.all(10.r),
                 decoration: BoxDecoration(
                   color: context.appColors.white.withValues(alpha: 0.04),
@@ -130,7 +133,7 @@ class SavedScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-              );
+              ));
             },
           );
         }),

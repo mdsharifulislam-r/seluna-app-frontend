@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/core/network/api_envelope.dart';
 import 'package:travel_seluna_app/utils/errors/app_exception.dart';
 import 'package:travel_seluna_app/utils/app_log/app_log.dart';
 import 'package:travel_seluna_app/services/dialog/dialog_service.dart';
@@ -21,6 +22,9 @@ class GlobalErrorHandler extends GetxService {
   }
 
   void showError(Object error) {
+    if (error is ApiException && error.isIdentityNotVerified) {
+      return;
+    }
     final message = error is AppException
         ? error.message
         : 'Something went wrong. Please try again.';

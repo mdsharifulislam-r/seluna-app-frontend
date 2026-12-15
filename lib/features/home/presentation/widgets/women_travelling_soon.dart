@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/badge/verified_badge.dart';
 import 'package:travel_seluna_app/features/home/presentation/controller/home_controller.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
@@ -10,11 +11,13 @@ class _WomanItem {
   final String image;
   final String name;
   final String route;
+  final bool identityVerified;
 
   const _WomanItem({
     required this.image,
     required this.name,
     required this.route,
+    this.identityVerified = false,
   });
 }
 
@@ -22,7 +25,7 @@ class WomenTravellingSoon extends StatelessWidget {
   const WomenTravellingSoon({super.key});
 
   List<_WomanItem> get _women =>
-      Get.find<HomeController>().womenData.map((m) => _WomanItem(image: '${m['image']}', name: '${m['name']}', route: '${m['route']}')).toList();
+      Get.find<HomeController>().womenData.map((m) => _WomanItem(image: '${m['image']}', name: '${m['name']}', route: '${m['route']}', identityVerified: m['identity_verified'] == true)).toList();
 
   @override
   Widget build(BuildContext context) {
@@ -105,11 +108,23 @@ class WomenTravellingSoon extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        CommonText(
-                          item.name,
-                          color: Colors.white,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
+                        Row(
+                          children: [
+                            Flexible(
+                              child: CommonText(
+                                item.name,
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            if (item.identityVerified) ...[
+                              SizedBox(width: 4.w),
+                              const VerifiedBadge(size: 16),
+                            ],
+                          ],
                         ),
                         SizedBox(height: 2.h),
                         Row(

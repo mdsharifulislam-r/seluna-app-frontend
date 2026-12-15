@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/badge/verified_badge.dart';
 import 'package:travel_seluna_app/component/dialogs/common_dialog.dart';
+import 'package:travel_seluna_app/utils/constants/app_colors.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
@@ -25,6 +27,19 @@ class ProfileScreen extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 20.h),
+
+              // Compact Identity Verification Card (for unverified users)
+              Obx(() {
+                final p = controller.rxProfile.value;
+                final isVerified = p != null && p.identityVerified && p.ageVerified;
+                if (p == null || isVerified) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 16.h),
+                  child: _buildVerificationCard(context, p.verificationStatus),
+                );
+              }),
 
               // Large Circular Avatar with Checkmark
               Center(
@@ -84,18 +99,28 @@ class ProfileScreen extends StatelessWidget {
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                     ),
-                    if (controller.rxProfile.value?.verified == true) ...[
+                    if (controller.rxProfile.value?.identityVerified == true &&
+                        controller.rxProfile.value?.ageVerified == true) ...[
                       SizedBox(width: 6.w),
-                      Icon(
-                        Icons.check_circle,
-                        color: context.appColors.buttonGradientStart,
-                        size: 18.r,
-                      ),
+                      const VerifiedBadge(size: 18),
                     ],
                   ],
                 ),
               ),
               SizedBox(height: 20.h),
+
+              // Compact Identity Verification Card (for unverified users)
+              Obx(() {
+                final p = controller.rxProfile.value;
+                final isVerified = p != null && p.identityVerified && p.ageVerified;
+                if (p == null || isVerified) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 16.h),
+                  child: _buildVerificationCard(context, p.verificationStatus),
+                );
+              }),
 
               // Seluna Plus Member Banner Card (paid, active subscriptions only)
               Obx(() => !controller.isPlus
@@ -231,6 +256,19 @@ class ProfileScreen extends StatelessWidget {
               ),
               SizedBox(height: 20.h),
 
+              // Compact Identity Verification Card (for unverified users)
+              Obx(() {
+                final p = controller.rxProfile.value;
+                final isVerified = p != null && p.identityVerified && p.ageVerified;
+                if (p == null || isVerified) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 16.h),
+                  child: _buildVerificationCard(context, p.verificationStatus),
+                );
+              }),
+
               // SETTINGS SECTION
               _buildSectionHeader(context, 'SETTINGS'),
               Padding(
@@ -280,6 +318,19 @@ class ProfileScreen extends StatelessWidget {
               ),
               SizedBox(height: 20.h),
 
+              // Compact Identity Verification Card (for unverified users)
+              Obx(() {
+                final p = controller.rxProfile.value;
+                final isVerified = p != null && p.identityVerified && p.ageVerified;
+                if (p == null || isVerified) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 16.h),
+                  child: _buildVerificationCard(context, p.verificationStatus),
+                );
+              }),
+
               // Help & Support, Log out, Delete Account list
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -316,6 +367,72 @@ class ProfileScreen extends StatelessWidget {
               SizedBox(height: 32.h),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVerificationCard(BuildContext context, String status) {
+    const colors = ThemeColor.dark;
+    final isPending = status == 'pending' ||
+        status == 'review' ||
+        status == 'manual_review_requested';
+    final statusColor = isPending ? colors.warning : colors.primary;
+    final subtitle = isPending
+        ? 'Verification in progress. Tap to check status.'
+        : 'Confirm you are 18+ and female with Veriff.';
+
+    return GestureDetector(
+      onTap: () => Get.toNamed<dynamic>(AppRoutes.verifyIdentity),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: colors.border, width: 1),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: colors.surface3,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: colors.borderStrong, width: 1),
+              ),
+              child: Icon(
+                Icons.shield_outlined,
+                color: statusColor,
+                size: 20,
+              ),
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CommonText(
+                    'Verify your identity',
+                    color: colors.text,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  SizedBox(height: 2.h),
+                  CommonText(
+                    subtitle,
+                    color: colors.textMuted,
+                    fontSize: 12,
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: colors.textMuted,
+              size: 20,
+            ),
+          ],
         ),
       ),
     );
