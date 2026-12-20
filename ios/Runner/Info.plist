@@ -73,6 +73,10 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>This app requires camera access to capture photos and scan codes.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Seluna uses your location to show nearby cafes, restaurants, hotels and events, and to suggest travellers close to you.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Seluna uses your location to show nearby cafes, restaurants, hotels and events, and to suggest travellers close to you.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Seluna uses your location to show nearby cafes, restaurants, hotels and events, and to suggest travellers close to you.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
