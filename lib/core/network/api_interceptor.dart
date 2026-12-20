@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart' hide Response;
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/core/network/api_envelope.dart';
@@ -14,7 +15,14 @@ class ApiInterceptor extends Interceptor {
   final TokenManager _tokenManager;
   final void Function()? _onIdentityNotVerified;
 
+  /// DEBUG BUILDS ONLY. Set by the "Skip (debug)" button on the Verify
+  /// identity screen so the UI can be explored without a Veriff check. It is
+  /// ignored in release builds, and the backend still answers 403 for
+  /// unverified accounts, so no data is unlocked by it.
+  static bool debugBypassIdentityGate = false;
+
   void _handleIdentityNotVerified() {
+    if (kDebugMode && debugBypassIdentityGate) return;
     if (_onIdentityNotVerified != null) {
       _onIdentityNotVerified();
       return;

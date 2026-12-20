@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:travel_seluna_app/core/network/api_interceptor.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/features/verification/presentation/controller/verification_controller.dart';
 import 'package:travel_seluna_app/utils/constants/app_colors.dart';
@@ -70,6 +72,22 @@ class VerifyIdentityScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+                    // Debug builds only: lets you look around the app without Veriff.
+                    if (kDebugMode)
+                      TextButton(
+                        onPressed: () {
+                          ApiInterceptor.debugBypassIdentityGate = true;
+                          Get.offAllNamed<dynamic>(AppRoutes.mainBottomNavScreen);
+                        },
+                        child: Text(
+                          'Skip (debug only)',
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: colors.primary,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
