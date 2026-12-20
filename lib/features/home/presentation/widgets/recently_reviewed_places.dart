@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/home_section_empty.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
@@ -16,7 +17,11 @@ class RecentlyReviewedPlaces extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => _places.isEmpty
-          ? const SizedBox.shrink()
+          ? const HomeSectionEmpty(
+              title: 'Recently reviewed places',
+              message: 'No recently reviewed places yet.',
+              icon: Icons.rate_review_outlined,
+            )
           : _buildContent(context),
     );
   }

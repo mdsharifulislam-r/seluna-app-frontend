@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/home_section_empty.dart';
 import 'package:travel_seluna_app/features/saved/presentation/widgets/save_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -84,7 +85,11 @@ class PopularEvents extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => _events.isEmpty
-          ? const SizedBox.shrink()
+          ? const HomeSectionEmpty(
+              title: 'Popular events',
+              message: 'No popular events available right now.',
+              icon: Icons.event_outlined,
+            )
           : _buildContent(context),
     );
   }

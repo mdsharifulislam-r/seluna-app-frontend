@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/home_section_empty.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/badge/verified_badge.dart';
@@ -31,7 +32,11 @@ class WomenTravellingSoon extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => _women.isEmpty
-          ? const SizedBox.shrink()
+          ? const HomeSectionEmpty(
+              title: 'Women travelling soon',
+              message: 'No travellers are heading out soon.',
+              icon: Icons.flight_takeoff_rounded,
+            )
           : _buildContent(context),
     );
   }

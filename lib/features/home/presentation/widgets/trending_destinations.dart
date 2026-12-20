@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/features/home/presentation/widgets/home_section_empty.dart';
 import 'package:travel_seluna_app/features/saved/presentation/widgets/save_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -31,7 +32,11 @@ class TrendingDestinations extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => _items.isEmpty
-          ? const SizedBox.shrink()
+          ? const HomeSectionEmpty(
+              title: 'Trending destinations',
+              message: 'No trending destinations available right now.',
+              icon: Icons.trending_up_rounded,
+            )
           : _buildContent(context),
     );
   }
