@@ -81,21 +81,21 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         color: theme.textTheme.bodyLarge?.color ?? Colors.white,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFF1C1917), // Match background card fill
+        color: const Color(0xFFFFFFFF), // Match background card fill
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: const Color(0x1FFFFFFF)),
+        border: Border.all(color: const Color(0xFFE5DCC9)),
       ),
     );
 
     final focusedPinTheme = defaultPinTheme.copyWith(
       decoration: defaultPinTheme.decoration?.copyWith(
-        border: Border.all(color: const Color(0xFFAC7E5D), width: 1.5),
+        border: Border.all(color: const Color(0xFFB67C67), width: 1.5),
       ),
     );
 
     final submittedPinTheme = defaultPinTheme.copyWith(
       decoration: defaultPinTheme.decoration?.copyWith(
-        border: Border.all(color: const Color(0xFFAC7E5D).withValues(alpha: 0.5)),
+        border: Border.all(color: const Color(0xFFB67C67).withValues(alpha: 0.5)),
       ),
     );
 
@@ -194,7 +194,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                           onTap: _resendCode,
                           child: CommonText(
                             AppString.resendCode,
-                            color: const Color(0xFFAC7E5D),
+                            color: const Color(0xFFB67C67),
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
                           ),

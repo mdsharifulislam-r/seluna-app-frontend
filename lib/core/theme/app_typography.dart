@@ -11,7 +11,7 @@ import 'package:google_fonts/google_fonts.dart';
 class AppTypography {
   AppTypography._();
 
-  static const String _fontFamily = 'Plus Jakarta Sans'; // <-- replace with your font
+  // Seluna: Playfair Display for headings, Poppins for body text.
 
   static const double _heading1 = 32;
   static const double _heading2 = 28;
@@ -30,10 +30,12 @@ class AppTypography {
   static TextStyle _base({
     required double size,
     required FontWeight weight,
+    bool serif = false,
     double? height,
     double? letterSpacing,
   }) {
-    return GoogleFonts.plusJakartaSans(
+    final font = serif ? GoogleFonts.playfairDisplay : GoogleFonts.poppins;
+    return font(
       fontSize: size,
       fontWeight: weight,
       height: height ?? 1.3,
@@ -42,15 +44,15 @@ class AppTypography {
   }
 
   static TextStyle get headingRegular1 =>
-      _base(size: _heading1, weight: FontWeight.w400);
+      _base(serif: true, size: _heading1, weight: FontWeight.w400);
   static TextStyle get headingRegular2 =>
-      _base(size: _heading2, weight: FontWeight.w400);
+      _base(serif: true, size: _heading2, weight: FontWeight.w400);
   static TextStyle get headingRegular3 =>
-      _base(size: _heading3, weight: FontWeight.w400);
+      _base(serif: true, size: _heading3, weight: FontWeight.w400);
   static TextStyle get headingRegular4 =>
-      _base(size: _heading4, weight: FontWeight.w400);
+      _base(serif: true, size: _heading4, weight: FontWeight.w400);
   static TextStyle get headingRegular5 =>
-      _base(size: _heading5, weight: FontWeight.w400);
+      _base(serif: true, size: _heading5, weight: FontWeight.w400);
 
   static TextStyle get subHeadingRegular1 =>
       _base(size: _subHeading1, weight: FontWeight.w400);
@@ -67,15 +69,15 @@ class AppTypography {
       _base(size: _text4, weight: FontWeight.w400);
 
   static TextStyle get headingMedium1 =>
-      _base(size: _heading1, weight: FontWeight.w500);
+      _base(serif: true, size: _heading1, weight: FontWeight.w500);
   static TextStyle get headingMedium2 =>
-      _base(size: _heading2, weight: FontWeight.w500);
+      _base(serif: true, size: _heading2, weight: FontWeight.w500);
   static TextStyle get headingMedium3 =>
-      _base(size: _heading3, weight: FontWeight.w500);
+      _base(serif: true, size: _heading3, weight: FontWeight.w500);
   static TextStyle get headingMedium4 =>
-      _base(size: _heading4, weight: FontWeight.w500);
+      _base(serif: true, size: _heading4, weight: FontWeight.w500);
   static TextStyle get headingMedium5 =>
-      _base(size: _heading5, weight: FontWeight.w500);
+      _base(serif: true, size: _heading5, weight: FontWeight.w500);
 
   static TextStyle get subHeadingMedium1 =>
       _base(size: _subHeading1, weight: FontWeight.w500);
@@ -92,15 +94,15 @@ class AppTypography {
       _base(size: _text4, weight: FontWeight.w500);
 
   static TextStyle get headingSemiBold1 =>
-      _base(size: _heading1, weight: FontWeight.w600);
+      _base(serif: true, size: _heading1, weight: FontWeight.w600);
   static TextStyle get headingSemiBold2 =>
-      _base(size: _heading2, weight: FontWeight.w600);
+      _base(serif: true, size: _heading2, weight: FontWeight.w600);
   static TextStyle get headingSemiBold3 =>
-      _base(size: _heading3, weight: FontWeight.w600);
+      _base(serif: true, size: _heading3, weight: FontWeight.w600);
   static TextStyle get headingSemiBold4 =>
-      _base(size: _heading4, weight: FontWeight.w600);
+      _base(serif: true, size: _heading4, weight: FontWeight.w600);
   static TextStyle get headingSemiBold5 =>
-      _base(size: _heading5, weight: FontWeight.w600);
+      _base(serif: true, size: _heading5, weight: FontWeight.w600);
 
   static TextStyle get subHeadingSemiBold1 =>
       _base(size: _subHeading1, weight: FontWeight.w600);
@@ -117,15 +119,15 @@ class AppTypography {
       _base(size: _text4, weight: FontWeight.w600);
 
   static TextStyle get headingBold1 =>
-      _base(size: _heading1, weight: FontWeight.w700);
+      _base(serif: true, size: _heading1, weight: FontWeight.w700);
   static TextStyle get headingBold2 =>
-      _base(size: _heading2, weight: FontWeight.w700);
+      _base(serif: true, size: _heading2, weight: FontWeight.w700);
   static TextStyle get headingBold3 =>
-      _base(size: _heading3, weight: FontWeight.w700);
+      _base(serif: true, size: _heading3, weight: FontWeight.w700);
   static TextStyle get headingBold4 =>
-      _base(size: _heading4, weight: FontWeight.w700);
+      _base(serif: true, size: _heading4, weight: FontWeight.w700);
   static TextStyle get headingBold5 =>
-      _base(size: _heading5, weight: FontWeight.w700);
+      _base(serif: true, size: _heading5, weight: FontWeight.w700);
 
   static TextStyle get subHeadingBold1 =>
       _base(size: _subHeading1, weight: FontWeight.w700);

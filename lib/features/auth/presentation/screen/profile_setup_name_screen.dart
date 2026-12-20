@@ -99,7 +99,7 @@ class _ProfileSetupNameScreenState extends State<ProfileSetupNameScreen> {
                         width: 32.w,
                         height: 4.h,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFAC7E5D),
+                          color: const Color(0xFFB67C67),
                           borderRadius: BorderRadius.circular(2.r),
                         ),
                       ),

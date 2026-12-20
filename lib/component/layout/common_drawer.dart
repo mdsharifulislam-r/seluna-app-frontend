@@ -298,7 +298,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 alignment: Alignment.center,
                 child: CommonText(
                   badge,
-                  color: context.appColors.white,
+                  color: context.appColors.onImage,
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
                 ),

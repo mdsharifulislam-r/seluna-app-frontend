@@ -142,7 +142,7 @@ class _CommonSwitchState extends State<CommonSwitch>
               t,
             );
             final resolvedThumbColor = widget.thumbColor == Colors.white
-                ? context.appColors.white
+                ? Colors.white
                 : widget.thumbColor;
             final currentThumbColor = Color.lerp(
               resolvedThumbColor,

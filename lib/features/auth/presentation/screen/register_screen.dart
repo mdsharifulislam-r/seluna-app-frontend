@@ -71,11 +71,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
               shape: BoxShape.circle,
               border: Border.all(
                 color: value
-                    ? const Color(0xFFAC7E5D)
+                    ? const Color(0xFFB67C67)
                     : context.appColors.textSecondary.withValues(alpha: 0.5),
                 width: 2.r,
               ),
-              color: value ? const Color(0xFFAC7E5D) : Colors.transparent,
+              color: value ? const Color(0xFFB67C67) : Colors.transparent,
             ),
             child: value
                 ? const Icon(
@@ -121,7 +121,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: CommonSvgIcon(
                         asset: AppIcons.appLogo,
                         size: 40.r,
-                        color: context.appColors.white,
+                        color: context.appColors.onImage,
                       ),
                     ),
                   ),
@@ -275,7 +275,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   // Continue with Google Button
                   CommonButton(
                     border: true,
-                    borderColor: const Color(0x28FFFFFF),
+                    borderColor: const Color(0xFFE5DCC9),
                     buttonColor: Colors.transparent,
                     buttonRadius: 16.0,
                     titleColor: context.appColors.white,
@@ -304,7 +304,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         onTap: () => Get.back(),
                         child: CommonText(
                           AppString.signIn,
-                          color: const Color(0xFFAC7E5D),
+                          color: const Color(0xFFB67C67),
                           fontWeight: FontWeight.bold,
                         ),
                       ),

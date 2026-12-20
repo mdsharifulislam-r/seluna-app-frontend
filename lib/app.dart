@@ -24,7 +24,7 @@ class StarterApp extends StatelessWidget {
         return AnnotatedRegion(
           value: const SystemUiOverlayStyle(
             statusBarColor: Colors.transparent,
-            statusBarIconBrightness: Brightness.light,
+            statusBarIconBrightness: Brightness.dark,
             statusBarBrightness: Brightness.light,
           ),
           child: GetMaterialApp(

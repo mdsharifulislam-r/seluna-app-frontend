@@ -43,7 +43,7 @@ class LoginScreen extends StatelessWidget {
                       child: CommonSvgIcon(
                         asset: AppIcons.appLogo,
                         size: 40.r,
-                        color: context.appColors.white,
+                        color: context.appColors.onImage,
                       ),
                     ),
                   ),
@@ -112,7 +112,7 @@ class LoginScreen extends StatelessWidget {
                       child: CommonText(
                         decoration: TextDecoration.underline,
                         AppString.forgotPassword,
-                        color: const Color(0xFFAC7E5D),
+                        color: const Color(0xFFB67C67),
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
                       ),
@@ -169,7 +169,7 @@ class LoginScreen extends StatelessWidget {
                   // Continue with Google Button
                   CommonButton(
                     border: true,
-                    borderColor: const Color(0x28FFFFFF),
+                    borderColor: const Color(0xFFE5DCC9),
                     buttonColor: Colors.transparent,
                     buttonRadius: 16.0,
                     titleColor: context.appColors.white,
@@ -195,7 +195,7 @@ class LoginScreen extends StatelessWidget {
                         onTap: () => Get.toNamed(AppRoutes.register),
                         child: CommonText(
                           "Create one",
-                          color: const Color(0xFFAC7E5D),
+                          color: const Color(0xFFB67C67),
                           fontWeight: FontWeight.bold,
                         ),
                       ),

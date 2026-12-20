@@ -52,7 +52,7 @@ class VerifyIdentityScreen extends StatelessWidget {
                     Text(
                       'No ID or selfie images are stored by Seluna.',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.poppins(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color: colors.textSubtle,
@@ -63,7 +63,7 @@ class VerifyIdentityScreen extends StatelessWidget {
                       onPressed: ctrl.logout,
                       child: Text(
                         'Log out',
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.poppins(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: colors.textMuted,
@@ -155,7 +155,7 @@ class VerifyIdentityScreen extends StatelessWidget {
               ),
               child: Text(
                 ui.pillLabel!,
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: ui.pillColor,
@@ -169,7 +169,7 @@ class VerifyIdentityScreen extends StatelessWidget {
           Text(
             ui.title,
             textAlign: TextAlign.center,
-            style: GoogleFonts.plusJakartaSans(
+            style: GoogleFonts.poppins(
               fontSize: 24,
               fontWeight: FontWeight.w700,
               color: colors.text,
@@ -181,7 +181,7 @@ class VerifyIdentityScreen extends StatelessWidget {
           Text(
             ui.message,
             textAlign: TextAlign.center,
-            style: GoogleFonts.plusJakartaSans(
+            style: GoogleFonts.poppins(
               fontSize: 14,
               fontWeight: FontWeight.w400,
               height: 1.5,
@@ -205,7 +205,7 @@ class VerifyIdentityScreen extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   'Checking your verification…',
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.poppins(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: colors.warning,
@@ -230,7 +230,7 @@ class VerifyIdentityScreen extends StatelessWidget {
               child: Text(
                 inlineError,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                   color: colors.danger,
@@ -479,7 +479,7 @@ class _PrimaryButton extends StatelessWidget {
                 )
               : Text(
                   label,
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.poppins(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: colors.onPrimary,
@@ -529,7 +529,7 @@ class _SecondaryButton extends StatelessWidget {
               )
             : Text(
                 label,
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.poppins(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: colors.text,
@@ -567,7 +567,7 @@ class _DangerButton extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: GoogleFonts.plusJakartaSans(
+          style: GoogleFonts.poppins(
             fontSize: 15,
             fontWeight: FontWeight.w600,
             color: colors.danger,

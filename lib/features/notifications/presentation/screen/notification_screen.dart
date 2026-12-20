@@ -26,14 +26,14 @@ class NotificationScreen extends GetView<NotificationsController> {
               children: [
                 const Icon(
                   Icons.check,
-                  color: Color(0xFFAFA49D),
+                  color: Color(0xFF7A7268),
                   size: 16,
                 ),
                 SizedBox(width: 4.w),
                 const CommonText(
                   AppString.markAllRead,
                   fontSize: 12,
-                  color: Color(0xFFAFA49D),
+                  color: Color(0xFF7A7268),
                 ),
               ],
             ),
@@ -42,7 +42,7 @@ class NotificationScreen extends GetView<NotificationsController> {
         child: Obx(() {
           if (controller.isLoading.value && controller.notifications.isEmpty) {
             return const Center(
-              child: CircularProgressIndicator(color: Color(0xFFAC7E5D)),
+              child: CircularProgressIndicator(color: Color(0xFFB67C67)),
             );
           }
           if (controller.notifications.isEmpty) {
@@ -99,12 +99,12 @@ class _NotificationItem extends StatelessWidget {
           width: 48.r,
           height: 48.r,
           decoration: const BoxDecoration(
-            color: Color(0xFF1C1917),
+            color: Color(0xFFFFFFFF),
             shape: BoxShape.circle,
           ),
           child: Icon(
             _getIcon(notification.type),
-            color: const Color(0xFFAFA49D),
+            color: const Color(0xFF7A7268),
             size: 20,
           ),
         ),
@@ -132,7 +132,7 @@ class _NotificationItem extends StatelessWidget {
                         width: 8.r,
                         height: 8.r,
                         decoration: const BoxDecoration(
-                          color: Color(0xFFAC7E5D),
+                          color: Color(0xFFB67C67),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -143,14 +143,14 @@ class _NotificationItem extends StatelessWidget {
               CommonText(
                 notification.message,
                 fontSize: 12,
-                color: const Color(0xFFAFA49D),
+                color: const Color(0xFF7A7268),
                 height: 1.4,
               ),
               SizedBox(height: 8.h),
               CommonText(
                 _getTimeAgo(notification.timestamp),
                 fontSize: 11,
-                color: const Color(0xFF57534E),
+                color: const Color(0xFFA69D91),
               ),
             ],
           ),

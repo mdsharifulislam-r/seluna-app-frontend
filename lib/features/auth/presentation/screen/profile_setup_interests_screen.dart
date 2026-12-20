@@ -103,11 +103,11 @@ class _ProfileSetupInterestsScreenState extends State<ProfileSetupInterestsScree
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFAC7E5D) : Colors.transparent,
+          color: isSelected ? const Color(0xFFB67C67) : Colors.transparent,
           borderRadius: BorderRadius.circular(24.r),
           border: Border.all(
             color: isSelected
-                ? const Color(0xFFAC7E5D)
+                ? const Color(0xFFB67C67)
                 : Colors.white.withValues(alpha: 0.15),
             width: 1.r,
           ),
@@ -201,7 +201,7 @@ class _ProfileSetupInterestsScreenState extends State<ProfileSetupInterestsScree
                     width: 32.w,
                     height: 4.h,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFAC7E5D),
+                      color: const Color(0xFFB67C67),
                       borderRadius: BorderRadius.circular(2.r),
                     ),
                   ),

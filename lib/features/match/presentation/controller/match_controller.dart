@@ -155,7 +155,7 @@ class MatchController extends BaseController {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 28.h),
           decoration: BoxDecoration(
-            color: const Color(0xFF1E1A17),
+            color: const Color(0xFFFFFFFF),
             borderRadius: BorderRadius.circular(28.r),
             border: Border.all(
               color: context.appColors.buttonGradientStart.withValues(alpha: 0.3),
@@ -337,7 +337,7 @@ class MatchController extends BaseController {
     Get.bottomSheet(
       Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF1C1714),
+          color: const Color(0xFFFFFFFF),
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(24.r),
             topRight: Radius.circular(24.r),
@@ -485,8 +485,8 @@ class MatchController extends BaseController {
       subtitle: AppString.reportSuccessMessage,
       type: DialogType.success,
       icon: Icons.check,
-      iconColor: const Color(0xFF37322F),
-      primaryButtonColor: const Color(0xFF37322F),
+      iconColor: const Color(0xFFB67C67),
+      primaryButtonColor: const Color(0xFFB67C67),
       primaryButtonText: AppString.done,
       onPrimaryTap: () => Get.back(),
     );

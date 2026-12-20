@@ -35,13 +35,13 @@ class DeleteAccountScreen extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.shield_outlined,
-                      color: const Color(0xFFE08D8D),
+                      color: const Color(0xFFC96A6A),
                       size: 20.r,
                     ),
                     SizedBox(width: 8.w),
                     CommonText(
                       AppString.cannotBeUndone,
-                      color: const Color(0xFFE08D8D),
+                      color: const Color(0xFFC96A6A),
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
@@ -88,7 +88,7 @@ class DeleteAccountScreen extends StatelessWidget {
                   if (loading) {
                     return const Center(
                       child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFBC7979)),
+                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC96A6A)),
                       ),
                     );
                   }
@@ -130,7 +130,7 @@ class DeleteAccountScreen extends StatelessWidget {
                           child: Container(
                             height: 48.h,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFBC7979),
+                              color: const Color(0xFFC96A6A),
                               borderRadius: BorderRadius.circular(24.r),
                             ),
                             child: Row(

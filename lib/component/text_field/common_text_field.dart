@@ -201,7 +201,7 @@ class _CommonTextFieldState extends State<CommonTextField> {
     final defaultFocusColor =
         widget.focusBorderColor ?? context.appColors.border;
     final defaultErrorColor = widget.errorBorderColor ?? context.appColors.red;
-    final defaultFillColor = widget.fillColor ?? Color(0xFF191715);
+    final defaultFillColor = widget.fillColor ?? Color(0xFFFFFFFF);
 
     final responsiveBorderRadius = widget.borderRadius.r;
 

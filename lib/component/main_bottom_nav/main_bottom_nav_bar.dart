@@ -62,10 +62,10 @@ class MainBottomNavBar extends StatelessWidget {
         bottom: bottomPadding > 0 ? bottomPadding : 12.h,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFF0F0C0B), // Premium dark background matching mockup
+        color: const Color(0xFFFFFFFF),
         border: Border(
           top: BorderSide(
-            color: Colors.white.withValues(alpha: 0.08),
+            color: const Color(0xFFE5DCC9),
             width: 1.r,
           ),
         ),
@@ -92,7 +92,7 @@ class MainBottomNavBar extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: isSelected
-                            ? const Color(0xFFAC7E5D).withValues(alpha: 0.15)
+                            ? const Color(0xFFB67C67).withValues(alpha: 0.15)
                             : Colors.transparent,
                       ),
                       alignment: Alignment.center,
@@ -102,7 +102,7 @@ class MainBottomNavBar extends StatelessWidget {
                         height: 24.r,
                         colorFilter: ColorFilter.mode(
                           isSelected
-                              ? const Color(0xFFAC7E5D)
+                              ? const Color(0xFFB67C67)
                               : context.appColors.textSecondary.withValues(alpha: 0.6),
                           BlendMode.srcIn,
                         ),
@@ -114,7 +114,7 @@ class MainBottomNavBar extends StatelessWidget {
                     CommonText(
                       item.label,
                       color: isSelected
-                          ? const Color(0xFFAC7E5D)
+                          ? const Color(0xFFB67C67)
                           : context.appColors.textSecondary.withValues(alpha: 0.6),
                       fontSize: 11.sp,
                       fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,

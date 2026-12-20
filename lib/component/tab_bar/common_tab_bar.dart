@@ -114,7 +114,7 @@ class CommonTabBar extends StatelessWidget {
 
     final resolvedIndicatorColor =
         indicatorColor ??
-        (isDark ? context.appColors.surfaceSecondary : context.appColors.white);
+        (isDark ? context.appColors.surfaceSecondary : context.appColors.surface);
 
     final resolvedActiveTextColor =
         activeTextColor ?? context.appColors.primary;
@@ -266,7 +266,7 @@ class CommonTabBar extends StatelessWidget {
             child: Text(
               item.badge!,
               style: TextStyle(
-                color: context.appColors.white,
+                color: context.appColors.onImage,
                 fontSize: 10.sp,
                 fontWeight: FontWeight.bold,
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
@@ -32,14 +33,13 @@ class MainBackground extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: double.infinity,
-      color: const Color(0xFF14100E),
+      color: const Color(0xFFF7F1E8),
       child: Stack(
         children: [
           // Background SVG Asset using bg4
           Positioned.fill(
-            child: SvgPicture.asset(
-              AppIcons.bg4,
-              fit: BoxFit.cover,
+            child: DecoratedBox(
+              decoration: BoxDecoration(gradient: context.appColors.bgGradient),
             ),
           ),
 
@@ -79,13 +79,21 @@ class MainBackground extends StatelessWidget {
                               child: Container(
                                 width: 40.r,
                                 height: 40.r,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF1C1917), // Dark circular background
-                                  shape: BoxShape.circle,
-                                ),
+                                decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: const Color(0xFFE5DCC9)),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x14B67C67),
+                      blurRadius: 10,
+                      offset: Offset(0, 3),
+                    ),
+                  ],
+                ),
                                 child: const Icon(
                                   Icons.arrow_back,
-                                  color: Colors.white,
+                                  color: const Color(0xFF2B2621),
                                   size: 20,
                                 ),
                               ),
@@ -103,7 +111,8 @@ class MainBackground extends StatelessWidget {
                           title!,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                          serif: true,
+                          color: const Color(0xFF2B2621),
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

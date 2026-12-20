@@ -57,7 +57,7 @@ class SaveButton extends StatelessWidget {
           final isSaved = saved.isSaved(type, id);
           return Icon(
             isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-            color: isSaved ? const Color(0xFFAC7E5D) : Colors.white,
+            color: isSaved ? const Color(0xFFB67C67) : Colors.white,
             size: (size / 2).r,
           );
         }),

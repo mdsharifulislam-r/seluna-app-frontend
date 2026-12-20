@@ -211,7 +211,7 @@ class TripDetailsScreen extends GetView<TripsController> {
                           borderRadius: BorderRadius.circular(20.r),
                           border: Border.all(
                             color: isActive
-                                ? const Color(0xFF22C55E).withValues(alpha: 0.3)
+                                ? const Color(0xFF6E9E77).withValues(alpha: 0.3)
                                 : context.appColors.white.withValues(
                                     alpha: 0.1,
                                   ),
@@ -224,7 +224,7 @@ class TripDetailsScreen extends GetView<TripsController> {
                             if (isActive) ...[
                               Icon(
                                 Icons.circle,
-                                color: const Color(0xFF22C55E),
+                                color: const Color(0xFF6E9E77),
                                 size: 8.r,
                               ),
                               SizedBox(width: 6.w),
@@ -232,7 +232,7 @@ class TripDetailsScreen extends GetView<TripsController> {
                             CommonText(
                               status,
                               color: isActive
-                                  ? const Color(0xFF22C55E)
+                                  ? const Color(0xFF6E9E77)
                                   : context.appColors.white.withValues(
                                       alpha: 0.9,
                                     ),

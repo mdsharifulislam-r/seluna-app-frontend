@@ -102,7 +102,7 @@ class TripHeroCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20.r),
                           border: Border.all(
                             color: isActive
-                                ? const Color(0xFF22C55E).withValues(alpha: 0.3)
+                                ? const Color(0xFF6E9E77).withValues(alpha: 0.3)
                                 : context.appColors.white.withValues(alpha: 0.1),
                             width: 1.r,
                           ),
@@ -113,14 +113,14 @@ class TripHeroCard extends StatelessWidget {
                             if (isActive) ...[
                               Icon(
                                 Icons.circle,
-                                color: const Color(0xFF22C55E), // Green active dot
+                                color: const Color(0xFF6E9E77), // Green active dot
                                 size: 8.r,
                               ),
                               SizedBox(width: 6.w),
                             ],
                             CommonText(
                               status,
-                              color: isActive ? const Color(0xFF22C55E) : context.appColors.white.withValues(alpha: 0.9),
+                              color: isActive ? const Color(0xFF6E9E77) : context.appColors.white.withValues(alpha: 0.9),
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                             ),

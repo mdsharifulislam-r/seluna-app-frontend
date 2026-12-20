@@ -163,13 +163,21 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                     child: Container(
                       width: 40.r,
                       height: 40.r,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF1C1917), // Dark circular background
-                        shape: BoxShape.circle,
-                      ),
+                      decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: const Color(0xFFE5DCC9)),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x14B67C67),
+                      blurRadius: 10,
+                      offset: Offset(0, 3),
+                    ),
+                  ],
+                ),
                       child: const Icon(
                         Icons.arrow_back,
-                        color: Colors.white,
+                        color: const Color(0xFF2B2621),
                         size: 20,
                       ),
                     ),

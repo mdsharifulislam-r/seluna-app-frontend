@@ -103,9 +103,9 @@ class _CommonButtonState extends State<CommonButton>
     final Color resolvedBackgroundColor =
         widget.buttonColor ?? context.appColors.primary;
     final Color resolvedTitleColor =
-        widget.titleColor ?? context.appColors.white;
+        widget.titleColor ?? context.appColors.onImage;
     final Color resolvedBorderColor =
-        widget.borderColor ?? const Color(0x47DFBE90);
+        widget.borderColor ?? const Color(0x33FFFFFF);
     final double resolvedBorderWidth = widget.borderWidth ?? 1.0;
     final double resolvedRadius = widget.buttonRadius ?? 20.0;
     final double resolvedHeight = widget.buttonHeight ?? 48.0;
@@ -114,12 +114,10 @@ class _CommonButtonState extends State<CommonButton>
     final Gradient defaultGradient = LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
-      colors: [
-        const Color(0xFFAC7E5D),
-        const Color(0xFF906547),
-        const Color(0xFF3E2B1E),
+      colors: const [
+        Color(0xFFC28872),
+        Color(0xFFB67C67),
       ],
-      stops: const [0.0, 0.45, 1.0],
     );
 
     final bool hasSolidColor = widget.buttonColor != null;

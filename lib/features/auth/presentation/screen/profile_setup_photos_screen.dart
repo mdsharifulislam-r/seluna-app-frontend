@@ -98,7 +98,7 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
                     width: 32.w,
                     height: 4.h,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFAC7E5D),
+                      color: const Color(0xFFB67C67),
                       borderRadius: BorderRadius.circular(2.r),
                     ),
                   ),
@@ -183,7 +183,7 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
                                     child: Icon(
                                       Icons.star_rounded,
                                       size: 14.r,
-                                      color: const Color(0xFFAC7E5D),
+                                      color: const Color(0xFFB67C67),
                                     ),
                                   ),
                                 ),
@@ -197,7 +197,7 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
                             onTap: controller.pickImage,
                             child: CustomPaint(
                               painter: DashedBorderPainter(
-                                color: const Color(0xFFAC7E5D),
+                                color: const Color(0xFFB67C67),
                                 borderRadius: 12.r,
                               ),
                               child: Column(
@@ -206,7 +206,7 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
                                   Icon(
                                     Icons.add_rounded,
                                     size: 28.r,
-                                    color: const Color(0xFFAC7E5D),
+                                    color: const Color(0xFFB67C67),
                                   ),
                                   SizedBox(height: 4.h),
                                   CommonText(

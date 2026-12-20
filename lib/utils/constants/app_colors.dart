@@ -64,134 +64,92 @@ class ThemeColor extends ThemeExtension<ThemeColor> {
   final Gradient bgGradient;
   final Gradient primaryButtonGradient;
 
-  // ===================== DARK THEME (SELUNA) =====================
-
-  static const ThemeColor dark = ThemeColor(
-    primary: Color(0xFFC9A27E),
-    primaryHover: Color(0xFF9A7456),
-    primaryLight: Color(0xFFE2C4A3),
-    primaryDark: Color(0xFF9A7456),
-    onPrimary: Color(0xFF1A120C),
-    secondary: Color(0xFFA8988A),
-
-    background: Color(0xFF0E0A08),
-    surface: Color(0xFF17110D),
-    surfaceSecondary: Color(0xFF1F1712),
-    surface3: Color(0xFF2A2019),
-    border: Color(0xFF33271F),
-    borderStrong: Color(0xFF4A392C),
-
-    text: Color(0xFFF4ECE3),
-    textSecondary: Color(0xFFA8988A),
-    textMuted: Color(0xFFA8988A),
-    textSubtle: Color(0xFF6E6156),
-
-    success: Color(0xFF7BC59A),
-    warning: Color(0xFFE6B85C),
-    error: Color(0xFFE07A6B),
-    danger: Color(0xFFE07A6B),
-    info: Color(0xFF8FB3D9),
-
-    accent: Color(0xFFC9A27E),
-    tertiary: Color(0xFFE2C4A3),
-    buttonGradientStart: Color(0xFFD8B593),
-    buttonGradientEnd: Color(0xFFB08866),
-    primaryColor: Color(0xFF0E0A08),
-    primaryGradient: RadialGradient(
-      center: Alignment.topLeft,
-      radius: 1.4,
-      colors: [
-        Color(0x9E653F29),
-        Color(0x00653F29),
-      ],
-      stops: [0.0, 1.0],
-    ),
-    bgGradient: RadialGradient(
-      center: Alignment.topCenter,
-      radius: 1.2,
-      colors: [
-        Color(0xFF2A1E16),
-        Color(0xFF120D0A),
-        Color(0xFF0B0807),
-      ],
-      stops: [0.0, 0.55, 1.0],
-    ),
-    primaryButtonGradient: LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [
-        Color(0xFFD8B593),
-        Color(0xFFB08866),
-      ],
-    ),
-  );
-
-  // ===================== LIGHT THEME =====================
+  // ===================== SELUNA LIGHT PALETTE =====================
+  //
+  // Primary            #B67C67   Secondary          #EDE0CC
+  // Primary background #F7F1E8   Secondary bg       #FFFFFF
+  // Primary text       #2B2621   Secondary text     #7A7268
+  // Border / alternate #E5DCC9
+  // Success #6E9E77   Warning #D6A15C   Error #C96A6A
+  //
+  // NOTE: `white` is the foreground "ink" colour: it is dark brown here so
+  // that the many widgets written as white-on-dark stay readable. Use
+  // `onImage` (always white) for text that sits on photos or on the primary
+  // button colour.
 
   static const ThemeColor light = ThemeColor(
-    primary: Color(0xFFC9A27E),
-    primaryHover: Color(0xFF9A7456),
-    primaryLight: Color(0xFFE2C4A3),
-    primaryDark: Color(0xFF9A7456),
-    onPrimary: Color(0xFF1A120C),
-    secondary: Color(0xFF191615),
+    primary: Color(0xFFB67C67),
+    primaryHover: Color(0xFFA56A55),
+    primaryLight: Color(0xFFEDE0CC),
+    primaryDark: Color(0xFF8F5A47),
+    onPrimary: Color(0xFFFFFFFF),
+    secondary: Color(0xFFEDE0CC),
 
-    background: Color(0xFF0E0A08),
-    surface: Color(0xFF17110D),
-    surfaceSecondary: Color(0xFF1F1712),
-    surface3: Color(0xFF2A2019),
-    border: Color(0xFF33271F),
-    borderStrong: Color(0xFF4A392C),
+    background: Color(0xFFF7F1E8),
+    surface: Color(0xFFFFFFFF),
+    surfaceSecondary: Color(0xFFFBF8F2),
+    surface3: Color(0xFFF1E8DA),
+    border: Color(0xFFE5DCC9),
+    borderStrong: Color(0xFFD8CBB2),
 
-    text: Color(0xFFF4ECE3),
-    textSecondary: Color(0xFFA8988A),
-    textMuted: Color(0xFFA8988A),
-    textSubtle: Color(0xFF6E6156),
+    text: Color(0xFF2B2621),
+    textSecondary: Color(0xFF7A7268),
+    textMuted: Color(0xFF7A7268),
+    textSubtle: Color(0xFFA69D91),
 
-    success: Color(0xFF7BC59A),
-    warning: Color(0xFFE6B85C),
-    error: Color(0xFFE07A6B),
-    danger: Color(0xFFE07A6B),
-    info: Color(0xFF8FB3D9),
+    success: Color(0xFF6E9E77),
+    warning: Color(0xFFD6A15C),
+    error: Color(0xFFC96A6A),
+    danger: Color(0xFFC96A6A),
+    info: Color(0xFF8AA4B8),
 
-    accent: Color(0xFFC9A27E),
-    tertiary: Color(0xFFE2C4A3),
-    buttonGradientStart: Color(0xFFAC7E5D),
-    buttonGradientEnd: Color(0xFF3E2B1E),
-    primaryColor: Color(0xFF191615),
+    accent: Color(0xFFB67C67),
+    tertiary: Color(0xFFEDE0CC),
+    buttonGradientStart: Color(0xFFB67C67),
+    buttonGradientEnd: Color(0xFFA56A55),
+    // Used for sheets, dialogs and the drawer surface.
+    primaryColor: Color(0xFFFFFFFF),
     primaryGradient: RadialGradient(
       center: Alignment.topLeft,
       radius: 1.4,
       colors: [
-        Color(0x9E653F29), // #653F29 at 62% opacity
-        Color(0x00653F29), // #653F29 at 0% opacity
+        Color(0x1FB67C67), // soft blush glow
+        Color(0x00B67C67),
       ],
       stops: [0.0, 1.0],
     ),
-    bgGradient: RadialGradient(
-      center: Alignment.topCenter,
-      radius: 1.2,
+    bgGradient: LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
       colors: [
-        Color(0xFF2A1E16),
-        Color(0xFF120D0A),
-        Color(0xFF0B0807),
+        Color(0xFFFBF7F0),
+        Color(0xFFF7F1E8),
+        Color(0xFFF2EADC),
       ],
-      stops: [0.0, 0.55, 1.0],
+      stops: [0.0, 0.5, 1.0],
     ),
     primaryButtonGradient: LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
       colors: [
-        Color(0xFFD8B593),
-        Color(0xFFB08866),
+        Color(0xFFC28872),
+        Color(0xFFB67C67),
       ],
     ),
   );
+
+  /// The app is light-only. Dark mode maps to the same palette.
+  static const ThemeColor dark = light;
 
   // ===================== COMMON COLORS =====================
 
   Color get transparent => Colors.transparent;
-  Color get white => Colors.white;
+
+  /// Foreground ink (dark brown). See the note above.
+  Color get white => text;
+
+  /// Always white: text/icons on photos and on the primary colour.
+  Color get onImage => Colors.white;
   Color get black => Colors.black;
   Color get red => Colors.red;
 

@@ -17,6 +17,7 @@ class CommonText extends StatelessWidget {
     this.height,
     this.fontStyle,
     this.decoration,
+    this.serif,
   });
 
   final String text;
@@ -31,23 +32,30 @@ class CommonText extends StatelessWidget {
   final FontStyle? fontStyle;
   final TextDecoration? decoration;
 
+  /// Force Playfair Display (true) or Poppins (false). When null, large
+  /// semi-bold text (20sp and up) is treated as a heading.
+  final bool? serif;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final baseStyle = style ?? theme.textTheme.bodyMedium ?? GoogleFonts.plusJakartaSans();
+    final baseStyle = style ?? theme.textTheme.bodyMedium ?? GoogleFonts.poppins();
 
     final double? baseFontSize = fontSize ?? baseStyle.fontSize;
 
     // Apply custom overrides
-    final finalStyle = baseStyle.copyWith(
+    final resolvedWeight = fontWeight ?? baseStyle.fontWeight ?? FontWeight.w400;
+    final isHeading = serif ?? ((baseFontSize ?? 0) >= 20 && resolvedWeight.value >= 600);
+    final font = isHeading ? GoogleFonts.playfairDisplay : GoogleFonts.poppins;
+
+    final finalStyle = font(textStyle: baseStyle.copyWith(
       color: color ?? style?.color ?? context.appColors.text,
       fontSize: baseFontSize?.sp,
       fontWeight: fontWeight ?? baseStyle.fontWeight,
       height: height ?? baseStyle.height,
       fontStyle: fontStyle ?? baseStyle.fontStyle,
       decoration: decoration ?? baseStyle.decoration,
-      fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
-    );
+    ));
 
     return Text(
       text,

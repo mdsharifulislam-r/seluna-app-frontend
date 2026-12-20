@@ -31,7 +31,7 @@ class AuthWelcomeScreen extends StatelessWidget {
               child: CommonSvgIcon(
                 asset: AppIcons.appLogo,
                 size: 40.r,
-                color: context.appColors.white,
+                color: context.appColors.onImage,
               ),
             ),
           ),
@@ -41,8 +41,8 @@ class AuthWelcomeScreen extends StatelessWidget {
             alignment: Alignment.center,
             child: CommonText(
               color: context.appColors.white,
-              fontSize: 20,
-                fontWeight: FontWeight.w800,
+              fontSize: 24,
+                fontWeight: FontWeight.w700,
                 AppString.welcomeBack),
           ),
 
@@ -75,11 +75,11 @@ class AuthWelcomeScreen extends StatelessWidget {
                 //sign-up button===================
                 Expanded(
                   child: CommonButton(
-                    buttonColor: context.appColors.white,
+                    buttonColor: context.appColors.surface,
                     border: true,
-
+                    borderColor: context.appColors.primary,
                     titleText: 'Sign-Up',
-                    titleColor: Colors.black,
+                    titleColor: context.appColors.primary,
                     onTap: () => Get.toNamed(AppRoutes.register),
                   ),
                 ),
