@@ -492,7 +492,10 @@ class MatchController extends BaseController {
     );
   }
 
-  void refreshProfiles() {
-    _loadProfiles();
+  Future<void> refreshProfiles() async {
+    // Show the spinner right away and keep it long enough to read as feedback.
+    setLoading(true);
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    await _loadProfiles();
   }
 }

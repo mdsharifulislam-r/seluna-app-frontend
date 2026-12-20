@@ -204,6 +204,9 @@ class _MatchScreenState extends State<MatchScreen> with TickerProviderStateMixin
               child: Obx(() {
                 final list = controller.remainingProfiles;
                 if (list.isEmpty) {
+                  if (controller.isLoading.value) {
+                    return _buildLoadingState(context);
+                  }
                   return _buildEmptyState(context);
                 }
 
@@ -473,16 +476,41 @@ class _MatchScreenState extends State<MatchScreen> with TickerProviderStateMixin
     );
   }
 
+  Widget _buildLoadingState(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 44.r,
+            height: 44.r,
+            child: CircularProgressIndicator(
+              strokeWidth: 3.r,
+              color: context.appColors.buttonGradientStart,
+              backgroundColor: context.appColors.border,
+            ),
+          ),
+          SizedBox(height: 16.h),
+          CommonText(
+            'Finding travel connections…',
+            color: context.appColors.textSecondary,
+            fontSize: 13,
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 24.w),
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
         decoration: BoxDecoration(
-          color: context.appColors.white.withValues(alpha: 0.02),
+          color: context.appColors.surface,
           borderRadius: BorderRadius.circular(24.r),
           border: Border.all(
-            color: context.appColors.white.withValues(alpha: 0.06),
+            color: context.appColors.border,
             width: 1.r,
           ),
         ),
@@ -548,7 +576,7 @@ class _MatchScreenState extends State<MatchScreen> with TickerProviderStateMixin
                 alignment: Alignment.center,
                 child: CommonText(
                   AppString.refresh,
-                  color: context.appColors.white,
+                  color: context.appColors.onImage,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
