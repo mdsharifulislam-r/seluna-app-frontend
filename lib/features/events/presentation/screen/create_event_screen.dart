@@ -330,12 +330,12 @@ class CreateEventScreen extends GetView<CreateEventController> {
                      child: Container(
                        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                        decoration: BoxDecoration(
-                         color: context.appColors.white,
+                         color: Colors.white.withValues(alpha: 0.92),
                          borderRadius: BorderRadius.circular(20.r),
                        ),
                        child: CommonText(
                          AppString.remove,
-                         color: context.appColors.black,
+                         color: context.appColors.text,
                          fontSize: 12,
                          fontWeight: FontWeight.bold,
                        ),

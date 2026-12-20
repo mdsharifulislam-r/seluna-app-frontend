@@ -102,10 +102,15 @@ class _CommonButtonState extends State<CommonButton>
   Widget build(BuildContext context) {
     final Color resolvedBackgroundColor =
         widget.buttonColor ?? context.appColors.primary;
-    final Color resolvedTitleColor =
-        widget.titleColor ?? context.appColors.onImage;
-    final Color resolvedBorderColor =
-        widget.borderColor ?? const Color(0x33FFFFFF);
+    // Light / transparent buttons (outlined, secondary) need dark text and a
+    // visible border on the beige background; filled buttons keep white text.
+    final Color? fill = widget.buttonColor;
+    final bool lightFill = fill != null &&
+        (fill.a < 0.5 || fill.computeLuminance() > 0.6);
+    final Color resolvedTitleColor = widget.titleColor ??
+        (lightFill ? context.appColors.text : context.appColors.onImage);
+    final Color resolvedBorderColor = widget.borderColor ??
+        (lightFill ? context.appColors.borderStrong : const Color(0x33FFFFFF));
     final double resolvedBorderWidth = widget.borderWidth ?? 1.0;
     final double resolvedRadius = widget.buttonRadius ?? 20.0;
     final double resolvedHeight = widget.buttonHeight ?? 48.0;

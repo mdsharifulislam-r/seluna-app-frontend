@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/image/common_image.dart';
@@ -19,16 +20,33 @@ class HomeScreen extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    return const MainBackground(
+    return MainBackground(
       child: Stack(
         children: [
-          Positioned.fill(
-            child: CommonImage(
-                fit: BoxFit.fill,
-                src: AppImages.homeBg),
-
+          // Soft, warm photo that fades into the beige page (light theme).
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 340.h,
+            child: ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (rect) => const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Colors.black, Colors.transparent],
+                stops: [0.35, 1.0],
+              ).createShader(rect),
+              child: Stack(
+                fit: StackFit.expand,
+                children: const [
+                  CommonImage(fit: BoxFit.cover, src: AppImages.homeBg),
+                  ColoredBox(color: Color(0xCCF7F1E8)),
+                ],
+              ),
+            ),
           ),
-          Column(
+          const Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // Static Header containing profile, greetings, notifications & search

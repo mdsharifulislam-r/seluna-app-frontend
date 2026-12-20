@@ -420,7 +420,6 @@ class CreateTripScreen extends StatelessWidget {
               Obx(() => Switch.adaptive(
                     value: controller.isPublic.value,
                     onChanged: (value) => controller.togglePublic(value),
-                    activeColor: context.appColors.buttonGradientStart,
                   )),
             ],
           ),
