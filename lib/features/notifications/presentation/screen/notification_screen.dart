@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
@@ -66,7 +67,7 @@ class NotificationScreen extends GetView<NotificationsController> {
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             itemCount: controller.notifications.length,
             separatorBuilder: (context, index) => Divider(
-              color: Colors.white.withAlpha(13), // 0.05 * 255 = 12.75
+              color: context.appColors.surface, // 0.05 * 255 = 12.75
               height: 32.h,
             ),
             itemBuilder: (context, index) {
@@ -122,7 +123,7 @@ class _NotificationItem extends StatelessWidget {
                       notification.title,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
+                      color: context.appColors.white,
                     ),
                   ),
                   if (!notification.isRead)

@@ -71,10 +71,10 @@ class ExploreCategories extends StatelessWidget {
                   child: Container(
                     width: 96.w,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.04),
+                      color: context.appColors.surface,
                       borderRadius: BorderRadius.circular(16.r),
                       border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.06),
+                        color: context.appColors.border,
                         width: 1.r,
                       ),
                     ),

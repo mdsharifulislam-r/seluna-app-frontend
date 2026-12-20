@@ -460,10 +460,10 @@ class SeeAllScreen extends GetView<HomeController> {
           margin: EdgeInsets.only(bottom: 12.h),
           padding: EdgeInsets.all(10.r),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.03),
+            color: context.appColors.surface,
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.05),
+              color: context.appColors.border,
               width: 1.r,
             ),
           ),
@@ -487,7 +487,7 @@ class SeeAllScreen extends GetView<HomeController> {
                       children: [
                         CommonText(
                           _getString(item, 'title'),
-                          color: Colors.white,
+                          color: context.appColors.white,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),
@@ -496,7 +496,7 @@ class SeeAllScreen extends GetView<HomeController> {
                         SizedBox(width: 2.w),
                         CommonText(
                           _getDouble(item, 'rating').toString(),
-                          color: Colors.white,
+                          color: context.appColors.white,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
@@ -521,7 +521,7 @@ class SeeAllScreen extends GetView<HomeController> {
               SizedBox(width: 8.w),
               Icon(
                 Icons.chevron_right_rounded,
-                color: Colors.white.withValues(alpha: 0.3),
+                color: context.appColors.textSubtle,
                 size: 20.r,
               ),
             ],

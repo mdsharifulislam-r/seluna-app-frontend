@@ -10,6 +10,7 @@ import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/component/layout/common_icon_container.dart';
 import 'package:travel_seluna_app/utils/constants/app_icons.dart';
 import 'package:travel_seluna_app/core/theme/app_spacing.dart';
+import 'package:travel_seluna_app/features/auth/presentation/controller/auth_controller.dart';
 import 'package:travel_seluna_app/utils/constants/app_assets.dart';
 import 'package:travel_seluna_app/utils/constants/app_string.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
@@ -20,6 +21,13 @@ class AuthWelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Every session end (logout, expired token, account deletion) lands here,
+    // so drop anything left in the shared auth form state.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (Get.isRegistered<AuthController>()) {
+        Get.find<AuthController>().resetSession();
+      }
+    });
     return Scaffold(
       body: CommonBackground(
         child: Column(

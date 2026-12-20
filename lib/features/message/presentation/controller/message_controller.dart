@@ -239,7 +239,7 @@ class MessageController extends GetxController {
             topRight: Radius.circular(24.r),
           ),
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.05),
+            color: context.appColors.border,
             width: 1.r,
           ),
         ),

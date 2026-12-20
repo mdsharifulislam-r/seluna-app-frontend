@@ -42,10 +42,10 @@ class HomeHeader extends StatelessWidget {
                     width: 44.r,
                     height: 44.r,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.08),
+                      color: context.appColors.surface,
                       borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.05),
+                        color: context.appColors.border,
                         width: 1.r,
                       ),
                     ),
@@ -78,7 +78,7 @@ class HomeHeader extends StatelessWidget {
                         width: 40.r,
                         height: 40.r,
                         color: Colors.grey,
-                        child: const Icon(Icons.person, color: Colors.white),
+                        child: Icon(Icons.person, color: context.appColors.white),
                       ),
                     ),
                   ),
@@ -102,7 +102,7 @@ class HomeHeader extends StatelessWidget {
                         text: TextSpan(
                           style: TextStyle(
                             fontSize: 16.sp,
-                            color: Colors.white,
+                            color: context.appColors.white,
                             fontFamily: 'Outfit',
                           ),
                           children: [
@@ -139,10 +139,10 @@ class HomeHeader extends StatelessWidget {
                         width: 44.r,
                         height: 44.r,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.08),
+                          color: context.appColors.surface,
                           borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.05),
+                            color: context.appColors.border,
                             width: 1.r,
                           ),
                         ),
@@ -175,7 +175,7 @@ class HomeHeader extends StatelessWidget {
 
             CommonSearchBar(
               hintText: "Search destinations, events, members...",
-              backgroundColor: Colors.white.withValues(alpha: 0.05),
+              backgroundColor: context.appColors.surface,
               borderRadius: 16.0,
               height: 52.0,
               leading: Icon(
@@ -188,7 +188,7 @@ class HomeHeader extends StatelessWidget {
                 fontSize: 14.sp,
               ),
               textStyle: TextStyle(
-                color: Colors.white,
+                color: context.appColors.white,
                 fontSize: 14.sp,
               ),
             ),

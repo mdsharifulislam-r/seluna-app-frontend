@@ -48,7 +48,7 @@ class ExploreListScreen extends GetView<ExploreListController> {
                         Icon(
                           Icons.search_off_rounded,
                           size: 48.r,
-                          color: Colors.white38,
+                          color: context.appColors.textSubtle,
                         ),
                         SizedBox(height: 12.h),
                         CommonText(
@@ -203,7 +203,7 @@ class _FilterChip extends StatelessWidget {
         child: CommonText(
           label,
           fontSize: 12,
-          color: isSelected ? context.appColors.white : context.appColors.textSecondary,
+          color: isSelected ? context.appColors.onImage : context.appColors.textSecondary,
           fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
         ),
       ),

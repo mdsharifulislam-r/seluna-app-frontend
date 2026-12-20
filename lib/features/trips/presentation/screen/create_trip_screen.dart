@@ -38,7 +38,7 @@ class CreateTripScreen extends StatelessWidget {
                       width: 40.r,
                       height: 40.r,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.08),
+                        color: context.appColors.surface,
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
@@ -350,7 +350,7 @@ class CreateTripScreen extends StatelessWidget {
               height: 140.h,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: context.appColors.white.withValues(alpha: 0.03),
+                color: context.appColors.surface,
                 borderRadius: BorderRadius.circular(16.r),
                 border: Border.all(
                   color: context.appColors.white.withValues(alpha: 0.1),
@@ -392,9 +392,9 @@ class CreateTripScreen extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
           decoration: BoxDecoration(
-            color: context.appColors.white.withValues(alpha: 0.04),
+            color: context.appColors.surface,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: context.appColors.white.withValues(alpha: 0.06)),
+            border: Border.all(color: context.appColors.border),
           ),
           child: Row(
             children: [
@@ -435,7 +435,7 @@ class CreateTripScreen extends StatelessWidget {
       padding: EdgeInsets.only(bottom: 10.h, left: 4.w),
       child: CommonText(
         text,
-        color: Colors.white.withValues(alpha: 0.9),
+        color: const Color(0xE62B2621),
         fontSize: 14,
         fontWeight: FontWeight.w500,
       ),

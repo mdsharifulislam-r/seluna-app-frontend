@@ -69,7 +69,11 @@ class DependencyInjection extends Bindings {
     Get.lazyPut(() => MainBottomNavController(), fenix: true);
     Get.lazyPut(() => SplashController(), fenix: true);
     Get.lazyPut(() => OnboardingController(), fenix: true);
-    Get.lazyPut(() => AuthController(), fenix: true);
+    // Permanent: its text controllers are shared by the register, OTP and
+    // onboarding screens. A lazy/fenix instance is deleted (and its
+    // TextEditingControllers disposed) when the register route is removed,
+    // which crashed the onboarding name field.
+    Get.put(AuthController(), permanent: true);
     Get.lazyPut(() => HomeController(), fenix: true);
     Get.lazyPut(() => NotificationsController(), fenix: true);
     Get.lazyPut(() => NotificationSettingsController(), fenix: true);

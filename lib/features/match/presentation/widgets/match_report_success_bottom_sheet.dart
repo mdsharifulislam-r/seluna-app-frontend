@@ -18,7 +18,7 @@ class MatchReportSuccessBottomSheet extends StatelessWidget {
           topRight: Radius.circular(24.r),
         ),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.05),
+          color: context.appColors.border,
           width: 1.r,
         ),
       ),
@@ -34,7 +34,7 @@ class MatchReportSuccessBottomSheet extends StatelessWidget {
               onTap: () => Get.back(),
               child: Icon(
                 Icons.close_rounded,
-                color: Colors.white.withValues(alpha: 0.6),
+                color: context.appColors.white.withValues(alpha: 0.6),
                 size: 20.r,
               ),
             ),
@@ -67,7 +67,7 @@ class MatchReportSuccessBottomSheet extends StatelessWidget {
           Center(
             child: CommonText(
               AppString.reportSubmitted,
-              color: Colors.white,
+              color: context.appColors.white,
               fontSize: 20,
               fontWeight: FontWeight.w700,
             ),
@@ -108,7 +108,7 @@ class MatchReportSuccessBottomSheet extends StatelessWidget {
               alignment: Alignment.center,
               child: CommonText(
                 AppString.done,
-                color: Colors.white,
+                color: context.appColors.white,
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),

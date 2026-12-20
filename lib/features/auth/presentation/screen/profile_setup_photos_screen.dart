@@ -89,7 +89,7 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
                     width: 32.w,
                     height: 4.h,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
+                      color: context.appColors.border,
                       borderRadius: BorderRadius.circular(2.r),
                     ),
                   ),
@@ -107,7 +107,7 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
                     width: 32.w,
                     height: 4.h,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
+                      color: context.appColors.border,
                       borderRadius: BorderRadius.circular(2.r),
                     ),
                   ),
@@ -224,7 +224,7 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
                         // 3. Inactive Card slots
                         return CustomPaint(
                           painter: DashedBorderPainter(
-                            color: Colors.white.withValues(alpha: 0.1),
+                            color: context.appColors.border,
                             borderRadius: 12.r,
                           ),
                           child: const SizedBox.shrink(),

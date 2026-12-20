@@ -54,6 +54,23 @@ class AuthController extends BaseController {
     passwordController.clear();
     confirmNewPasswordTEController.clear();
   }
+  /// Clears everything typed or picked during login / sign-up / onboarding.
+  /// The controller is permanent, so call this when a session ends.
+  void resetSession() {
+    emailController.clear();
+    passwordController.clear();
+    nameController.clear();
+    otpController.clear();
+    phoneController.clear();
+    currentPasswordTEController.clear();
+    newPasswordTEController.clear();
+    confirmNewPasswordTEController.clear();
+    obscurePassword.value = true;
+    selectedImages.clear();
+    selectedCountry.value = null;
+    selectedDate.value = null;
+  }
+
   final Rxn<CountryModel> selectedCountry = Rxn<CountryModel>();
   final Rxn<DateTime> selectedDate = Rxn<DateTime>();
   final RxList<File> selectedImages = <File>[].obs;

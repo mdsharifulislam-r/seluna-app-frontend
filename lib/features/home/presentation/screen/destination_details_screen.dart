@@ -422,7 +422,7 @@ class DestinationDetailsScreen extends GetView<HomeController> {
         SizedBox(width: 8.w),
         CommonText(
           title,
-          color: Colors.white,
+          color: context.appColors.white,
           fontSize: 16,
           fontWeight: FontWeight.w700,
         ),
@@ -459,10 +459,10 @@ class DestinationDetailsScreen extends GetView<HomeController> {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.03),
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.05),
+          color: context.appColors.border,
           width: 1.r,
         ),
       ),
@@ -471,7 +471,7 @@ class DestinationDetailsScreen extends GetView<HomeController> {
         children: [
           CommonText(
             area['title']!,
-            color: Colors.white,
+            color: context.appColors.white,
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -491,10 +491,10 @@ class DestinationDetailsScreen extends GetView<HomeController> {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.03),
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.05),
+          color: context.appColors.border,
           width: 1.r,
         ),
       ),
@@ -520,7 +520,7 @@ class DestinationDetailsScreen extends GetView<HomeController> {
               children: [
                 CommonText(
                   _getString(woman, 'name'),
-                  color: Colors.white,
+                  color: context.appColors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -543,10 +543,10 @@ class DestinationDetailsScreen extends GetView<HomeController> {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.03),
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.05),
+          color: context.appColors.border,
           width: 1.r,
         ),
       ),
@@ -573,7 +573,7 @@ class DestinationDetailsScreen extends GetView<HomeController> {
               children: [
                 CommonText(
                   _getString(place, 'title'),
-                  color: Colors.white,
+                  color: context.appColors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -588,7 +588,7 @@ class DestinationDetailsScreen extends GetView<HomeController> {
                     SizedBox(width: 2.w),
                     CommonText(
                       _getDouble(place, 'rating').toString(),
-                      color: Colors.white,
+                      color: context.appColors.white,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),

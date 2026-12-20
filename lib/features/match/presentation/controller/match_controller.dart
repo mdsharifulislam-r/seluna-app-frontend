@@ -187,14 +187,14 @@ class MatchController extends BaseController {
                 ),
                 child: Icon(
                   Icons.favorite_rounded,
-                  color: Colors.white,
+                  color: context.appColors.white,
                   size: 34.r,
                 ),
               ),
               SizedBox(height: 18.h),
               CommonText(
                 "It's a Match!",
-                color: Colors.white,
+                color: context.appColors.white,
                 fontSize: 24.sp,
                 fontWeight: FontWeight.bold,
               ),
@@ -217,8 +217,8 @@ class MatchController extends BaseController {
                   errorBuilder: (_, _, _) => Container(
                     width: 90.r,
                     height: 90.r,
-                    color: Colors.white.withValues(alpha: 0.1),
-                    child: Icon(Icons.person, color: Colors.white, size: 40.r),
+                    color: context.appColors.surface,
+                    child: Icon(Icons.person, color: context.appColors.white, size: 40.r),
                   ),
                 ),
               ),
@@ -251,7 +251,7 @@ class MatchController extends BaseController {
                   alignment: Alignment.center,
                   child: CommonText(
                     "Send Message",
-                    color: Colors.white,
+                    color: context.appColors.white,
                     fontSize: 15.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -267,13 +267,13 @@ class MatchController extends BaseController {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(24.r),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.2),
+                      color: context.appColors.border,
                     ),
                   ),
                   alignment: Alignment.center,
                   child: CommonText(
                     "Keep Swiping",
-                    color: Colors.white.withValues(alpha: 0.8),
+                    color: context.appColors.white.withValues(alpha: 0.8),
                     fontSize: 14.sp,
                   ),
                 ),
@@ -343,7 +343,7 @@ class MatchController extends BaseController {
             topRight: Radius.circular(24.r),
           ),
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.05),
+            color: context.appColors.border,
             width: 1.r,
           ),
         ),

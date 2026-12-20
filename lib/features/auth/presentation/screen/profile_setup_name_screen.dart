@@ -108,7 +108,7 @@ class _ProfileSetupNameScreenState extends State<ProfileSetupNameScreen> {
                         width: 32.w,
                         height: 4.h,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
+                          color: context.appColors.border,
                           borderRadius: BorderRadius.circular(2.r),
                         ),
                       ),
@@ -117,7 +117,7 @@ class _ProfileSetupNameScreenState extends State<ProfileSetupNameScreen> {
                         width: 32.w,
                         height: 4.h,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
+                          color: context.appColors.border,
                           borderRadius: BorderRadius.circular(2.r),
                         ),
                       ),

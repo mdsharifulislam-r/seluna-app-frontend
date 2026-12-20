@@ -78,7 +78,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
       textStyle: TextStyle(
         fontSize: 20.sp,
         fontWeight: FontWeight.bold,
-        color: theme.textTheme.bodyLarge?.color ?? Colors.white,
+        color: theme.textTheme.bodyLarge?.color ?? context.appColors.white,
       ),
       decoration: BoxDecoration(
         color: const Color(0xFFFFFFFF), // Match background card fill
@@ -126,7 +126,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
                       textAlign: TextAlign.center,
-                      color: Colors.white,
+                      color: context.appColors.white,
                     ),
                   ),
                   SizedBox(height: 8.h),

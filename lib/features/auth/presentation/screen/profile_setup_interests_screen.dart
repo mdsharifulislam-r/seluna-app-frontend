@@ -103,20 +103,20 @@ class _ProfileSetupInterestsScreenState extends State<ProfileSetupInterestsScree
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFB67C67) : Colors.transparent,
+          color: isSelected ? const Color(0xFFB67C67) : context.appColors.surface,
           borderRadius: BorderRadius.circular(24.r),
           border: Border.all(
             color: isSelected
                 ? const Color(0xFFB67C67)
-                : Colors.white.withValues(alpha: 0.15),
+                : context.appColors.border,
             width: 1.r,
           ),
         ),
         child: CommonText(
           label,
-          color: Colors.white,
+          color: isSelected ? context.appColors.onImage : context.appColors.white,
           fontSize: 14.sp,
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+          fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
         ),
       ),
     );
@@ -183,7 +183,7 @@ class _ProfileSetupInterestsScreenState extends State<ProfileSetupInterestsScree
                     width: 32.w,
                     height: 4.h,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
+                      color: context.appColors.border,
                       borderRadius: BorderRadius.circular(2.r),
                     ),
                   ),
@@ -192,7 +192,7 @@ class _ProfileSetupInterestsScreenState extends State<ProfileSetupInterestsScree
                     width: 32.w,
                     height: 4.h,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
+                      color: context.appColors.border,
                       borderRadius: BorderRadius.circular(2.r),
                     ),
                   ),

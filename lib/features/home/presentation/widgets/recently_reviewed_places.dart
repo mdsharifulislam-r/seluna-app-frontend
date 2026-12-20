@@ -64,10 +64,10 @@ class RecentlyReviewedPlaces extends StatelessWidget {
                 margin: EdgeInsets.only(bottom: 12.h),
                 padding: EdgeInsets.all(10.r),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.03),
+                  color: context.appColors.surface,
                   borderRadius: BorderRadius.circular(16.r),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.05),
+                    color: context.appColors.border,
                     width: 1.r,
                   ),
                 ),
@@ -99,7 +99,7 @@ class RecentlyReviewedPlaces extends StatelessWidget {
                             children: [
                               CommonText(
                                 '${item['title'] ?? ''}',
-                                color: Colors.white,
+                                color: context.appColors.white,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -112,7 +112,7 @@ class RecentlyReviewedPlaces extends StatelessWidget {
                               SizedBox(width: 2.w),
                               CommonText(
                                 '${item['rating'] ?? ''}',
-                                color: Colors.white,
+                                color: context.appColors.white,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -139,7 +139,7 @@ class RecentlyReviewedPlaces extends StatelessWidget {
                     // Navigation Chevron
                     Icon(
                       Icons.chevron_right_rounded,
-                      color: Colors.white.withValues(alpha: 0.3),
+                      color: context.appColors.textSubtle,
                       size: 20.r,
                     ),
                   ],

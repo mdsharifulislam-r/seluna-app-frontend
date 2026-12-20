@@ -40,12 +40,12 @@ class EventsCategoryFilters extends GetView<EventsController> {
                 decoration: BoxDecoration(
                   color: isSelected
                       ? context.appColors.buttonGradientStart.withValues(alpha: 0.4)
-                      : context.appColors.white.withValues(alpha: 0.04),
+                      : context.appColors.surface,
                   borderRadius: BorderRadius.circular(20.r),
                   border: Border.all(
                     color: isSelected
                         ? context.appColors.buttonGradientStart.withValues(alpha: 0.5)
-                        : context.appColors.white.withValues(alpha: 0.08),
+                        : context.appColors.border,
                     width: 1.r,
                   ),
                 ),

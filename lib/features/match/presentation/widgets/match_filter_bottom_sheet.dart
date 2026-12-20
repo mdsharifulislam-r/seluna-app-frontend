@@ -84,10 +84,10 @@ class MatchFilterBottomSheet extends GetView<MatchController> {
                   child: Container(
                     padding: EdgeInsets.all(6.r),
                     decoration: BoxDecoration(
-                      color: context.appColors.white.withValues(alpha: 0.03),
+                      color: context.appColors.surface,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: context.appColors.white.withValues(alpha: 0.06),
+                        color: context.appColors.border,
                         width: 1.r,
                       ),
                     ),
@@ -282,7 +282,7 @@ class MatchFilterBottomSheet extends GetView<MatchController> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12.r),
                         border: Border.all(
-                          color: context.appColors.white.withValues(alpha: 0.08),
+                          color: context.appColors.border,
                           width: 1.r,
                         ),
                         color: context.appColors.white.withValues(alpha: 0.02),
@@ -367,8 +367,8 @@ class MatchFilterBottomSheet extends GetView<MatchController> {
       keyboardType: keyboardType,
       onChanged: onChanged,
       borderRadius: 12.0,
-      fillColor: context.appColors.white.withValues(alpha: 0.03),
-      borderColor: context.appColors.white.withValues(alpha: 0.06),
+      fillColor: context.appColors.surface,
+      borderColor: context.appColors.border,
       focusBorderColor: context.appColors.buttonGradientStart,
       textStyle: TextStyle(color: context.appColors.white, fontSize: 13),
       labelStyle: TextStyle(
@@ -388,12 +388,12 @@ class MatchFilterBottomSheet extends GetView<MatchController> {
       decoration: BoxDecoration(
         color: isSelected
             ? context.appColors.buttonGradientStart.withValues(alpha: 0.15)
-            : context.appColors.white.withValues(alpha: 0.03),
+            : context.appColors.surface,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
           color: isSelected
               ? context.appColors.buttonGradientStart
-              : context.appColors.white.withValues(alpha: 0.06),
+              : context.appColors.border,
           width: 1.r,
         ),
       ),
