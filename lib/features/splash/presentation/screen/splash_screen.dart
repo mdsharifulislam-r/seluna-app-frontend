@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:travel_seluna_app/core/config/app_config.dart';
 import 'package:travel_seluna_app/features/splash/presentation/controller/splash_controller.dart';
 import 'package:travel_seluna_app/utils/constants/app_images.dart';
@@ -26,19 +27,33 @@ class SplashScreen extends GetView<SplashController> {
           child: Stack(
             children: [
               Center(
-                // Fade the picture's edges so no square outline shows.
-                child: ShaderMask(
-                  blendMode: BlendMode.dstIn,
-                  shaderCallback: (rect) => const RadialGradient(
-                    colors: [Colors.black, Colors.transparent],
-                    stops: [0.93, 1.0],
-                  ).createShader(rect),
-                  child: Image.asset(
-                    AppImages.splashIllustration,
-                    width: 1.sw,
-                    height: 1.sw,
-                    fit: BoxFit.contain,
-                  ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Fade the picture's edges so no square outline shows.
+                    ShaderMask(
+                      blendMode: BlendMode.dstIn,
+                      shaderCallback: (rect) => const RadialGradient(
+                        colors: [Colors.black, Colors.transparent],
+                        stops: [0.93, 1.0],
+                      ).createShader(rect),
+                      child: Image.asset(
+                        AppImages.splashIllustration,
+                        width: 1.sw,
+                        height: 1.sw,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    Text(
+                      'Seluna',
+                      style: GoogleFonts.playfairDisplay(
+                        fontSize: 36.sp,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1,
+                        color: context.appColors.text,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               Positioned(
