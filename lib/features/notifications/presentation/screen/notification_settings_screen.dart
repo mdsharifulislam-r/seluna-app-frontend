@@ -98,14 +98,14 @@ class NotificationSettingsScreen extends StatelessWidget {
                 CommonText(
                   title,
                   color: context.appColors.white,
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: 4.h),
                 CommonText(
                   subtitle,
                   color: context.appColors.textSecondary,
-                  fontSize: 12.sp,
+                  fontSize: 12,
                   height: 1.3,
                 ),
               ],

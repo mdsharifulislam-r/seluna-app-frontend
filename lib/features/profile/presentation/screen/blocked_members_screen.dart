@@ -31,7 +31,7 @@ class BlockedMembersScreen extends StatelessWidget {
               CommonText(
                 AppString.blockMembersDesc,
                 color: context.appColors.textSecondary.withValues(alpha: 0.7),
-                fontSize: 13.sp,
+                fontSize: 13,
                 height: 1.4,
               ),
               SizedBox(height: 20.h),
@@ -53,7 +53,7 @@ class BlockedMembersScreen extends StatelessWidget {
                           CommonText(
                             "No blocked members",
                             color: context.appColors.textSecondary.withValues(alpha: 0.5),
-                            fontSize: 14.sp,
+                            fontSize: 14,
                           ),
                         ],
                       ),
@@ -131,7 +131,7 @@ class BlockedMembersScreen extends StatelessWidget {
                       child: CommonText(
                         member.name,
                         color: context.appColors.white,
-                        fontSize: 14.sp,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -147,7 +147,7 @@ class BlockedMembersScreen extends StatelessWidget {
                 CommonText(
                   member.location,
                   color: context.appColors.textSecondary.withValues(alpha: 0.5),
-                  fontSize: 12.sp,
+                  fontSize: 12,
                 ),
               ],
             ),
@@ -178,7 +178,7 @@ class BlockedMembersScreen extends StatelessWidget {
                   CommonText(
                     AppString.unblock,
                     color: context.appColors.textSecondary.withValues(alpha: 0.8),
-                    fontSize: 12.sp,
+                    fontSize: 12,
                     fontWeight: FontWeight.w500,
                   ),
                 ],

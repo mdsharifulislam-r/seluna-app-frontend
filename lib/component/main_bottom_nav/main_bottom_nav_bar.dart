@@ -113,10 +113,12 @@ class MainBottomNavBar extends StatelessWidget {
                     // Label below the icon
                     CommonText(
                       item.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       color: isSelected
                           ? const Color(0xFFB67C67)
                           : context.appColors.textSecondary.withValues(alpha: 0.6),
-                      fontSize: 11.sp,
+                      fontSize: 11,
                       fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                     ),
                   ],

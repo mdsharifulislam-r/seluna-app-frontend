@@ -359,6 +359,9 @@ class AuthController extends BaseController {
         _storage.getUser()?.id ??
         '';
 
+    // A second tap while the photos upload would send onboarding twice.
+    if (isLoading.value) return;
+
     if (selectedImages.length < 2) {
       CommonSnackbar.showError(
         title: "Photos required",
@@ -435,9 +438,10 @@ class AuthController extends BaseController {
         Get.offAllNamed(AppRoutes.mainBottomNavScreen);
       });
     } on ApiException catch (e) {
-      if (e.statusCode == 403 &&
-          (e.message?.toLowerCase().contains('already completed') ?? false)) {
-        Get.offAllNamed(AppRoutes.mainBottomNavScreen);
+      // The server already has this profile, so carry on. Splash sends the
+      // user to identity verification or Home as appropriate.
+      if (e.message.toLowerCase().contains('already completed')) {
+        Get.offAllNamed<dynamic>(AppRoutes.splash);
         return;
       }
       CommonSnackbar.showError(

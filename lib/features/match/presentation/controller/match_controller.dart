@@ -195,14 +195,14 @@ class MatchController extends BaseController {
               CommonText(
                 "It's a Match!",
                 color: context.appColors.white,
-                fontSize: 24.sp,
+                fontSize: 24,
                 fontWeight: FontWeight.bold,
               ),
               SizedBox(height: 8.h),
               CommonText(
                 "You and $targetName have connected with each other.",
                 color: context.appColors.textSecondary,
-                fontSize: 14.sp,
+                fontSize: 14,
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 20.h),
@@ -252,7 +252,7 @@ class MatchController extends BaseController {
                   child: CommonText(
                     "Send Message",
                     color: context.appColors.white,
-                    fontSize: 15.sp,
+                    fontSize: 15,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -274,7 +274,7 @@ class MatchController extends BaseController {
                   child: CommonText(
                     "Keep Swiping",
                     color: context.appColors.white.withValues(alpha: 0.8),
-                    fontSize: 14.sp,
+                    fontSize: 14,
                   ),
                 ),
               ),

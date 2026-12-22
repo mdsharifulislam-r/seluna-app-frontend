@@ -36,7 +36,7 @@ class EditPrivacyScreen extends StatelessWidget {
                       CommonText(
                         AppString.locationVisibility,
                         color: context.appColors.white.withValues(alpha: 0.8),
-                        fontSize: 14.sp,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                       SizedBox(height: 12.h),
@@ -179,7 +179,7 @@ class EditPrivacyScreen extends StatelessWidget {
               child: CommonText(
                 label,
                 color: context.appColors.white,
-                fontSize: 14.sp,
+                fontSize: 14,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
               ),
             ),
@@ -207,14 +207,14 @@ class EditPrivacyScreen extends StatelessWidget {
                 CommonText(
                   title,
                   color: context.appColors.white,
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: 3.h),
                 CommonText(
                   subtitle,
                   color: context.appColors.textSecondary,
-                  fontSize: 12.sp,
+                  fontSize: 12,
                 ),
               ],
             ),

@@ -483,7 +483,7 @@ class ProfileScreen extends StatelessWidget {
               child: CommonText(
                 title,
                 color: color,
-                fontSize: 14.sp,
+                fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
             ),

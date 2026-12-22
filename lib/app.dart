@@ -31,6 +31,13 @@ class StarterApp extends StatelessWidget {
             defaultTransition: Transition.cupertino,
             title: config.appName,
             debugShowCheckedModeBanner: false,
+            // Sizes already follow the screen through ScreenUtil. Limit the
+            // phone's font setting so large values cannot break the layout.
+            builder: (context, child) => MediaQuery.withClampedTextScaling(
+              minScaleFactor: 0.9,
+              maxScaleFactor: 1.1,
+              child: child!,
+            ),
             initialBinding: DependencyInjection(),
             initialRoute: AppRoutes.splash,
             getPages: AppRoutes.instance.routes,

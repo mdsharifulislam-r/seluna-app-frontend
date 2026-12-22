@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -19,6 +21,9 @@ class SplashScreen extends GetView<SplashController> {
 
     final _ = controller;
 
+    // Fit the picture by width on phones, by height on wide or short screens.
+    final double side = math.min(1.sw, 1.sh * 0.55);
+
 
     return Scaffold(
       backgroundColor: _background,
@@ -39,8 +44,8 @@ class SplashScreen extends GetView<SplashController> {
                       ).createShader(rect),
                       child: Image.asset(
                         AppImages.splashIllustration,
-                        width: 1.sw,
-                        height: 1.sw,
+                        width: side,
+                        height: side,
                         fit: BoxFit.contain,
                       ),
                     ),

@@ -115,7 +115,7 @@ class _ProfileSetupInterestsScreenState extends State<ProfileSetupInterestsScree
         child: CommonText(
           label,
           color: isSelected ? context.appColors.onImage : context.appColors.white,
-          fontSize: 14.sp,
+          fontSize: 14,
           fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
         ),
       ),
@@ -248,11 +248,14 @@ class _ProfileSetupInterestsScreenState extends State<ProfileSetupInterestsScree
               SizedBox(height: 48.h),
 
               // Continue Button
-              CommonButton(
-                buttonWidth: double.maxFinite,
-                buttonRadius: 16.0,
-                titleText: AppString.continueLabel,
-                onTap: _onContinue,
+              Obx(
+                () => CommonButton(
+                  buttonWidth: double.maxFinite,
+                  buttonRadius: 16.0,
+                  titleText: AppString.continueLabel,
+                  isLoading: Get.find<AuthController>().isLoading.value,
+                  onTap: _onContinue,
+                ),
               ),
               SizedBox(height: 24.h),
 

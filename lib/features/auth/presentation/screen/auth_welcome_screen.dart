@@ -56,11 +56,14 @@ class AuthWelcomeScreen extends StatelessWidget {
 
           20.height,
 
-          CommonText(
-            color: context.appColors.white,
-            fontSize: 15,
-            textAlign: TextAlign.center,
-            'Use this neutral authentication entry point as the starting surface for your app.',
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: CommonText(
+              color: context.appColors.white,
+              fontSize: 15,
+              textAlign: TextAlign.center,
+              'Use this neutral authentication entry point as the starting surface for your app.',
+            ),
           ),
 
           60.height,

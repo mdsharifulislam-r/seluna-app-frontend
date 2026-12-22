@@ -46,14 +46,14 @@ class HelpSupportScreen extends StatelessWidget {
               CommonText(
                 AppString.howCanWeHelp,
                 color: context.appColors.white,
-                fontSize: 18.sp,
+                fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
               SizedBox(height: 6.h),
               CommonText(
                 AppString.faqMemberSupport,
                 color: context.appColors.textSecondary.withValues(alpha: 0.6),
-                fontSize: 12.sp,
+                fontSize: 12,
               ),
               SizedBox(height: 24.h),
 
@@ -89,7 +89,7 @@ class HelpSupportScreen extends StatelessWidget {
                 child: CommonText(
                   AppString.frequentlyAskedQuestions,
                   color: context.appColors.white.withValues(alpha: 0.9),
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -145,14 +145,14 @@ class HelpSupportScreen extends StatelessWidget {
             CommonText(
               title,
               color: context.appColors.white,
-              fontSize: 13.sp,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
             SizedBox(height: 4.h),
             CommonText(
               subtitle,
               color: context.appColors.textSecondary.withValues(alpha: 0.5),
-              fontSize: 11.sp,
+              fontSize: 11,
               height: 1.3,
             ),
           ],
@@ -193,7 +193,7 @@ class HelpSupportScreen extends StatelessWidget {
                       child: CommonText(
                         item.question,
                         color: context.appColors.white,
-                        fontSize: 13.sp,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -213,7 +213,7 @@ class HelpSupportScreen extends StatelessWidget {
                 child: CommonText(
                   item.answer,
                   color: context.appColors.textSecondary.withValues(alpha: 0.7),
-                  fontSize: 12.sp,
+                  fontSize: 12,
                   height: 1.4,
                 ),
               ),
@@ -241,14 +241,14 @@ class HelpSupportScreen extends StatelessWidget {
           CommonText(
             AppString.stillNeedAssistance,
             color: context.appColors.buttonGradientStart,
-            fontSize: 13.sp,
+            fontSize: 13,
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: 6.h),
           CommonText(
             AppString.supportTeamResponds,
             color: context.appColors.textSecondary.withValues(alpha: 0.5),
-            fontSize: 11.sp,
+            fontSize: 11,
           ),
           SizedBox(height: 16.h),
          CommonButton(

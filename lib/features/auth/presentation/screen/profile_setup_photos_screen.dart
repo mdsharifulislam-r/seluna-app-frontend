@@ -211,7 +211,7 @@ class ProfileSetupPhotosScreen extends StatelessWidget {
                                   SizedBox(height: 4.h),
                                   CommonText(
                                     AppString.addPhoto,
-                                    fontSize: 12.sp,
+                                    fontSize: 12,
                                     color: context.appColors.textSecondary,
                                     fontWeight: FontWeight.w600,
                                   ),

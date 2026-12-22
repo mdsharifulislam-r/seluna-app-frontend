@@ -136,7 +136,7 @@ class _CommonButtonState extends State<CommonButton>
 
     final EdgeInsets resolvedPadding =
         (widget.padding ??
-                const EdgeInsets.symmetric(horizontal: 24, vertical: 12))
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 2))
             .resolve(Directionality.of(context));
     final bool canTap = widget.isEnabled && !widget.isLoading;
 

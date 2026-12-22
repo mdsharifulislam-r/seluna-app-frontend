@@ -69,7 +69,7 @@ class DeleteAccountScreen extends StatelessWidget {
                 CommonText(
                   "Password",
                   color: context.appColors.white.withValues(alpha: 0.9),
-                  fontSize: 13.sp,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: 10.h),
@@ -114,7 +114,7 @@ class DeleteAccountScreen extends StatelessWidget {
                             child: CommonText(
                               "Cancel",
                               color: context.appColors.white,
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -145,7 +145,7 @@ class DeleteAccountScreen extends StatelessWidget {
                                 CommonText(
                                   AppString.deleteMyAccount,
                                   color: context.appColors.white,
-                                  fontSize: 13.sp,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ],

@@ -189,7 +189,7 @@ class EditPhotosScreen extends StatelessWidget {
               CommonText(
                 AppString.addPhotoLabel,
                 color: context.appColors.textSecondary.withValues(alpha: 0.5),
-                fontSize: 10.sp,
+                fontSize: 10,
               ),
             ],
           ),

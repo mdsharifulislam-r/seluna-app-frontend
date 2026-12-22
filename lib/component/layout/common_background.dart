@@ -102,7 +102,7 @@ class CommonBackground extends StatelessWidget {
                       (title != null
                           ? CommonText(
                               title!,
-                              fontSize: 18.sp,
+                              fontSize: 18,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
                               textAlign: TextAlign.center,

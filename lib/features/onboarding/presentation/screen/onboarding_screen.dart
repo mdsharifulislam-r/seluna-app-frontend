@@ -70,7 +70,7 @@ class OnboardingScreen extends StatelessWidget {
                         padding: EdgeInsets.all(8.r),
                         child: CommonText(
                           AppString.skip,
-                          color: context.appColors.white,
+                          color: context.appColors.onImage,
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                         ),
@@ -84,7 +84,7 @@ class OnboardingScreen extends StatelessWidget {
                           padding: EdgeInsets.all(8.r),
                           child: CommonText(
                             isLast ? AppString.done : AppString.next,
-                            color: context.appColors.white,
+                            color: context.appColors.onImage,
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                           ),
@@ -112,7 +112,7 @@ class OnboardingScreen extends StatelessWidget {
           height: 8.h,
           width: 8.w,
           decoration: BoxDecoration(
-            color: isSelected ? context.appColors.primary : context.appColors.white.withValues(alpha: 0.4),
+            color: isSelected ? context.appColors.primary : context.appColors.onImage.withValues(alpha: 0.4),
             shape: BoxShape.circle,
           ),
         );
@@ -170,9 +170,9 @@ class _OnboardingPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               CommonText(
-                maxLines: 1,
+                maxLines: 2,
                 title,
-                color: context.appColors.white,
+                color: context.appColors.onImage,
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
                 textAlign: TextAlign.center,
@@ -180,7 +180,7 @@ class _OnboardingPage extends StatelessWidget {
               SizedBox(height: 16.h),
               CommonText(
                 description,
-                color: context.appColors.white.withValues(alpha: 0.8),
+                color: context.appColors.onImage.withValues(alpha: 0.85),
                 fontSize: 14,
                 textAlign: TextAlign.center,
                 maxLines: 3,
