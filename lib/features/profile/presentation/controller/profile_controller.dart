@@ -320,6 +320,56 @@ class ProfileController extends BaseController {
     }
   }
 
+  /// Sends only what changed: new files plus the list of photos to keep, or
+  /// one delete for each removed photo.
+  Future<UserProfile> _saveChanges() async {
+    final kept = photos.where((p) => p.startsWith('http')).toList();
+    final added = <File>[
+      for (final p in photos)
+        if (!p.startsWith('http')) File(p),
+    ];
+
+    if (added.isNotEmpty) {
+      return _profileRepository.updateProfile(
+        gallery: added,
+        data: <String, dynamic>{
+          ..._privacyData(),
+          'gallery': kept.map(ProfileRepository.galleryPath).toList(),
+        },
+      );
+    }
+
+    UserProfile? res;
+    for (final url in _savedPhotos.where((p) => !kept.contains(p)).toList()) {
+      res = await _profileRepository.deleteGalleryPhoto(url);
+      _savedPhotos = res.resolvedGalleryUrls;
+    }
+    return res ?? await _profileRepository.getProfile();
+  }
+
+  /// For a server without those features: it replaces the whole gallery on
+  /// upload, so photos already there have to be sent again with the new ones.
+  Future<UserProfile> _resendGallery() async {
+    final files = <File>[];
+    final stamp = DateTime.now().millisecondsSinceEpoch;
+    for (var i = 0; i < photos.length; i++) {
+      final path = photos[i];
+      if (!path.startsWith('http')) {
+        files.add(File(path));
+        continue;
+      }
+      final last = path.split('.').last.toLowerCase();
+      final ext = const ['png', 'webp', 'heic'].contains(last) ? last : 'jpg';
+      final target = '${Directory.systemTemp.path}/gallery_${stamp}_$i.$ext';
+      await Dio().download(path, target);
+      files.add(File(target));
+    }
+    return _profileRepository.updateProfile(
+      gallery: files,
+      data: _privacyData(),
+    );
+  }
+
   Future<void> savePhotos() async {
     if (isSavingPhotos.value) return;
     if (photos.join(',') == _savedPhotos.join(',')) {
@@ -336,26 +386,9 @@ class ProfileController extends BaseController {
 
     isSavingPhotos.value = true;
     try {
-      // The server replaces the whole gallery on upload, so photos that are
-      // already there have to be sent again with the new ones.
-      final files = <File>[];
-      final stamp = DateTime.now().millisecondsSinceEpoch;
-      for (var i = 0; i < photos.length; i++) {
-        final path = photos[i];
-        if (!path.startsWith('http')) {
-          files.add(File(path));
-          continue;
-        }
-        final ext = path.toLowerCase().endsWith('.png') ? 'png' : 'jpg';
-        final target = '${Directory.systemTemp.path}/gallery_${stamp}_$i.$ext';
-        await Dio().download(path, target);
-        files.add(File(target));
-      }
-
-      final res = await _profileRepository.updateProfile(
-        gallery: files,
-        data: _privacyData(),
-      );
+      final res = await _profileRepository.supportsGalleryEditing()
+          ? await _saveChanges()
+          : await _resendGallery();
       rxProfile.value = res;
       await _applyGallery(res);
       Get.back<void>();

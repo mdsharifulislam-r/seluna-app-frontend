@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:travel_seluna_app/core/network/api_endpoint.dart';
+import 'package:travel_seluna_app/data/repositories/image_part.dart';
 import 'package:travel_seluna_app/data/models/trip_model.dart';
 import 'package:travel_seluna_app/data/repositories/base_repository.dart';
 
@@ -73,11 +74,10 @@ class TripRepository extends BaseRepository {
       ),
     );
 
-    final fileName = coverImage.path.split('/').last.split('\\').last;
     formData.files.add(
       MapEntry(
         'image',
-        await MultipartFile.fromFile(coverImage.path, filename: fileName),
+        await imagePart(File(coverImage.path)),
       ),
     );
 
@@ -132,11 +132,10 @@ class TripRepository extends BaseRepository {
     }
 
     if (coverImage != null) {
-      final fileName = coverImage.path.split('/').last.split('\\').last;
       formData.files.add(
         MapEntry(
           'image',
-          await MultipartFile.fromFile(coverImage.path, filename: fileName),
+          await imagePart(File(coverImage.path)),
         ),
       );
     }

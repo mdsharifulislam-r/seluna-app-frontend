@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:travel_seluna_app/core/network/api_envelope.dart';
 import 'package:travel_seluna_app/core/network/api_endpoint.dart';
+import 'package:travel_seluna_app/data/repositories/image_part.dart';
 import 'package:travel_seluna_app/data/models/user_models.dart';
 import 'package:travel_seluna_app/data/repositories/base_repository.dart';
 
@@ -31,12 +33,12 @@ class ProfileRepository extends BaseRepository {
     }
 
     if (avatar != null) {
-      formData.files.add(MapEntry('image', await _imagePart(avatar)));
+      formData.files.add(MapEntry('image', await imagePart(avatar)));
     }
 
     if (gallery != null && gallery.isNotEmpty) {
       for (final file in gallery) {
-        formData.files.add(MapEntry('gallery', await _imagePart(file)));
+        formData.files.add(MapEntry('gallery', await imagePart(file)));
       }
     }
 
@@ -53,16 +55,39 @@ class ProfileRepository extends BaseRepository {
     return getProfile();
   }
 
-  /// The server only accepts jpeg/png for photos, so say which one it is
-  /// instead of sending a generic binary type.
-  Future<MultipartFile> _imagePart(File file) {
-    final name = file.path.split('/').last.split('\\').last;
-    final isPng = name.toLowerCase().endsWith('.png');
-    return MultipartFile.fromFile(
-      file.path,
-      filename: name,
-      contentType: DioMediaType('image', isPng ? 'png' : 'jpeg'),
+  /// Turns a shown photo URL back into the path the server stores,
+  /// for example `/gallery/a.jpg`.
+  static String galleryPath(String url) {
+    final path = Uri.tryParse(url)?.path ?? url;
+    return path.startsWith('/files/') ? path.substring('/files'.length) : path;
+  }
+
+  /// Whether the server can delete single photos and keep a list on upload.
+  /// An empty delete changes nothing: it is rejected as invalid (400) when the
+  /// route exists and as unknown (404) when it does not.
+  Future<bool> supportsGalleryEditing() async {
+    try {
+      await apiClient.delete(ApiEndpoint.profileGallery, data: <String, dynamic>{});
+      return true;
+    } on ApiException catch (e) {
+      if (e.statusCode == 400) return true;
+      if (e.statusCode == 404) return false;
+      rethrow;
+    }
+  }
+
+  /// DELETE /user/profile/gallery
+  Future<UserProfile> deleteGalleryPhoto(String url) async {
+    final response = await apiClient.delete(
+      ApiEndpoint.profileGallery,
+      data: {'image': galleryPath(url)},
     );
+    final resBody = response.data;
+    final data = resBody is Map ? resBody['data'] : null;
+    if (data is Map<String, dynamic>) {
+      return UserProfile.fromJson(data);
+    }
+    return getProfile();
   }
 
   /// Fetch public profile details of another user: GET /user/details/:id

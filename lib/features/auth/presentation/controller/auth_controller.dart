@@ -329,7 +329,9 @@ class AuthController extends BaseController {
               if (result.accessToken != null &&
                   result.accessToken!.isNotEmpty) {
                 await _tokenManager.saveTokens(
-                    accessToken: result.accessToken!);
+                  accessToken: result.accessToken!,
+                  refreshToken: result.refreshToken,
+                );
               }
             }
             Get.offNamed(AppRoutes.onboardingName);
@@ -355,9 +357,7 @@ class AuthController extends BaseController {
     List<String> travelStyles = const [],
     List<String> interests = const [],
   }) async {
-    final userId = currentUserId ??
-        _storage.getUser()?.id ??
-        '';
+    var userId = currentUserId ?? _storage.getUser()?.id ?? '';
 
     // A second tap while the photos upload would send onboarding twice.
     if (isLoading.value) return;
@@ -373,6 +373,9 @@ class AuthController extends BaseController {
 
     try {
       await runWithLoading(() async {
+        // The server only accepts the id that matches the signed-in token.
+        if (userId.isEmpty) userId = (await _profileRepository.getProfile()).id;
+
         final authRes = await _authRepository.completeOnboarding(
           userId: userId,
           name: nameController.text.trim().isNotEmpty

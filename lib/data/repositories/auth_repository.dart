@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:travel_seluna_app/core/network/api_endpoint.dart';
+import 'package:travel_seluna_app/data/repositories/image_part.dart';
 import 'package:travel_seluna_app/data/models/auth_models.dart';
 import 'package:travel_seluna_app/data/repositories/base_repository.dart';
 
@@ -75,13 +76,7 @@ class AuthRepository extends BaseRepository {
     }
 
     for (final file in gallery) {
-      final fileName = file.path.split('/').last.split('\\').last;
-      formData.files.add(
-        MapEntry(
-          'gallery',
-          await MultipartFile.fromFile(file.path, filename: fileName),
-        ),
-      );
+      formData.files.add(MapEntry('gallery', await imagePart(file)));
     }
 
     final response = await apiClient.multipartUpload(

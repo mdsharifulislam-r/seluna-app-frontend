@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:travel_seluna_app/core/network/api_endpoint.dart';
+import 'package:travel_seluna_app/data/repositories/image_part.dart';
 import 'package:travel_seluna_app/data/models/chat_models.dart';
 import 'package:travel_seluna_app/data/repositories/base_repository.dart';
 
@@ -90,7 +91,7 @@ class ChatRepository extends BaseRepository {
         formData.files.add(
           MapEntry(
             'image',
-            await MultipartFile.fromFile(img.path, filename: fileName),
+            await imagePart(File(img.path)),
           ),
         );
       }

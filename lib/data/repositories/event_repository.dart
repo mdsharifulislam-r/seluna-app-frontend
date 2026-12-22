@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:travel_seluna_app/core/network/api_endpoint.dart';
+import 'package:travel_seluna_app/data/repositories/image_part.dart';
 import 'package:travel_seluna_app/core/network/api_envelope.dart';
 import 'package:travel_seluna_app/data/models/event_model.dart';
 import 'package:travel_seluna_app/data/models/user_models.dart';
@@ -141,11 +142,10 @@ class EventRepository extends BaseRepository {
     }
 
     if (coverImage != null) {
-      final fileName = coverImage.path.split('/').last.split('\\').last;
       formData.files.add(
         MapEntry(
           'image',
-          await MultipartFile.fromFile(coverImage.path, filename: fileName),
+          await imagePart(File(coverImage.path)),
         ),
       );
     }
@@ -213,11 +213,10 @@ class EventRepository extends BaseRepository {
     }
 
     if (coverImage != null) {
-      final fileName = coverImage.path.split('/').last.split('\\').last;
       formData.files.add(
         MapEntry(
           'image',
-          await MultipartFile.fromFile(coverImage.path, filename: fileName),
+          await imagePart(File(coverImage.path)),
         ),
       );
     }

@@ -20,6 +20,7 @@ abstract final class ApiEndpoint {
 
   // ─── USER & PROFILE ───────────────────────────
   static const String profile = '/user/profile';
+  static const String profileGallery = '/user/profile/gallery';
   static const String deleteAccount = '/user/profile';
   static const String notificationSettings = '/user/notification-settings';
   static const String friends = '/user/friends';

@@ -34,12 +34,14 @@ class VerifyEmailData {
   final String id;
   final String email;
   final String? accessToken;
+  final String? refreshToken;
   final bool? isOnboardingCompleted;
 
   VerifyEmailData({
     required this.id,
     required this.email,
     this.accessToken,
+    this.refreshToken,
     this.isOnboardingCompleted,
   });
 
@@ -47,6 +49,7 @@ class VerifyEmailData {
         id: (j['_id'] ?? j['id'] ?? '') as String,
         email: j['email'] as String? ?? '',
         accessToken: j['accessToken'] as String?,
+        refreshToken: j['refreshToken'] as String?,
         isOnboardingCompleted: j['is_onboarding_completed'] as bool?,
       );
 
