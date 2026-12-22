@@ -145,7 +145,16 @@ class ProfileController extends BaseController {
 
   // --- Edit Profile Logic ---
 
+  /// After the identity check the date of birth comes from the ID document,
+  /// and the server ignores any change to it.
+  bool get isDobLocked =>
+      rxProfile.value?.identityVerified ??
+      rxUser.value?.identityVerified ??
+      false;
+
   Future<void> pickDate(BuildContext context) async {
+    if (isDobLocked) return;
+
     final picked = await showDatePicker(
       context: context,
       initialDate: DateTime(1996, 10, 14),
@@ -224,7 +233,7 @@ class ProfileController extends BaseController {
             },
       };
 
-      if (dob.value.isNotEmpty) {
+      if (dob.value.isNotEmpty && !isDobLocked) {
         data['date_of_birth'] = dob.value;
       }
 

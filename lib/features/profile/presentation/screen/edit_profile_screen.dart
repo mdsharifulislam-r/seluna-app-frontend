@@ -63,21 +63,50 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       // Date of birth
                       _buildLabel(context, 'Date of birth'),
                       SizedBox(height: 8.h),
-                      GestureDetector(
-                        onTap: () => controller.pickDate(context),
-                        child: AbsorbPointer(
-                          child: CommonTextField(
-                            hint: 'Select date of birth',
-                            controller: controller.dobController,
-                            readOnly: true,
-                            borderRadius: 12.0,
-                            fillColor: context.appColors.white.withValues(alpha: 0.04),
-                            borderColor: context.appColors.white.withValues(alpha: 0.08),
-                            focusBorderColor: context.appColors.buttonGradientStart,
-                            textStyle: TextStyle(color: context.appColors.white, fontSize: 14.sp),
-                          ),
-                        ),
-                      ),
+                      Obx(() {
+                        final locked = controller.isDobLocked;
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            GestureDetector(
+                              onTap: locked
+                                  ? null
+                                  : () => controller.pickDate(context),
+                              child: AbsorbPointer(
+                                child: CommonTextField(
+                                  hint: 'Select date of birth',
+                                  controller: controller.dobController,
+                                  readOnly: true,
+                                  suffixIcon:
+                                      locked ? Icons.lock_outline_rounded : null,
+                                  borderRadius: 12.0,
+                                  fillColor: locked
+                                      ? context.appColors.surface3
+                                      : context.appColors.white.withValues(alpha: 0.04),
+                                  borderColor: context.appColors.white.withValues(alpha: 0.08),
+                                  focusBorderColor: context.appColors.buttonGradientStart,
+                                  textStyle: TextStyle(
+                                    color: locked
+                                        ? context.appColors.textSecondary
+                                        : context.appColors.white,
+                                    fontSize: 14.sp,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (locked) ...[
+                              SizedBox(height: 6.h),
+                              CommonText(
+                                'Set by your identity verification and cannot be changed.',
+                                color: context.appColors.textSecondary,
+                                fontSize: 12,
+                                textAlign: TextAlign.start,
+                                maxLines: 2,
+                              ),
+                            ],
+                          ],
+                        );
+                      }),
                       SizedBox(height: 20.h),
 
                       // Current city
