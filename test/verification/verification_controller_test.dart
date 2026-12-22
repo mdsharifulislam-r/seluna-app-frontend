@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/core/network/api_envelope.dart';
@@ -16,9 +17,13 @@ class _MockVerificationRepo extends VerificationRepository {
   );
   ApiException? sessionError;
   ApiException? reviewError;
+  int statusCalls = 0;
 
   @override
-  Future<VerificationStatusModel> getStatus() async => statusResult;
+  Future<VerificationStatusModel> getStatus() async {
+    statusCalls++;
+    return statusResult;
+  }
 
   @override
   Future<VerificationSessionModel> createSession({String? returnUrl}) async {
@@ -46,6 +51,28 @@ void main() {
   });
 
   group('VerificationController error and state handling', () {
+    test('checks once on return from Veriff, not when the browser opens', () async {
+      final repo = _MockVerificationRepo();
+      final ctrl = VerificationController(
+        repository: repo,
+        autoLoad: false,
+        launchBrowser: (_) async => true,
+      );
+
+      await ctrl.startVerification();
+      expect(repo.statusCalls, 0);
+
+      // A permission dialog resumes without pausing and must not count.
+      ctrl.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      expect(repo.statusCalls, 0);
+
+      ctrl.didChangeAppLifecycleState(AppLifecycleState.paused);
+      ctrl.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      ctrl.didChangeAppLifecycleState(AppLifecycleState.paused);
+      ctrl.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      expect(repo.statusCalls, 1);
+    });
+
     test('409 IDENTITY_ALREADY_VERIFIED refreshes status and sets verified', () async {
       final repo = _MockVerificationRepo()
         ..sessionError = ApiException(

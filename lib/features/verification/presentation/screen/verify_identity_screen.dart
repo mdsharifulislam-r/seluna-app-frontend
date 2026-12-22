@@ -106,7 +106,6 @@ class VerifyIdentityScreen extends StatelessWidget {
     final model = ctrl.status.value;
     final isApproved =
         ctrl.isVerifiedSuccess.value || (model?.isApproved ?? false);
-    final isPolling = ctrl.isPolling.value;
     final isStarting = ctrl.isStartingSession.value;
     final isChecking = ctrl.isCheckingStatus.value;
     final isRequestingReview = ctrl.isRequestingReview.value;
@@ -123,7 +122,6 @@ class VerifyIdentityScreen extends StatelessWidget {
     final ui = _resolveStateUi(
       statusKey: statusKey,
       declineReason: declineReason,
-      isPolling: isPolling,
       canRequestManualReview: canRequestManualReview,
       colors: colors,
     );
@@ -207,32 +205,6 @@ class VerifyIdentityScreen extends StatelessWidget {
             ),
           ),
 
-          if (isPolling) ...[
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(
-                  width: 14,
-                  height: 14,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: colors.warning,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  'Checking your verification…',
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: colors.warning,
-                  ),
-                ),
-              ],
-            ),
-          ],
-
           if (inlineError.isNotEmpty) ...[
             const SizedBox(height: 14),
             Container(
@@ -311,7 +283,6 @@ class VerifyIdentityScreen extends StatelessWidget {
   _VerifyUiConfig _resolveStateUi({
     required String statusKey,
     required String? declineReason,
-    required bool isPolling,
     required bool canRequestManualReview,
     required ThemeColor colors,
   }) {
@@ -331,8 +302,8 @@ class VerifyIdentityScreen extends StatelessWidget {
           pillColor: colors.warning,
           primaryLabel: 'Continue verification',
           primaryAction: _PrimaryAction.startSession,
-          secondaryLabel: isPolling ? null : 'Check status',
-          secondaryAction: isPolling ? null : _SecondaryAction.checkStatus,
+          secondaryLabel: 'Check status',
+          secondaryAction: _SecondaryAction.checkStatus,
         );
       case 'review':
       case 'manual_review_requested':
