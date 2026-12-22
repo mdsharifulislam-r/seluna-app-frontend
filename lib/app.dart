@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/loading/global_loader.dart';
 import 'package:travel_seluna_app/core/bindings/dependency_injection.dart';
 import 'package:travel_seluna_app/core/config/app_config.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
@@ -36,7 +37,7 @@ class StarterApp extends StatelessWidget {
             builder: (context, child) => MediaQuery.withClampedTextScaling(
               minScaleFactor: 0.9,
               maxScaleFactor: 1.1,
-              child: child!,
+              child: GlobalLoader(child: child!),
             ),
             initialBinding: DependencyInjection(),
             initialRoute: AppRoutes.splash,

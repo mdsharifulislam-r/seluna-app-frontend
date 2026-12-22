@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:travel_seluna_app/core/network/api_activity.dart';
 import 'package:travel_seluna_app/core/config/app_config.dart';
 import 'package:travel_seluna_app/core/network/api_envelope.dart';
 import 'package:travel_seluna_app/utils/constants/api_constants.dart';
@@ -67,6 +68,7 @@ class ApiClient {
         options: options,
         cancelToken: cancelToken,
       ),
+      quiet: ApiActivity.isQuiet('GET', path, queryParameters),
     );
   }
 
@@ -85,6 +87,7 @@ class ApiClient {
         options: options,
         cancelToken: cancelToken,
       ),
+      quiet: ApiActivity.isQuiet('POST', path, queryParameters),
     );
   }
 
@@ -103,6 +106,7 @@ class ApiClient {
         options: options,
         cancelToken: cancelToken,
       ),
+      quiet: ApiActivity.isQuiet('PUT', path, queryParameters),
     );
   }
 
@@ -121,6 +125,7 @@ class ApiClient {
         options: options,
         cancelToken: cancelToken,
       ),
+      quiet: ApiActivity.isQuiet('PATCH', path, queryParameters),
     );
   }
 
@@ -139,6 +144,7 @@ class ApiClient {
         options: options,
         cancelToken: cancelToken,
       ),
+      quiet: ApiActivity.isQuiet('DELETE', path, queryParameters),
     );
   }
 
@@ -163,6 +169,7 @@ class ApiClient {
         cancelToken: cancelToken,
         onSendProgress: onSendProgress,
       ),
+      quiet: ApiActivity.isQuiet('POST', path, queryParameters),
     );
   }
 
@@ -189,9 +196,12 @@ class ApiClient {
   // ─── Error Handling ────────────────────────────
 
   /// Wraps every request — catches Dio errors and maps them to typed exceptions.
-  Future<Response<T>> _request<T>(Future<Response<T>> Function() call) async {
+  Future<Response<T>> _request<T>(
+    Future<Response<T>> Function() call, {
+    bool quiet = false,
+  }) async {
     try {
-      return await call();
+      return await (quiet ? call() : ApiActivity.track(call));
     } on DioException catch (e) {
       if (e.error is ApiException) {
         throw e.error as ApiException;
