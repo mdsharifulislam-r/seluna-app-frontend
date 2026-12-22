@@ -8,6 +8,7 @@ import 'package:travel_seluna_app/component/layout/common_text.dart';
 import 'package:travel_seluna_app/component/layout/main_background.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/features/profile/presentation/controller/profile_controller.dart';
+import 'package:travel_seluna_app/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -28,62 +29,8 @@ class ProfileScreen extends StatelessWidget {
             children: [
               SizedBox(height: 20.h),
 
-              // Compact Identity Verification Card (for unverified users)
-              Obx(() {
-                final p = controller.rxProfile.value;
-                final isVerified = p != null && p.identityVerified && p.ageVerified;
-                if (p == null || isVerified) {
-                  return const SizedBox.shrink();
-                }
-                return Padding(
-                  padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 16.h),
-                  child: _buildVerificationCard(context, p.verificationStatus),
-                );
-              }),
-
-              // Large Circular Avatar with Checkmark
-              Center(
-                child: Stack(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(4.r),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: context.appColors.buttonGradientStart
-                              .withValues(alpha: 0.3),
-                          width: 2.r,
-                        ),
-                      ),
-                      child: ClipOval(
-                        child: Obx(() {
-                          final url = controller.avatarUrl;
-                          Widget placeholder() => Container(
-                                width: 90.r,
-                                height: 90.r,
-                                color: context.appColors.white.withValues(
-                                  alpha: 0.1,
-                                ),
-                                child: Icon(
-                                  Icons.person,
-                                  color: context.appColors.textSecondary,
-                                  size: 40.r,
-                                ),
-                              );
-                          if (url == null || url.isEmpty) return placeholder();
-                          return Image.network(
-                            url,
-                            width: 90.r,
-                            height: 90.r,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => placeholder(),
-                          );
-                        }),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              // Profile photo with camera button (view or upload)
+              Center(child: ProfileAvatar(controller: controller)),
               SizedBox(height: 16.h),
 
               // Profile Name & Age Row
@@ -256,19 +203,6 @@ class ProfileScreen extends StatelessWidget {
               ),
               SizedBox(height: 20.h),
 
-              // Compact Identity Verification Card (for unverified users)
-              Obx(() {
-                final p = controller.rxProfile.value;
-                final isVerified = p != null && p.identityVerified && p.ageVerified;
-                if (p == null || isVerified) {
-                  return const SizedBox.shrink();
-                }
-                return Padding(
-                  padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 16.h),
-                  child: _buildVerificationCard(context, p.verificationStatus),
-                );
-              }),
-
               // SETTINGS SECTION
               _buildSectionHeader(context, 'SETTINGS'),
               Padding(
@@ -317,19 +251,6 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 20.h),
-
-              // Compact Identity Verification Card (for unverified users)
-              Obx(() {
-                final p = controller.rxProfile.value;
-                final isVerified = p != null && p.identityVerified && p.ageVerified;
-                if (p == null || isVerified) {
-                  return const SizedBox.shrink();
-                }
-                return Padding(
-                  padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 16.h),
-                  child: _buildVerificationCard(context, p.verificationStatus),
-                );
-              }),
 
               // Help & Support, Log out, Delete Account list
               Padding(

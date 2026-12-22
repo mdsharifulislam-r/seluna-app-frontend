@@ -1,9 +1,11 @@
 import 'dart:io';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
 import 'package:travel_seluna_app/component/pickers/common_country_picker.dart';
 import 'package:travel_seluna_app/component/pickers/common_image_picker.dart';
+import 'package:travel_seluna_app/core/network/api_envelope.dart';
 import 'package:travel_seluna_app/core/network/token_manager.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/data/models/user_model.dart';
@@ -38,6 +40,12 @@ class ProfileController extends BaseController {
 
   // Photos list reactive state
   final RxList<String> photos = <String>[].obs;
+
+  /// What the server holds, to tell whether there is anything to save.
+  List<String> _savedPhotos = <String>[];
+
+  final RxBool isUploadingAvatar = false.obs;
+  final RxBool isSavingPhotos = false.obs;
 
   /// Display photo: the real profile photo, or null when the user has none.
   String? get avatarUrl =>
@@ -87,6 +95,7 @@ class ProfileController extends BaseController {
     final savedPhotos = _storage.getString('profile_photos');
     if (savedPhotos != null && savedPhotos.isNotEmpty) {
       photos.assignAll(savedPhotos.split(','));
+      _savedPhotos = photos.toList();
     } else {
       photos.clear();
     }
@@ -128,9 +137,7 @@ class ProfileController extends BaseController {
         dob.value = '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
         dobController.text = dob.value;
       }
-      if (profile.gallery.isNotEmpty) {
-        photos.assignAll(profile.resolvedGalleryUrls);
-      }
+      await _applyGallery(profile);
     } catch (e) {
       debugPrint('Failed to fetch remote profile: $e');
     }
@@ -264,38 +271,103 @@ class ProfileController extends BaseController {
     }
   }
 
+  /// Shows the server's photos and keeps a copy in shared preferences.
+  Future<void> _applyGallery(UserProfile profile) async {
+    _savedPhotos = profile.resolvedGalleryUrls;
+    photos.assignAll(_savedPhotos);
+    await _storage.setString('profile_photos', _savedPhotos.join(','));
+  }
+
+  /// PATCH /user/profile resets privacy switches that are left out of
+  /// "data", so the current values are always sent with an upload.
+  Map<String, dynamic> _privacyData() => <String, dynamic>{
+        'location_visibility':
+            rxProfile.value?.locationVisibility ?? 'Show exact city',
+        'show_my_age': rxProfile.value?.showMyAge ?? true,
+        'show_up_coming_trips': rxProfile.value?.showUpcomingTrips ?? true,
+        'allow_match_suggestions':
+            rxProfile.value?.allowMatchSuggestions ?? true,
+        'allow_all_events_invitations':
+            rxProfile.value?.allowAllEventsInvitations ?? true,
+      };
+
+  String _reason(Object error) => error is ApiException
+      ? error.toString()
+      : 'Please check your connection and try again.';
+
+  Future<void> uploadAvatar(String path) async {
+    if (isUploadingAvatar.value) return;
+    isUploadingAvatar.value = true;
+    try {
+      final res = await _profileRepository.updateProfile(
+        avatar: File(path),
+        data: _privacyData(),
+      );
+      rxProfile.value = res;
+      final user = (rxUser.value ?? UserModel()).copyWith(
+        profileImage: res.resolvedImageUrl,
+      );
+      rxUser.value = user;
+      await _storage.saveUser(user);
+      CommonSnackbar.showSuccess(
+        title: "Profile photo",
+        message: "Your photo has been updated.",
+      );
+    } catch (e) {
+      CommonSnackbar.showError(title: "Upload failed", message: _reason(e));
+    } finally {
+      isUploadingAvatar.value = false;
+    }
+  }
+
   Future<void> savePhotos() async {
-    _storage.setString('profile_photos', photos.join(','));
-
-    // Upload local file paths if any
-    final localFiles = photos
-        .where((p) => !p.startsWith('http'))
-        .map((p) => File(p))
-        .toList();
-
-    if (localFiles.isNotEmpty) {
-      setLoading(true);
-      try {
-        final res = await _profileRepository.updateProfile(
-          gallery: localFiles,
-          data: {
-            'location_visibility':
-                rxProfile.value?.locationVisibility ?? 'Show exact city',
-          },
-        );
-        rxProfile.value = res;
-      } catch (e) {
-        debugPrint('Failed to upload gallery photos: $e');
-      } finally {
-        setLoading(false);
-      }
+    if (isSavingPhotos.value) return;
+    if (photos.join(',') == _savedPhotos.join(',')) {
+      Get.back<void>();
+      return;
+    }
+    if (photos.length < 2) {
+      CommonSnackbar.showError(
+        title: "Photos required",
+        message: "Please keep at least 2 photos.",
+      );
+      return;
     }
 
-    Get.back<void>();
-    CommonSnackbar.showSuccess(
-      title: "Success",
-      message: "Photos saved successfully.",
-    );
+    isSavingPhotos.value = true;
+    try {
+      // The server replaces the whole gallery on upload, so photos that are
+      // already there have to be sent again with the new ones.
+      final files = <File>[];
+      final stamp = DateTime.now().millisecondsSinceEpoch;
+      for (var i = 0; i < photos.length; i++) {
+        final path = photos[i];
+        if (!path.startsWith('http')) {
+          files.add(File(path));
+          continue;
+        }
+        final ext = path.toLowerCase().endsWith('.png') ? 'png' : 'jpg';
+        final target = '${Directory.systemTemp.path}/gallery_${stamp}_$i.$ext';
+        await Dio().download(path, target);
+        files.add(File(target));
+      }
+
+      final res = await _profileRepository.updateProfile(
+        gallery: files,
+        data: _privacyData(),
+      );
+      rxProfile.value = res;
+      await _applyGallery(res);
+      Get.back<void>();
+      CommonSnackbar.showSuccess(
+        title: "Success",
+        message: "Photos saved successfully.",
+      );
+    } catch (e) {
+      CommonSnackbar.showError(title: "Photos not saved", message: _reason(e));
+    } finally {
+      isSavingPhotos.value = false;
+    }
   }
 
   // --- Auth Logic ---

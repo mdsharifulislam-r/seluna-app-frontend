@@ -69,21 +69,26 @@ class EditPhotosScreen extends StatelessWidget {
                       SizedBox(height: 20.h),
 
                       // Guidelines Subtext
-                      CommonText(
-                        AppString.dragToReorderSubtext,
-                        color: context.appColors.textSecondary,
-                        fontSize: 11,
-                        height: 1.4,
+                      Obx(
+                        () => CommonText(
+                          '${controller.photos.length}/6 photos · minimum 2 required',
+                          color: context.appColors.textSecondary,
+                          fontSize: 11,
+                          height: 1.4,
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
 
-              CommonButton(
-                buttonWidth: double.maxFinite,
-                titleText: AppString.savePhotos,
-                onTap: controller.savePhotos,
+              Obx(
+                () => CommonButton(
+                  buttonWidth: double.maxFinite,
+                  titleText: AppString.savePhotos,
+                  isLoading: controller.isSavingPhotos.value,
+                  onTap: controller.savePhotos,
+                ),
               ),
 
               20.height,
@@ -149,7 +154,7 @@ class EditPhotosScreen extends StatelessWidget {
               ),
               child: Icon(
                 Icons.close_rounded,
-                color: context.appColors.white,
+                color: context.appColors.onImage,
                 size: 14.r,
               ),
             ),
@@ -167,7 +172,7 @@ class EditPhotosScreen extends StatelessWidget {
       onTap: () => controller.addPhoto(context),
       child: CustomPaint(
         painter: DashedBorderPainter(
-          color: context.appColors.white.withValues(alpha: 0.15),
+          color: context.appColors.borderStrong,
           radius: 12.r,
           strokeWidth: 1.2.w,
         ),

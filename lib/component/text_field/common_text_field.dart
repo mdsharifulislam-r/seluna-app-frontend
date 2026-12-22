@@ -285,7 +285,7 @@ class _CommonTextFieldState extends State<CommonTextField> {
         ),
         hintText: widget.hint,
         hintStyle: (widget.hintStyle ?? theme.textTheme.bodyMedium)?.copyWith(
-          color: context.appColors.text,
+          color: context.appColors.textSubtle,
           fontSize:
               (widget.hintStyle?.fontSize ??
                       theme.textTheme.bodyMedium?.fontSize ??

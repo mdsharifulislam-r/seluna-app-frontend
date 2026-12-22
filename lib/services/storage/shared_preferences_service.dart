@@ -69,7 +69,14 @@ class SharedPreferencesService {
     return getModel<UserModel>(StorageKeys.user, UserModel.fromJson);
   }
 
-  Future<bool> clearUser() {
+  Future<bool> clearUser() async {
+    // Also drop the cached profile and settings of the account signing out.
+    final cached = _preferences.getKeys().where(
+          (k) => k.startsWith('profile_') || k.startsWith('notif_settings_'),
+        );
+    for (final key in cached.toList()) {
+      await remove(key);
+    }
     return remove(StorageKeys.user);
   }
 

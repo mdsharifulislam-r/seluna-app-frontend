@@ -490,6 +490,7 @@ class AuthController extends BaseController {
   }
 
   Future<void> changePassword() async {
+    if (isLoading.value) return;
     final isValid = changePasswordFormKey.currentState?.validate() ?? false;
     if (!isValid) return;
 
@@ -510,17 +511,17 @@ class AuthController extends BaseController {
           confirmPassword: confirmNewPasswordTEController.text,
         );
 
-        CommonSnackbar.showSuccess(
-          title: "Success",
-          message: "Password changed successfully",
-        );
-
-        // Clear fields
         currentPasswordTEController.clear();
         newPasswordTEController.clear();
         confirmNewPasswordTEController.clear();
 
-        Get.back();
+        // Leave the screen first: Get.back() with a message already showing
+        // only closes the message.
+        Get.back<void>();
+        CommonSnackbar.showSuccess(
+          title: "Success",
+          message: "Password changed successfully",
+        );
       });
     } on ApiException catch (error) {
       CommonSnackbar.showError(

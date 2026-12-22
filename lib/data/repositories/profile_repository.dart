@@ -31,24 +31,12 @@ class ProfileRepository extends BaseRepository {
     }
 
     if (avatar != null) {
-      final fileName = avatar.path.split('/').last.split('\\').last;
-      formData.files.add(
-        MapEntry(
-          'image',
-          await MultipartFile.fromFile(avatar.path, filename: fileName),
-        ),
-      );
+      formData.files.add(MapEntry('image', await _imagePart(avatar)));
     }
 
     if (gallery != null && gallery.isNotEmpty) {
       for (final file in gallery) {
-        final fileName = file.path.split('/').last.split('\\').last;
-        formData.files.add(
-          MapEntry(
-            'gallery',
-            await MultipartFile.fromFile(file.path, filename: fileName),
-          ),
-        );
+        formData.files.add(MapEntry('gallery', await _imagePart(file)));
       }
     }
 
@@ -63,6 +51,18 @@ class ProfileRepository extends BaseRepository {
       return UserProfile.fromJson(resData);
     }
     return getProfile();
+  }
+
+  /// The server only accepts jpeg/png for photos, so say which one it is
+  /// instead of sending a generic binary type.
+  Future<MultipartFile> _imagePart(File file) {
+    final name = file.path.split('/').last.split('\\').last;
+    final isPng = name.toLowerCase().endsWith('.png');
+    return MultipartFile.fromFile(
+      file.path,
+      filename: name,
+      contentType: DioMediaType('image', isPng ? 'png' : 'jpeg'),
+    );
   }
 
   /// Fetch public profile details of another user: GET /user/details/:id

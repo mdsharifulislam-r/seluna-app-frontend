@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
+import 'package:travel_seluna_app/core/network/api_envelope.dart';
 import 'package:travel_seluna_app/data/repositories/profile_repository.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
@@ -16,118 +18,105 @@ class NotificationSettingsController extends BaseController {
   final RxBool offersUpdates = true.obs;
   final RxBool emailNotifications = true.obs;
 
+  /// Last values the server is known to hold.
+  late List<bool> _confirmed;
+  bool _saving = false;
+
+  Map<String, RxBool> get _values => {
+        'notif_settings_all': allNotifications,
+        'notif_settings_matches': matches,
+        'notif_settings_messages': messages,
+        'notif_settings_events': events,
+        'notif_settings_offers': offersUpdates,
+        'notif_settings_email': emailNotifications,
+      };
+
+  List<bool> get _current => _values.values.map((v) => v.value).toList();
+
   @override
   void onInit() {
     super.onInit();
-    _loadSettings();
+    _values.forEach((key, v) => v.value = _storage.getBool(key) ?? true);
+    _confirmed = _current;
     _fetchRemoteSettings();
   }
 
-  void _loadSettings() {
-    allNotifications.value = _storage.getBool('notif_settings_all') ?? true;
-    matches.value = _storage.getBool('notif_settings_matches') ?? true;
-    messages.value = _storage.getBool('notif_settings_messages') ?? true;
-    events.value = _storage.getBool('notif_settings_events') ?? true;
-    offersUpdates.value = _storage.getBool('notif_settings_offers') ?? true;
-    emailNotifications.value = _storage.getBool('notif_settings_email') ?? true;
+  void _apply(List<bool> values) {
+    var i = 0;
+    _values.forEach((key, v) {
+      v.value = values[i++];
+      _storage.setBool(key, v.value);
+    });
   }
 
   Future<void> _fetchRemoteSettings() async {
     try {
-      final profile = await _profileRepository.getProfile();
-      final ns = profile.notificationSettings;
-      allNotifications.value = ns.all;
-      matches.value = ns.matches;
-      messages.value = ns.messages;
-      events.value = ns.events;
-      offersUpdates.value = ns.offerAndUpdates;
-      emailNotifications.value = ns.emailNotifications;
-
-      _storage.setBool('notif_settings_all', ns.all);
-      _storage.setBool('notif_settings_matches', ns.matches);
-      _storage.setBool('notif_settings_messages', ns.messages);
-      _storage.setBool('notif_settings_events', ns.events);
-      _storage.setBool('notif_settings_offers', ns.offerAndUpdates);
-      _storage.setBool('notif_settings_email', ns.emailNotifications);
+      final ns = (await _profileRepository.getProfile()).notificationSettings;
+      // Do not overwrite a switch the user is changing right now.
+      if (_saving) return;
+      _apply([
+        ns.all,
+        ns.matches,
+        ns.messages,
+        ns.events,
+        ns.offerAndUpdates,
+        ns.emailNotifications,
+      ]);
+      _confirmed = _current;
     } catch (e) {
       debugPrint('Failed to fetch remote notification settings: $e');
     }
   }
 
-  Future<void> _syncRemoteSettings() async {
+  Future<void> _save() async {
+    if (_saving) return; // the running loop picks up the newer values
+    _saving = true;
     try {
-      await _profileRepository.updateNotificationSettings({
-        'all_notifications': allNotifications.value,
-        'matches': matches.value,
-        'messages': messages.value,
-        'events': events.value,
-        'offer_and_updates': offersUpdates.value,
-        'email_notifications': emailNotifications.value,
-      });
+      var sent = <bool>[];
+      do {
+        sent = _current;
+        await _profileRepository.updateNotificationSettings({
+          'all_notifications': sent[0],
+          'matches': sent[1],
+          'messages': sent[2],
+          'events': sent[3],
+          'offer_and_updates': sent[4],
+          'email_notifications': sent[5],
+        });
+        _confirmed = sent;
+      } while (sent.join() != _current.join());
     } catch (e) {
-      debugPrint('Failed to sync notification settings remotely: $e');
+      // Show what is really saved instead of pretending it worked.
+      _apply(_confirmed);
+      CommonSnackbar.showError(
+        title: 'Setting not saved',
+        message: e is ApiException
+            ? e.toString()
+            : 'Please check your connection and try again.',
+      );
+    } finally {
+      _saving = false;
     }
+  }
+
+  void _set(RxBool target, bool val) {
+    target.value = val;
+    if (target != emailNotifications) {
+      allNotifications.value =
+          matches.value || messages.value || events.value || offersUpdates.value;
+    }
+    _apply(_current);
+    _save();
   }
 
   void toggleAllNotifications(bool val) {
-    allNotifications.value = val;
-    _storage.setBool('notif_settings_all', val);
-
-    matches.value = val;
-    messages.value = val;
-    events.value = val;
-    offersUpdates.value = val;
-
-    _storage.setBool('notif_settings_matches', val);
-    _storage.setBool('notif_settings_messages', val);
-    _storage.setBool('notif_settings_events', val);
-    _storage.setBool('notif_settings_offers', val);
-
-    _syncRemoteSettings();
+    _apply([val, val, val, val, val, emailNotifications.value]);
+    _save();
   }
 
-  void toggleMatches(bool val) {
-    matches.value = val;
-    _storage.setBool('notif_settings_matches', val);
-    _checkAllNotificationsState();
-    _syncRemoteSettings();
-  }
-
-  void toggleMessages(bool val) {
-    messages.value = val;
-    _storage.setBool('notif_settings_messages', val);
-    _checkAllNotificationsState();
-    _syncRemoteSettings();
-  }
-
-  void toggleEvents(bool val) {
-    events.value = val;
-    _storage.setBool('notif_settings_events', val);
-    _checkAllNotificationsState();
-    _syncRemoteSettings();
-  }
-
-  void toggleOffersUpdates(bool val) {
-    offersUpdates.value = val;
-    _storage.setBool('notif_settings_offers', val);
-    _checkAllNotificationsState();
-    _syncRemoteSettings();
-  }
-
-  void toggleEmailNotifications(bool val) {
-    emailNotifications.value = val;
-    _storage.setBool('notif_settings_email', val);
-    _syncRemoteSettings();
-  }
-
-  void _checkAllNotificationsState() {
-    final anyEnabled = matches.value ||
-        messages.value ||
-        events.value ||
-        offersUpdates.value;
-    if (anyEnabled != allNotifications.value) {
-      allNotifications.value = anyEnabled;
-      _storage.setBool('notif_settings_all', anyEnabled);
-    }
-  }
+  void toggleMatches(bool val) => _set(matches, val);
+  void toggleMessages(bool val) => _set(messages, val);
+  void toggleEvents(bool val) => _set(events, val);
+  void toggleOffersUpdates(bool val) => _set(offersUpdates, val);
+  void toggleEmailNotifications(bool val) => _set(emailNotifications, val);
 }

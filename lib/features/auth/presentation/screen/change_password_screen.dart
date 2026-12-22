@@ -22,21 +22,29 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final controller = Get.find<AuthController>();
 
   @override
+  void initState() {
+    super.initState();
+    // The controller lives for the whole app, so start with empty fields.
+    controller.currentPasswordTEController.clear();
+    controller.newPasswordTEController.clear();
+    controller.confirmNewPasswordTEController.clear();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: MainBackground(
         showAppBar: true,
         showBack: true,
-        child: Padding(
+        title: AppString.changePassword,
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Form(
             key: controller.changePasswordFormKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                120.height,
-
-
+                24.height,
                 CommonText(AppString.currentPassword),
                 10.height,
 
@@ -59,7 +67,14 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   hint: "Enter New Password",
                   controller: controller.newPasswordTEController,
                   obscureText: true,
-                  validator: Validators.password,
+                  validator: (value) {
+                    final error = Validators.password(value);
+                    if (error != null) return error;
+                    if (value == controller.currentPasswordTEController.text) {
+                      return 'Choose a password different from the current one';
+                    }
+                    return null;
+                  },
                 ),
                 14.height,
 
@@ -92,7 +107,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     onTap: () {
                       controller.changePassword();
                     },
-                    titleText: 'Change Password',
+                    titleText: AppString.changePassword,
                   ),
                 ),
               ],
