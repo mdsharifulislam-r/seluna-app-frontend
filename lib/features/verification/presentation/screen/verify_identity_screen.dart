@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -72,15 +71,15 @@ class VerifyIdentityScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Debug builds only: lets you look around the app without Veriff.
-                    if (kDebugMode)
+                    // For testing: look around the app without Veriff.
+                    if (ApiInterceptor.skipEnabled)
                       TextButton(
                         onPressed: () {
-                          ApiInterceptor.debugBypassIdentityGate = true;
+                          ApiInterceptor.bypassIdentityGate = true;
                           Get.offAllNamed<dynamic>(AppRoutes.mainBottomNavScreen);
                         },
                         child: Text(
-                          'Skip (debug only)',
+                          'Skip (test purpose)',
                           style: GoogleFonts.poppins(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
