@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:travel_seluna_app/component/image/common_image.dart';
 import 'package:travel_seluna_app/core/config/app_config.dart';
 import 'package:travel_seluna_app/features/splash/presentation/controller/splash_controller.dart';
 import 'package:travel_seluna_app/utils/constants/app_images.dart';
@@ -10,6 +9,10 @@ import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 class SplashScreen extends GetView<SplashController> {
   const SplashScreen({super.key});
 
+  /// Matches the paper colour of the splash illustration. The native launch
+  /// screens (Android colors.xml, iOS LaunchScreen) use the same value.
+  static const Color _background = Color(0xFFF8EEE7);
+
   @override
   Widget build(BuildContext context) {
 
@@ -17,20 +20,26 @@ class SplashScreen extends GetView<SplashController> {
 
 
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AppImages.splashBackground),
-            fit: BoxFit.cover,
-          ),
-        ),
+      backgroundColor: _background,
+      body: SizedBox.expand(
         child: SafeArea(
           child: Stack(
             children: [
               Center(
-                child: CommonImage(src: AppImages.appLogo, width: 120.w),
+                // Fade the picture's edges so no square outline shows.
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (rect) => const RadialGradient(
+                    colors: [Colors.black, Colors.transparent],
+                    stops: [0.93, 1.0],
+                  ).createShader(rect),
+                  child: Image.asset(
+                    AppImages.splashIllustration,
+                    width: 1.sw,
+                    height: 1.sw,
+                    fit: BoxFit.contain,
+                  ),
+                ),
               ),
               Positioned(
                 bottom: 150.h,

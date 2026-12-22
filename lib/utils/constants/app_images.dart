@@ -6,6 +6,8 @@ abstract final class AppImages {
 
   static const String placeholder = '$_path/placeholder.png';
   static const String splashBackground="assets/images/splash_background.jpg";
+  static const String splashIllustration =
+      'assets/images/splash_illustration.webp';
   static const String appLogo="assets/images/app_logo.png";
   static const String firstOnboardingImage="assets/images/first_onboarding_image.jpg";
   static const String secondOnboardingImage="assets/images/second_onboarding_image.jpg";
