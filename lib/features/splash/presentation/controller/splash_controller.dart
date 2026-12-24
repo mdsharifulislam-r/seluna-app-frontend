@@ -4,6 +4,7 @@ import 'package:travel_seluna_app/data/models/user_model.dart';
 import 'package:travel_seluna_app/utils/app_log/app_log.dart';
 import 'package:travel_seluna_app/utils/constants/storage_keys.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
+import 'package:travel_seluna_app/services/location/location_service.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/shared/controllers/base_controller.dart';
 
@@ -15,7 +16,14 @@ class SplashController extends BaseController {
   }
 
   Future<void> _bootstrap() async {
-    await Future<void>.delayed(const Duration(seconds: 3));
+    // Ask for location as the app opens; the splash waits for the answer.
+    final location = Get.isRegistered<LocationService>()
+        ? Get.find<LocationService>()
+        : LocationService();
+    await Future.wait<void>([
+      Future<void>.delayed(const Duration(seconds: 3)),
+      location.askOnLaunch(),
+    ]);
     final storage = Get.isRegistered<SharedPreferencesService>()
         ? Get.find<SharedPreferencesService>()
         : SharedPreferencesService.instance;

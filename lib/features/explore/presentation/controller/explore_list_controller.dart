@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/dialogs/common_snackbar.dart';
+import 'package:travel_seluna_app/core/network/api_envelope.dart';
+import 'package:travel_seluna_app/services/location/location_service.dart';
 import 'package:travel_seluna_app/features/saved/presentation/controller/saved_controller.dart';
 import 'package:travel_seluna_app/data/models/place_model.dart';
 import 'package:travel_seluna_app/data/models/place_models.dart';
@@ -11,6 +13,16 @@ enum ExploreFilter { nearest, topRated }
 class ExploreListController extends BaseController {
   final RxBool loadFailed = false.obs;
   final PlaceRepository _placeRepository = Get.find<PlaceRepository>();
+  final LocationService _location = Get.find<LocationService>();
+
+  /// Set when the phone's position could not be read.
+  final Rxn<LocationIssue> locationIssue = Rxn<LocationIssue>();
+
+  /// The server refuses places until the identity check has passed.
+  final RxBool identityRequired = false.obs;
+
+  /// Only the newest load may change the screen.
+  int _loadId = 0;
 
   final RxList<PlaceModel> places = <PlaceModel>[].obs;
   final Rx<ExploreFilter> currentFilter = ExploreFilter.nearest.obs;
@@ -22,6 +34,7 @@ class ExploreListController extends BaseController {
   final RxString selectedRating = 'Any'.obs;
 
   void initCategory(String cat) {
+    places.clear();
     category.value = cat;
     loadPlaces();
   }
@@ -76,28 +89,54 @@ class ExploreListController extends BaseController {
     );
   }
 
-  Future<void> loadPlaces() async {
+  /// Every load reads the current position again, so the results follow the
+  /// user around.
+  Future<void> loadPlaces({bool askPermission = true}) async {
+    final id = ++_loadId;
     loadFailed.value = false;
+    identityRequired.value = false;
+    locationIssue.value = null;
+    setLoading(true);
     try {
-      await runWithLoading(() async {
-        final type = _mapCategoryToType(category.value);
-        final sortVal = currentFilter.value == ExploreFilter.topRated ? 'top_rated' : 'nearest';
+      final position = await _location.current(askPermission: askPermission);
+      if (id != _loadId) return;
+      if (position.issue != null) {
+        // Without a position the server would fall back to the profile's city,
+        // which is not where the user is.
+        places.clear();
+        locationIssue.value = position.issue;
+        return;
+      }
 
-        final result = await _placeRepository.getPlaces(
-          type: type,
-          sort: sortVal,
-          amenities: selectedAmenities.isNotEmpty ? selectedAmenities.toList() : null,
-          price: selectedPrice.value != 'Any' ? selectedPrice.value : null,
-          rating: double.tryParse(selectedRating.value.replaceAll('+', '')),
-        );
-
-        places.assignAll(result.places.map(_placeItemToModel));
-      });
-    } catch (_) {
+      final result = await _placeRepository.getPlaces(
+        type: _mapCategoryToType(category.value),
+        lat: position.latitude,
+        lng: position.longitude,
+        sort: currentFilter.value == ExploreFilter.topRated ? 'top_rated' : 'nearest',
+        amenities: selectedAmenities.isNotEmpty ? selectedAmenities.toList() : null,
+        price: selectedPrice.value != 'Any' ? selectedPrice.value : null,
+        rating: double.tryParse(selectedRating.value.replaceAll('+', '')),
+        limit: 20,
+      );
+      if (id != _loadId) return;
+      places.assignAll(result.places.map(_placeItemToModel));
+    } catch (error) {
+      if (id != _loadId) return;
       places.clear();
-      loadFailed.value = true;
+      if (error is ApiException && error.isIdentityNotVerified) {
+        identityRequired.value = true;
+      } else {
+        loadFailed.value = true;
+      }
+    } finally {
+      if (id == _loadId) setLoading(false);
     }
   }
+
+  Future<void> openSettings() =>
+      locationIssue.value == LocationIssue.serviceOff
+          ? _location.openLocationSettings()
+          : _location.openAppSettings();
 
   void setFilter(ExploreFilter filter) {
     currentFilter.value = filter;

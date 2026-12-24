@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:travel_seluna_app/services/location/location_service.dart';
 import 'package:travel_seluna_app/features/saved/presentation/controller/saved_controller.dart';
 import 'package:travel_seluna_app/core/config/app_lifecycle_observer.dart';
 import 'package:travel_seluna_app/data/repositories/auth_repository.dart';
@@ -67,6 +68,7 @@ class DependencyInjection extends Bindings {
 
     // Controllers
     Get.lazyPut(() => MainBottomNavController(), fenix: true);
+    Get.lazyPut(() => LocationService(), fenix: true);
     Get.lazyPut(() => SplashController(), fenix: true);
     Get.lazyPut(() => OnboardingController(), fenix: true);
     // Permanent: its text controllers are shared by the register, OTP and
