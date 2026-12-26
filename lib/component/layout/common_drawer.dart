@@ -5,6 +5,7 @@ import 'package:travel_seluna_app/utils/constants/api_constants.dart';
 import 'package:travel_seluna_app/features/friends/presentation/controller/friends_controller.dart';
 import 'package:travel_seluna_app/component/dialogs/common_dialog.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/component/layout/drawer_location.dart';
 import 'package:travel_seluna_app/core/network/token_manager.dart';
 import 'package:travel_seluna_app/core/routing/app_routes.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
@@ -146,6 +147,9 @@ class _CommonDrawerState extends State<CommonDrawer> {
               physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
               children: [
+                // CURRENT LOCATION
+                const DrawerLocation(),
+
                 // SOCIAL SECTION
                 _buildSectionHeader('SOCIAL'),
                 Obx(() {
