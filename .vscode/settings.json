@@ -1,0 +1,8 @@
+{
+  "search.exclude": {
+    "**/.sst": true
+  },
+  "task.allowAutomaticTasks": "off",
+  "debug.openDebug": "neverOpen",
+  "problems.autoReveal": true
+}
