@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,8 +8,8 @@ import 'package:travel_seluna_app/services/location/saved_location.dart';
 import 'package:travel_seluna_app/services/storage/shared_preferences_service.dart';
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
-/// Menu section showing the saved current location, with a button that reads
-/// the position again and replaces it.
+/// Menu section showing the name of the saved current location, with a button
+/// that reads the position again and replaces it.
 class DrawerLocation extends StatefulWidget {
   const DrawerLocation({super.key, this.nameFor = SavedLocation.nameFor});
 
@@ -27,14 +28,20 @@ class _DrawerLocationState extends State<DrawerLocation> {
   LocationIssue? _issue;
   bool _loading = false;
 
-  Future<void> _refresh() async {
-    if (_loading) return;
-    setState(() {
-      _loading = true;
-      _issue = null;
-    });
+  @override
+  void initState() {
+    super.initState();
+    // Save a position by default, without opening a permission dialog.
+    if (_saved == null) _refresh(byUser: false);
+  }
 
-    final result = await _location.current();
+  Future<void> _refresh({bool byUser = true}) async {
+    if (_loading) return;
+    _loading = true;
+    _issue = null;
+    if (byUser) setState(() {});
+
+    final result = await _location.current(askPermission: byUser);
     if (result.issue == null) {
       final latitude = result.latitude!;
       final longitude = result.longitude!;
@@ -45,11 +52,19 @@ class _DrawerLocationState extends State<DrawerLocation> {
       );
       await location.save(_storage);
       _saved = location;
+      // The coordinates are not shown on screen; debug builds log them.
+      if (kDebugMode) {
+        debugPrint(
+          '[Location] saved latitude=$latitude, longitude=$longitude, '
+          'name=${location.name}',
+        );
+      }
     }
 
     if (!mounted) return;
     setState(() {
-      _issue = result.issue;
+      // Only a tap on the button should show a problem.
+      _issue = byUser ? result.issue : null;
       _loading = false;
     });
   }
@@ -95,17 +110,6 @@ class _DrawerLocationState extends State<DrawerLocation> {
                       textAlign: TextAlign.start,
                       maxLines: 2,
                     ),
-                    if (saved != null) ...[
-                      SizedBox(height: 4.h),
-                      CommonText(
-                        'Lat ${saved.latitude.toStringAsFixed(6)}\n'
-                        'Long ${saved.longitude.toStringAsFixed(6)}',
-                        color: c.textSecondary,
-                        fontSize: 11,
-                        textAlign: TextAlign.start,
-                        maxLines: 2,
-                      ),
-                    ],
                   ],
                 ),
               ),

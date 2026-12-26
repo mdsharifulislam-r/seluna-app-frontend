@@ -52,11 +52,11 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Current location not set'), findsOneWidget);
-
-    await tester.tap(find.text('Get location'));
+    // A position is saved without a tap, and coordinates stay off screen.
     await tester.pumpAndSettle();
     expect(find.text('Place 23.8103'), findsOneWidget);
+    expect(find.textContaining('Long '), findsNothing);
+    expect(SavedLocation.read(storage)?.latitude, 23.8103);
 
     location.result = const LocationResult.at(22.3569, 91.7832);
     await tester.tap(find.text('Get location'));
