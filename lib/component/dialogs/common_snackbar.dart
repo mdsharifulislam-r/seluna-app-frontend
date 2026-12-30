@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_seluna_app/component/layout/common_text.dart';
+import 'package:travel_seluna_app/utils/errors/app_exception.dart' as errors;
 import 'package:travel_seluna_app/utils/extensions/context_extensions.dart';
 
 enum SnackbarType { success, error, warning, info }
@@ -217,6 +218,20 @@ class CommonSnackbar {
   /// Convenience method for Error Snackbar
   static void showError({required String title, required String message}) {
     show(title: title, message: message, type: SnackbarType.error);
+  }
+
+  /// Error snackbar for a caught exception. Network problems get their own
+  /// title so the user knows it is the connection, not the app.
+  static void showException(Object error, {String title = 'Error'}) {
+    if (error is errors.NoInternetException) {
+      showError(title: 'No internet', message: error.message);
+    } else if (error is errors.TimeoutException) {
+      showError(title: 'Connection problem', message: error.message);
+    } else if (error is errors.AppException) {
+      showError(title: title, message: error.message);
+    } else {
+      showError(title: title, message: error.toString());
+    }
   }
 
   /// Convenience method for Warning Snackbar

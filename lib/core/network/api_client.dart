@@ -159,6 +159,8 @@ class ApiClient {
     final uploadOptions = options ?? Options();
     uploadOptions.headers ??= {};
     uploadOptions.headers![ApiConstants.contentType] = 'multipart/form-data';
+    uploadOptions.sendTimeout ??= ApiConstants.uploadSendTimeout;
+    uploadOptions.receiveTimeout ??= ApiConstants.uploadReceiveTimeout;
 
     return _request(
       () => _dio.post<T>(

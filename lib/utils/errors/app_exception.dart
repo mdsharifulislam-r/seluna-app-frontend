@@ -75,13 +75,17 @@ class ServerException extends NetworkException {
 // ─── Connection Exceptions =============================================
 
 class NoInternetException extends NetworkException {
-  const NoInternetException([String message = 'No internet connection.'])
+  const NoInternetException([
+    String message =
+        'No internet connection. Check your Wi-Fi or mobile data and try again.',
+  ])
     : super(message);
 }
 
 class TimeoutException extends NetworkException {
   const TimeoutException([
-    String message = 'Request timed out. Please try again.',
+    String message =
+        'Your network is slow or unstable, so the request took too long. Check your connection and try again.',
   ]) : super(message);
 }
 

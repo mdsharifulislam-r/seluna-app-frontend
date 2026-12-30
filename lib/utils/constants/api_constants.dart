@@ -1,6 +1,11 @@
 abstract final class ApiConstants {
-  static const connectTimeout = Duration(seconds: 60);
-  static const receiveTimeout = Duration(seconds: 60);
+  // Short enough that a dead network shows an error quickly instead of a
+  // loader that spins for a minute.
+  static const connectTimeout = Duration(seconds: 15);
+  static const receiveTimeout = Duration(seconds: 20);
+  // Photo uploads (up to 6 images) need longer on slow networks.
+  static const uploadSendTimeout = Duration(minutes: 2);
+  static const uploadReceiveTimeout = Duration(seconds: 60);
   static const authorization = 'Authorization';
   static const bearer = 'Bearer';
   static const contentType = 'Content-Type';

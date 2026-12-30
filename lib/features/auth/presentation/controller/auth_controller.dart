@@ -203,7 +203,7 @@ class AuthController extends BaseController {
         );
       }
     } catch (error) {
-      CommonSnackbar.showError(title: 'Error', message: error.toString());
+      CommonSnackbar.showException(error);
     }
   }
 
@@ -248,7 +248,7 @@ class AuthController extends BaseController {
         );
       }
     } catch (error) {
-      CommonSnackbar.showError(title: 'Error', message: error.toString());
+      CommonSnackbar.showException(error);
     }
   }
 
@@ -268,7 +268,7 @@ class AuthController extends BaseController {
       } on ApiException catch (e) {
         CommonSnackbar.showError(title: 'Error', message: e.message);
       } catch (e) {
-        CommonSnackbar.showError(title: 'Error', message: e.toString());
+        CommonSnackbar.showException(e);
       }
     }
   }
@@ -296,7 +296,7 @@ class AuthController extends BaseController {
         CommonSnackbar.showError(title: "Error", message: e.message);
       }
     } catch (e) {
-      CommonSnackbar.showError(title: "Error", message: e.toString());
+      CommonSnackbar.showException(e);
     }
   }
 
@@ -348,7 +348,7 @@ class AuthController extends BaseController {
           message: e.toString(),
         );
       } catch (e) {
-        CommonSnackbar.showError(title: "Error", message: e.toString());
+        CommonSnackbar.showException(e);
       }
     }
   }
@@ -452,7 +452,7 @@ class AuthController extends BaseController {
         message: e.toString(),
       );
     } catch (e) {
-      CommonSnackbar.showError(title: "Error", message: e.toString());
+      CommonSnackbar.showException(e);
     }
   }
 
@@ -486,9 +486,9 @@ class AuthController extends BaseController {
         Get.offAllNamed(AppRoutes.login);
       });
     } on ApiException catch (e) {
-      CommonSnackbar.showError(title: "Error", message: e.toString());
+      CommonSnackbar.showException(e);
     } catch (e) {
-      CommonSnackbar.showError(title: "Error", message: e.toString());
+      CommonSnackbar.showException(e);
     }
   }
 
@@ -532,7 +532,7 @@ class AuthController extends BaseController {
         message: error.toString(),
       );
     } catch (error) {
-      CommonSnackbar.showError(title: "Error", message: error.toString());
+      CommonSnackbar.showException(error);
     }
   }
 
