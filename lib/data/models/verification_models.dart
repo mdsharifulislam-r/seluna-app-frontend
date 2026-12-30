@@ -4,6 +4,9 @@ class VerificationStatusModel {
   final bool ageVerified;
   final String verificationStatus;
   final String? verificationDeclineReason;
+
+  /// Why Veriff declined or asked for a resubmission, ready to show.
+  final String? verificationDeclineDetail;
   final String? verificationProvider;
   final DateTime? verifiedAt;
   final bool canRetry;
@@ -15,6 +18,7 @@ class VerificationStatusModel {
     required this.ageVerified,
     required this.verificationStatus,
     this.verificationDeclineReason,
+    this.verificationDeclineDetail,
     this.verificationProvider,
     this.verifiedAt,
     required this.canRetry,
@@ -41,6 +45,9 @@ class VerificationStatusModel {
       verificationDeclineReason:
           (j['verification_decline_reason'] ?? j['verificationDeclineReason'])
               ?.toString(),
+      verificationDeclineDetail:
+          (j['verification_decline_detail'] ?? j['verificationDeclineDetail'])
+              ?.toString(),
       verificationProvider:
           (j['verification_provider'] ?? j['verificationProvider'])?.toString(),
       verifiedAt: j['verified_at'] != null
@@ -57,6 +64,7 @@ class VerificationStatusModel {
     bool? ageVerified,
     String? verificationStatus,
     String? verificationDeclineReason,
+    String? verificationDeclineDetail,
     String? verificationProvider,
     DateTime? verifiedAt,
     bool? canRetry,
@@ -69,6 +77,8 @@ class VerificationStatusModel {
       verificationStatus: verificationStatus ?? this.verificationStatus,
       verificationDeclineReason:
           verificationDeclineReason ?? this.verificationDeclineReason,
+      verificationDeclineDetail:
+          verificationDeclineDetail ?? this.verificationDeclineDetail,
       verificationProvider: verificationProvider ?? this.verificationProvider,
       verifiedAt: verifiedAt ?? this.verifiedAt,
       canRetry: canRetry ?? this.canRetry,

@@ -110,10 +110,15 @@ class VerifyIdentityScreen extends StatelessWidget {
     final isRequestingReview = ctrl.isRequestingReview.value;
     final inlineError = ctrl.inlineError.value;
 
+    final rawStatus = model?.verificationStatus ?? 'none';
+    // Veriff finished but its decision has not reached the backend yet.
+    final isWaiting = ctrl.isWaitingForDecision.value &&
+        (rawStatus == 'pending' || rawStatus == 'none');
     final statusKey = isApproved
         ? 'approved'
-        : (model?.verificationStatus ?? 'none');
+        : (isWaiting ? 'checking' : rawStatus);
     final declineReason = model?.verificationDeclineReason;
+    final declineDetail = model?.verificationDeclineDetail;
     final canRequestManualReview =
         (model?.canRequestManualReview ?? false) &&
         !ctrl.manualReviewBlocked.value;
@@ -121,6 +126,7 @@ class VerifyIdentityScreen extends StatelessWidget {
     final ui = _resolveStateUi(
       statusKey: statusKey,
       declineReason: declineReason,
+      declineDetail: declineDetail,
       canRequestManualReview: canRequestManualReview,
       colors: colors,
     );
@@ -204,6 +210,18 @@ class VerifyIdentityScreen extends StatelessWidget {
             ),
           ),
 
+          if (ui.showProgress) ...[
+            const SizedBox(height: 18),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                minHeight: 4,
+                color: colors.primary,
+                backgroundColor: colors.surface3,
+              ),
+            ),
+          ],
+
           if (inlineError.isNotEmpty) ...[
             const SizedBox(height: 14),
             Container(
@@ -282,6 +300,7 @@ class VerifyIdentityScreen extends StatelessWidget {
   _VerifyUiConfig _resolveStateUi({
     required String statusKey,
     required String? declineReason,
+    required String? declineDetail,
     required bool canRequestManualReview,
     required ThemeColor colors,
   }) {
@@ -292,6 +311,18 @@ class VerifyIdentityScreen extends StatelessWidget {
           message: 'Welcome to Seluna. Taking you home…',
           pillLabel: 'Approved',
           pillColor: colors.success,
+        );
+      case 'checking':
+        return _VerifyUiConfig(
+          title: 'Checking your result',
+          message:
+              'Thanks! Veriff is checking your ID and selfie. This usually takes '
+              'under a minute, and this screen updates by itself.',
+          pillLabel: 'Checking',
+          pillColor: colors.warning,
+          showProgress: true,
+          secondaryLabel: 'Check status',
+          secondaryAction: _SecondaryAction.checkStatus,
         );
       case 'pending':
         return _VerifyUiConfig(
@@ -318,7 +349,8 @@ class VerifyIdentityScreen extends StatelessWidget {
       case 'abandoned':
         return _VerifyUiConfig(
           title: 'Verification incomplete',
-          message: 'Verification expired / was not finished. Please try again.',
+          message: declineDetail ??
+              'Verification expired / was not finished. Please try again.',
           pillLabel: statusKey == 'expired' ? 'Expired' : 'Abandoned',
           pillColor: colors.danger,
           primaryLabel: 'Try again',
@@ -331,7 +363,8 @@ class VerifyIdentityScreen extends StatelessWidget {
       case 'resubmission_requested':
         return _VerifyUiConfig(
           title: 'Resubmission required',
-          message: 'Please resubmit your verification to continue.',
+          message: declineDetail ??
+              'Please resubmit your verification to continue.',
           pillLabel: 'Resubmission needed',
           pillColor: colors.warning,
           primaryLabel: 'Resubmit',
@@ -366,7 +399,7 @@ class VerifyIdentityScreen extends StatelessWidget {
         }
         return _VerifyUiConfig(
           title: 'Verification declined',
-          message:
+          message: declineDetail ??
               "We couldn't verify your ID. You can try again or request a manual review.",
           pillLabel: 'Declined',
           pillColor: colors.danger,
@@ -409,6 +442,7 @@ class _VerifyUiConfig {
   final String? secondaryLabel;
   final _SecondaryAction? secondaryAction;
   final bool secondaryIsDanger;
+  final bool showProgress;
 
   const _VerifyUiConfig({
     required this.title,
@@ -420,6 +454,7 @@ class _VerifyUiConfig {
     this.secondaryLabel,
     this.secondaryAction,
     this.secondaryIsDanger = false,
+    this.showProgress = false,
   });
 }
 

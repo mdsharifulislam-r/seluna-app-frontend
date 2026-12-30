@@ -51,26 +51,101 @@ void main() {
   });
 
   group('VerificationController error and state handling', () {
-    test('checks once on return from Veriff, not when the browser opens', () async {
+    test('does not check when the browser opens, checks on resume', () async {
       final repo = _MockVerificationRepo();
       final ctrl = VerificationController(
         repository: repo,
         autoLoad: false,
         launchBrowser: (_) async => true,
+        closeBrowser: () async {},
+        pollInterval: const Duration(hours: 1),
       );
+
+      ctrl.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      expect(repo.statusCalls, 0, reason: 'not waiting for Veriff yet');
 
       await ctrl.startVerification();
       expect(repo.statusCalls, 0);
+      expect(ctrl.isAwaitingVeriffResult, isTrue);
 
-      // A permission dialog resumes without pausing and must not count.
+      // On iOS the in-app browser never pauses the app: resume alone counts.
       ctrl.didChangeAppLifecycleState(AppLifecycleState.resumed);
-      expect(repo.statusCalls, 0);
-
-      ctrl.didChangeAppLifecycleState(AppLifecycleState.paused);
-      ctrl.didChangeAppLifecycleState(AppLifecycleState.resumed);
-      ctrl.didChangeAppLifecycleState(AppLifecycleState.paused);
-      ctrl.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await Future<void>.delayed(Duration.zero);
       expect(repo.statusCalls, 1);
+
+      ctrl.stopWaitingForResult();
+    });
+
+    test('keeps checking until Veriff decides, then closes the browser', () async {
+      final repo = _MockVerificationRepo()
+        ..statusResult = const VerificationStatusModel(
+          verified: false,
+          identityVerified: false,
+          ageVerified: false,
+          verificationStatus: 'pending',
+          canRetry: true,
+          canRequestManualReview: false,
+        );
+      var closed = 0;
+      final ctrl = VerificationController(
+        repository: repo,
+        autoLoad: false,
+        launchBrowser: (_) async => true,
+        closeBrowser: () async => closed++,
+        pollInterval: const Duration(milliseconds: 20),
+      );
+
+      await ctrl.startVerification();
+      await Future<void>.delayed(const Duration(milliseconds: 70));
+      expect(repo.statusCalls, greaterThanOrEqualTo(2));
+      expect(ctrl.isAwaitingVeriffResult, isTrue, reason: 'still pending');
+      expect(closed, 0);
+
+      // the webhook arrives: Veriff approved
+      repo.statusResult = const VerificationStatusModel(
+        verified: true,
+        identityVerified: true,
+        ageVerified: true,
+        verificationStatus: 'approved',
+        canRetry: false,
+        canRequestManualReview: false,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 1100));
+
+      expect(ctrl.isAwaitingVeriffResult, isFalse);
+      expect(closed, 1);
+      expect(ctrl.isVerifiedSuccess.value, isTrue);
+
+      final callsAfterDecision = repo.statusCalls;
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(repo.statusCalls, callsAfterDecision, reason: 'polling stopped');
+    });
+
+    test('a decline also stops checking and closes the browser', () async {
+      final repo = _MockVerificationRepo()
+        ..statusResult = const VerificationStatusModel(
+          verified: false,
+          identityVerified: false,
+          ageVerified: false,
+          verificationStatus: 'declined',
+          canRetry: true,
+          canRequestManualReview: true,
+        );
+      var closed = 0;
+      final ctrl = VerificationController(
+        repository: repo,
+        autoLoad: false,
+        launchBrowser: (_) async => true,
+        closeBrowser: () async => closed++,
+        pollInterval: const Duration(milliseconds: 20),
+      );
+
+      await ctrl.startVerification();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+
+      expect(ctrl.isAwaitingVeriffResult, isFalse);
+      expect(closed, 1);
+      expect(ctrl.isVerifiedSuccess.value, isFalse);
     });
 
     test('409 IDENTITY_ALREADY_VERIFIED refreshes status and sets verified', () async {

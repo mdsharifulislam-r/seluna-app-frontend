@@ -39,6 +39,9 @@ dependencies:
   google_maps_flutter: ^2.9.0
   geolocator: ^14.0.2
   geocoding: ^5.1.0
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.14.1
+  webview_flutter_wkwebview: ^3.27.2
 
   
 

@@ -223,5 +223,43 @@ void main() {
 
       expect(find.text("You're verified ✨"), findsOneWidget);
     });
+
+    testWidgets('shows "Checking your result" after Veriff finishes', (tester) async {
+      final ctrl = VerificationController(
+        repository: _FakeVerificationRepo(),
+        autoLoad: false,
+      );
+      ctrl.status.value = _status('pending');
+      ctrl.isWaitingForDecision.value = true;
+
+      await tester.pumpWidget(_wrap(ctrl));
+      await tester.pump();
+
+      expect(find.text('Checking your result'), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.text('Continue verification'), findsNothing);
+    });
+
+    testWidgets("shows Veriff's decline reason", (tester) async {
+      final ctrl = VerificationController(
+        repository: _FakeVerificationRepo(),
+        autoLoad: false,
+      );
+      ctrl.status.value = _status('declined', reason: 'veriff_declined')
+          .copyWith(
+        verificationDeclineDetail:
+            'The document has expired. Please use a valid ID.',
+      );
+
+      await tester.pumpWidget(_wrap(ctrl));
+      await tester.pump();
+
+      expect(find.text('Verification declined'), findsOneWidget);
+      expect(
+        find.text('The document has expired. Please use a valid ID.'),
+        findsOneWidget,
+      );
+      expect(find.text('Try again'), findsOneWidget);
+    });
   });
 }

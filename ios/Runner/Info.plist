@@ -81,5 +81,18 @@
 	<string>Seluna uses your location to show nearby cafes, restaurants, hotels and events, and to suggest travellers close to you.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app requires photo library access to upload photos.</string>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>seluna</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>seluna</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
