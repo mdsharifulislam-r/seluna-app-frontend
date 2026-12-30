@@ -36,7 +36,7 @@ dependencies:
   url_launcher: ^6.3.2
   pinput: ^6.0.2
   google_fonts: ^6.2.1
-  google_maps_flutter: ^2.9.0
+  google_maps_flutter: ^2.20.1
   geolocator: ^14.0.2
   geocoding: ^5.1.0
   webview_flutter: ^4.14.1
